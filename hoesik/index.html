@@ -16,8 +16,8 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:'Noto Sa
 #app{position:fixed;inset:0}
 button{font-family:inherit;border:0;cursor:pointer}
 /* ---------- 큰 화면 (가로 3.5:1) ---------- */
-.scr{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,14,35,.30),rgba(5,14,35,.70)),url(assets/w/bg_wide.webp) center/cover,var(--bg);overflow:hidden}
-.scr.game{background:linear-gradient(180deg,rgba(5,14,35,.62),rgba(5,14,35,.86)),url(assets/w/bg_wide.webp) center/cover,var(--bg)}
+.scr{position:absolute;inset:0;background:radial-gradient(120% 95% at 50% -10%,#2c2c33 0%,#17171b 55%,#0c0c0e 100%);overflow:hidden}
+.scr.game{background:radial-gradient(120% 95% at 50% -10%,#26262c 0%,#141417 55%,#0a0a0c 100%)}
 .waves{display:none;position:absolute;left:0;right:0;bottom:0;height:22vh;opacity:.35;background:repeating-linear-gradient(90deg,transparent 0 6vh,rgba(255,255,255,.05) 6vh 6.4vh)}
 .bubbles span{position:absolute;bottom:-5vh;border-radius:50%;background:rgba(255,255,255,.08);animation:rise linear infinite}
 @keyframes rise{to{transform:translateY(-120vh)}}
@@ -29,6 +29,12 @@ button{font-family:inherit;border:0;cursor:pointer}
 @keyframes breathe{50%{transform:scale(1.06) rotate(-2deg)}}
 .trow{position:absolute;left:2.5vw;top:3vh;height:17vh;display:flex;align-items:center;gap:1.6vw;z-index:2}
 .trow .lg{height:8.5vh}
+.spot{position:absolute;left:50%;bottom:0;transform:translateX(-50%);pointer-events:none;z-index:0}
+.spot .beam{position:absolute;left:50%;bottom:6%;width:150%;height:140%;transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,244,214,.34),rgba(255,244,214,.10) 70%,rgba(255,244,214,0));clip-path:polygon(41% 0,59% 0,100% 100%,0 100%);filter:blur(1.2vh)}
+.spot .halo{position:absolute;left:50%;bottom:22%;width:105%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,236,196,.55) 0%,rgba(255,214,140,.22) 38%,rgba(255,214,140,0) 68%)}
+.spot .floor{position:absolute;left:50%;bottom:0;width:120%;height:18%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,240,210,.55) 0%,rgba(255,240,210,.18) 45%,rgba(255,240,210,0) 72%)}
+@keyframes spotOn{from{opacity:0}to{opacity:1}}
+.ttl{font-size:9vh;color:#fff;letter-spacing:.01em;border-left:.5vh solid var(--gold);padding-left:2vw;line-height:1}
 .tplate{position:relative;height:17vh;aspect-ratio:2400/520;background:url(assets/w/title_plate.webp) center/100% 100% no-repeat;filter:drop-shadow(0 1.2vh 2vh rgba(0,0,0,.5))}
 .tplate .mas{position:absolute;left:2.4%;top:28%;height:56%;aspect-ratio:1;object-fit:contain}
 .tplate .tx{position:absolute;left:12.5%;right:13.5%;top:22%;bottom:16%;display:flex;align-items:center;justify-content:center;font-size:5.6vh;color:#fff;white-space:nowrap;text-shadow:0 .5vh 0 rgba(0,0,0,.35)}
@@ -40,7 +46,7 @@ button{font-family:inherit;border:0;cursor:pointer}
 .qrbox img{display:block;width:100%;height:100%;image-rendering:pixelated}
 .pill{display:inline-block;padding:.6vh 2vh;border-radius:99px;background:rgba(255,255,255,.1);font-weight:900}
 .names{position:absolute;display:flex;flex-wrap:wrap;gap:1.2vh 1.4vw;align-content:flex-start}
-.nm{padding:.8vh 1.6vh;border-radius:1.4vh;background:linear-gradient(180deg,#1b5b8a,#123e61);font-weight:900;font-size:4.2vh;box-shadow:0 .5vh 0 #0a2238;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.nm{padding:.8vh 1.6vh;border-radius:1.4vh;background:#26262c;border:.25vh solid rgba(245,197,66,.35);font-weight:900;font-size:4.2vh;box-shadow:0 .5vh 1vh rgba(0,0,0,.4);animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
 .nm.off{opacity:.35}
 @keyframes pop{from{transform:scale(.2);opacity:0}}
 .hud{position:absolute;right:2.5vw;top:3.5vh;text-align:right;font-weight:900;font-size:4vh;color:var(--dim)}
@@ -56,7 +62,7 @@ button{font-family:inherit;border:0;cursor:pointer}
 .rest{position:absolute;right:2vw;top:20vh;bottom:4vh;width:28vw;overflow:hidden;font-size:3.6vh;font-weight:700;color:var(--dim);column-count:2;column-gap:1.5vw}
 .rest div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rest b{color:#fff}
-.overlay{position:fixed;inset:0;background:rgba(3,10,20,.82);display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:50;text-align:center}
+.overlay{position:fixed;inset:0;background:rgba(8,8,10,.85);display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:50;text-align:center}
 .flash{animation:flash .5s ease-out}
 @keyframes flash{0%{filter:brightness(3)}100%{filter:none}}
 .shake{animation:shk .4s}
@@ -101,7 +107,7 @@ canvas.fx{position:fixed;inset:0;pointer-events:none;z-index:40}
 .opt.lie:after{content:'거짓!';position:absolute;right:2vw;top:2vh;font-size:8vh;font-family:'Black Han Sans';transform:rotate(8deg);color:#fff;border:.6vh solid #fff;padding:0 1.5vh;border-radius:1.5vh}
 .timer{position:absolute;left:0;top:0;height:1.4vh;background:var(--gold);transition:width .2s linear}
 /* ---------- 폰 ---------- */
-.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6vw;text-align:center;background:linear-gradient(180deg,rgba(6,20,45,.45),rgba(6,20,45,.75)),url(assets/w/phone_bg.webp) center/cover,#06182b}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6vw;text-align:center;background:linear-gradient(180deg,#1d1d22,#0c0c0e)}
 .ph h1{font-size:9vw;color:var(--sal2)}
 .ph p{color:var(--dim);font-size:4.6vw;font-weight:700;margin-top:2vw;line-height:1.5}
 .ph input{width:100%;font-size:7vw;padding:4vw;border-radius:4vw;border:0;text-align:center;font-weight:900;margin-top:6vw;font-family:inherit}
@@ -109,7 +115,6 @@ canvas.fx{position:fixed;inset:0;pointer-events:none;z-index:40}
 .btn:active{transform:translateY(1.5vw);box-shadow:0 .5vw 0 #8a3a22}
 .btn[disabled]{filter:grayscale(1) brightness(.6)}
 .huge{width:72vw;height:72vw;max-width:60vh;max-height:60vh;border-radius:50%;font-size:14vw;font-weight:900;color:#2b1206;background:radial-gradient(circle at 35% 30%,#ffd9c7,var(--sal) 60%,#c24a2c);box-shadow:0 3vw 0 #7a2a17,0 0 10vw rgba(255,122,89,.45);display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.1}
-.huge{background:url(assets/w/btn_round.webp) center/100% 100% no-repeat!important;box-shadow:none!important;color:#3a1206;text-shadow:0 .4vw 0 rgba(255,255,255,.35)}
 .huge.hold{filter:brightness(1.18) saturate(1.2);transform:scale(.94);background:radial-gradient(circle at 35% 30%,#fff1c2,var(--gold) 60%,#b88a00);box-shadow:0 1vw 0 #6b4d00,0 0 14vw rgba(255,210,63,.7)}
 .huge small{font-size:4.5vw;font-weight:700;opacity:.8}
 .me{position:absolute;top:3vw;left:4vw;right:4vw;display:flex;justify-content:space-between;font-weight:900;font-size:4vw;color:var(--dim)}
@@ -238,7 +243,7 @@ const ITEMS=[
  ['🛒','물류 자키 · 핸드파레트','밀어 본 사람만 그 무게를 안다','items/w/17.webp']];
 const ROLL_MS=5400;   // 물건 고르기 연출: 빠르게 휙휙 → 점점 느려지며 멈춤
 
-function itemPic(it,size){return it[3]?`<img src="${it[3]}" alt="" style="height:${size};max-width:100%;object-fit:contain;border-radius:2vh;box-shadow:0 2vh 4vh rgba(0,0,0,.45)" onerror="this.outerHTML='<span style=&quot;font-size:${size};line-height:1&quot;>${it[0]}</span>'">`:`<span style="font-size:${size};line-height:1">${it[0]}</span>`}
+function itemPic(it,size){return it[3]?`<img src="${it[3]}" alt="" style="height:${size};max-width:100%;object-fit:contain;filter:drop-shadow(0 2.4vh 2.4vh rgba(0,0,0,.55))" onerror="this.outerHTML='<span style=&quot;font-size:${size};line-height:1&quot;>${it[0]}</span>'">`:`<span style="font-size:${size};line-height:1">${it[0]}</span>`}
 function won(n){n=Math.round(n||0);return n.toLocaleString('ko-KR')+'원'}
 function wonKo(n){n=Math.round(n||0);if(n<=0)return '0원';const u=[[1e8,'억'],[1e4,'만']];let r='',x=n;for(const [v,t] of u){if(x>=v){r+=Math.floor(x/v).toLocaleString('ko-KR')+t+' ';x%=v}}if(x)r+=x.toLocaleString('ko-KR');return r.trim()+'원'}
 const MC_PIN='2222';   // MC 리모컨 비밀번호 (2026-12-01 사용자)
@@ -345,11 +350,11 @@ function SCREEN(){
     if(S.phase==='price'&&S.price.sub==='result')return priceRank();
     return []}
   function giveTop(n){const rk=currentRank().filter(x=>!isWin(x[0])).slice(0,Math.max(1,n));for(const [p] of rk)S.winners.push({pid:p,name:nameOf(p),game:GAMES[S.phase]});S.last={prize:rk.map(x=>x[0]),t:Date.now()};SFX.fanfare();confetti(260);
-    if(rk.length){const d=document.createElement('div');d.className='overlay';d.style.background='rgba(3,10,25,.78)';d.innerHTML=`<div style="position:relative;height:74vh;aspect-ratio:1400/900;animation:pop .6s cubic-bezier(.2,1.6,.4,1)"><img src="assets/w/winner_frame.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%"><div style="position:absolute;left:22%;right:22%;top:31%;bottom:26%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5vh"><div class="bh" style="font-size:${rk.length>1?6:10}vh;color:var(--gold);line-height:1.1;text-align:center;word-break:keep-all">${rk.map(x=>esc(nameOf(x[0]))).join(' · ')}</div><div class="sub" style="font-size:4.4vh;color:#fff">상품권 당첨!</div></div></div>`;document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}}
+    if(rk.length){const d=document.createElement('div');d.className='overlay';d.style.background='rgba(8,8,10,.82)';d.innerHTML=`<div style="position:relative;height:74vh;aspect-ratio:1400/900;animation:pop .6s cubic-bezier(.2,1.6,.4,1)"><img src="assets/w/winner_frame.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%"><div style="position:absolute;left:22%;right:22%;top:31%;bottom:26%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5vh"><div class="bh" style="font-size:${rk.length>1?6:10}vh;color:var(--gold);line-height:1.1;text-align:center;word-break:keep-all">${rk.map(x=>esc(nameOf(x[0]))).join(' · ')}</div><div class="sub" style="font-size:4.4vh;color:#fff">상품권 당첨!</div></div></div>`;document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}}
 
   /* ---- 화면 그리기 ---- */
   function qrImg(url,cell){const q=qrcode(0,'M');q.addData(url);q.make();return q.createDataURL(cell||8,0)}
-  function bubbles(){let h='<div class="bubbles">';for(let i=0;i<18;i++)h+=`<span style="left:${(i*53)%100}%;width:${2+i%4*1.5}vh;height:${2+i%4*1.5}vh;animation-duration:${9+i%7*2}s;animation-delay:-${i*1.3}s"></span>`;return h+'</div><div class="waves"></div>'}
+  function bubbles(){return '';let h='<div class="bubbles">';for(let i=0;i<18;i++)h+=`<span style="left:${(i*53)%100}%;width:${2+i%4*1.5}vh;height:${2+i%4*1.5}vh;animation-duration:${9+i%7*2}s;animation-delay:-${i*1.3}s"></span>`;return h+'</div><div class="waves"></div>'}
   function lobbyAdd(pid){const box=$('.names');if(!box){draw();return}const d=document.createElement('div');d.className='nm';d.textContent=nameOf(pid);box.appendChild(d);const h=$('.hud');if(h)h.innerHTML=`접속 <b>${Object.keys(online).length}</b> / ${Object.keys(S.names).length}명`}
   setInterval(()=>{const t=$('#tagline');if(t){t.style.opacity=0;setTimeout(()=>{t.textContent=TAGS[(TAGS.indexOf(t.textContent)+1)%TAGS.length];t.style.opacity=1},400)}},6000);
   function hud(){return `<div class="hud">접속 <b>${Object.keys(online).length}</b> / ${Object.keys(S.names).length}명</div>`}
@@ -357,14 +362,14 @@ function SCREEN(){
   function draw(){
     stopAnim();const ph=S.phase;let h='<div class="scr'+(ph!=='setup'&&ph!=='lobby'?' game':'')+'">'+bubbles()+(ph!=='setup'&&ph!=='lobby'?`<img class="brand" src="${LOGO}" alt="">`:'');
     if(ph==='setup'){
-      h+=`<div class="trow"><img class="lg" src="${LOGO}" alt=""><div class="tplate"><img class="mas" src="assets/w/mascot_cheer.webp" alt=""><div class="tx bh">${TITLE}</div></div></div><div class="center"><div style="display:flex;gap:6vw;align-items:center">
+      h+=`<div class="trow"><img class="lg" src="${LOGO}" alt=""><div class="ttl bh">${TITLE}</div></div><div class="center"><div style="display:flex;gap:6vw;align-items:center">
       <div style="text-align:center"><div class="qrbox" style="width:46vh;height:46vh"><img src="${qrImg(mcUrl,6)}"></div><div class="sub" style="margin-top:2vh">MC 폰으로 찍고 비밀번호 입력</div></div>
       <div style="text-align:left;max-width:50vw"><div class="bh" style="font-size:9vh;color:var(--gold)">MC 연결 화면</div><div class="sub" style="margin-top:2vh">MC 폰에서 <b style="color:#fff">‘입장 화면 열기’</b>를 누르면<br>참가 QR 화면으로 넘어가요</div><div class="sub" style="margin-top:2vh">방 코드 <span class="pill" style="color:#fff">${room}</span></div></div></div></div>`}
     else if(ph==='lobby'){
       const nm=Object.entries(S.names);
-      h+=`<div class="trow"><img class="lg" src="${LOGO}" alt=""><div class="tplate"><img class="mas" src="assets/w/mascot_cheer.webp" alt=""><div class="tx bh">${TITLE}</div></div></div><div class="sub" id="tagline" style="position:absolute;left:3vw;top:21vh;color:var(--gold);font-size:4.6vh;text-shadow:0 .4vh 1vh #000">${TAGS[0]}</div><div class="sub" style="position:absolute;left:3vw;top:27vh;font-size:4vh;color:#fff">QR 찍고 이름 넣으면 끝!</div>
+      h+=`<div class="trow"><img class="lg" src="${LOGO}" alt=""><div class="ttl bh">${TITLE}</div></div><div class="sub" id="tagline" style="position:absolute;left:3vw;top:21vh;color:var(--gold);font-size:4.6vh;text-shadow:0 .4vh 1vh #000">${TAGS[0]}</div><div class="sub" style="position:absolute;left:3vw;top:27vh;font-size:4vh;color:#fff">QR 찍고 이름 넣으면 끝!</div>
       <div class="qrbox" style="position:absolute;left:3vw;top:33vh;width:56vh;height:56vh"><img src="${qrImg(playUrl,8)}"></div>
-      <img src="assets/w/mascot_gift.webp" alt="" style="position:absolute;right:1.5vw;bottom:0;height:52vh;filter:drop-shadow(0 1vh 2vh rgba(0,0,0,.5))"><div class="names" style="left:calc(6vw + 56vh);right:19vw;top:31vh;bottom:4vh">${nm.map(([p,n])=>`<div class="nm ${online[p]?'':'off'}">${esc(n)}${isWin(p)?'<span class="gift">🎁</span>':''}</div>`).join('')}</div>${hud()}`}
+      <div class="names" style="left:calc(6vw + 56vh);right:3vw;top:31vh;bottom:4vh">${nm.map(([p,n])=>`<div class="nm ${online[p]?'':'off'}">${esc(n)}${isWin(p)?'<span class="gift">🎁</span>':''}</div>`).join('')}</div>${hud()}`}
     else if(ph==='cheers'){
       const c=S.cheers;const pc=Math.min(100,Math.round(c.total/c.target*100));
       h+=`<div class="tag bh">🍻 건배 게이지</div><div class="sub" style="position:absolute;left:3vw;top:14vh;font-size:5.5vh">폰 화면의 <b style="color:#fff">짠!</b> 버튼을 마구 누르세요 — 다 같이 채우면 건배!</div>
@@ -391,16 +396,16 @@ function SCREEN(){
         <div class="sub" style="position:absolute;left:0;right:0;bottom:5vh;text-align:center;font-size:5vh" id="ttlcnt">${g.sub==='ready'?'MC가 시작하면 폰으로 거짓을 고르세요':g.sub==='q'?'답한 사람 '+Object.keys(g.ans).length+'명':esc(nb.name)+' 님, 한마디 부탁해요! 🎤'}</div>${hud()}`}}
     else if(ph==='price'&&S.price.rollAt&&Date.now()-S.price.rollAt<ROLL_MS){
       h+=`<div class="tag bh">💰 얼마에 팔래?</div><div class="sub" style="position:absolute;left:0;right:0;top:12vh;text-align:center;font-size:6vh;color:#fff">두구두구… 오늘의 물건은?</div>
-        <img src="assets/w/curtain_left.webp" alt="" class="curt" style="left:0;animation:curtL 1.3s .25s ease-in-out forwards"><img src="assets/w/curtain_right.webp" alt="" class="curt" style="right:0;animation:curtR 1.3s .25s ease-in-out forwards">
+        <div class="curt" style="background:linear-gradient(90deg,#050506,#111114 50%,#050506);left:0;animation:curtL 1.3s .25s ease-in-out forwards"></div><div class="curt" style="background:linear-gradient(90deg,#050506,#111114 50%,#050506);right:0;animation:curtR 1.3s .25s ease-in-out forwards"></div>
         <div id="rollname" class="bh" style="position:absolute;left:0;right:0;top:20vh;text-align:center;font-size:9vh;color:var(--gold);text-shadow:0 .6vh 1.6vh #000;z-index:2"></div>
         <div style="position:absolute;left:0;right:0;top:32vh;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end">
-          <img src="assets/w/auction_stage.webp" alt="" style="position:absolute;left:50%;bottom:-8vh;width:56vh;transform:translateX(-50%)">
+          <div class="spot" style="width:62vh;height:84vh;animation:spotOn .8s ease-out"><div class="beam"></div><div class="halo"></div><div class="floor"></div></div>
           <div id="rollpic" style="position:relative;height:54vh;display:flex;align-items:center;justify-content:center;margin-bottom:6vh"></div></div>`}
     else if(ph==='price'){
       const g=S.price,it=ITEMS[g.item]||ITEMS[0];
       if(g.sub==='result'){const rk=priceRank();
         h+=`<div class="tag bh">💰 얼마에 팔래? · ${esc(it[1])}</div>
-        <div style="position:absolute;left:3vw;top:13vh;width:40vw;text-align:center"><div style="position:relative;height:40vh"><img src="assets/w/auction_stage.webp" alt="" style="position:absolute;left:50%;bottom:-4vh;width:34vh;transform:translateX(-50%)"><div style="position:absolute;left:0;right:0;bottom:6vh;display:flex;justify-content:center">${itemPic(it,'36vh')}</div></div><div class="sub" style="font-size:4.6vh;margin-top:1vh">적은 가격 <b style="color:#fff">${won(g.base??g.price)}</b>${g.adj?` ${g.adj>0?'+':'−'} 사번 <b style="color:#fff">${Math.abs(g.adj).toLocaleString('ko-KR')}</b>`:''}</div><div style="position:relative;height:30vh;aspect-ratio:1600/900;margin:1vh auto 0">
+        <div style="position:absolute;left:3vw;top:13vh;width:40vw;text-align:center"><div style="position:relative;height:40vh"><div class="spot" style="width:40vh;height:44vh;animation:spotOn .8s ease-out"><div class="beam"></div><div class="halo"></div><div class="floor"></div></div><div style="position:absolute;left:0;right:0;bottom:6vh;display:flex;justify-content:center">${itemPic(it,'36vh')}</div></div><div class="sub" style="font-size:4.6vh;margin-top:1vh">적은 가격 <b style="color:#fff">${won(g.base??g.price)}</b>${g.adj?` ${g.adj>0?'+':'−'} 사번 <b style="color:#fff">${Math.abs(g.adj).toLocaleString('ko-KR')}</b>`:''}</div><div style="position:relative;height:30vh;aspect-ratio:1600/900;margin:1vh auto 0">
           <img id="pburst" src="assets/w/burst.webp" alt="" style="position:absolute;left:50%;top:50%;width:80vh;transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none">
           <img src="assets/w/price_tag.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%">
           <div style="position:absolute;left:8%;right:6%;top:16%;bottom:10%;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="sub" style="font-size:3.4vh;color:#fff">정답</div><div class="bh" id="pnum" style="font-size:9vh;color:var(--gold);white-space:nowrap">???</div></div>
@@ -411,7 +416,7 @@ function SCREEN(){
       else{const n=Object.keys(g.res).length;
         h+=`<div class="tag bh">💰 얼마에 팔래?</div><div class="sub" style="position:absolute;left:3vw;top:14vh;font-size:5.5vh">${g.sub==='pick'?'이 물건을 <b style="color:var(--gold)">판다면 얼마</b>에 파시겠어요?':'정한 가격을 맞혀라! <b style="color:var(--gold)">1원 단위까지</b> — 가장 가까운 사람이 이 물건을 가져가요'}</div>
         <div style="position:absolute;left:3vw;right:3vw;top:24vh;bottom:6vh;display:flex;align-items:center;gap:4vw">
-          <div style="flex:0 0 auto;position:relative;width:58vh;height:66vh;display:flex;align-items:flex-start;justify-content:center"><img src="assets/w/auction_stage.webp" alt="" style="position:absolute;left:50%;bottom:-14vh;width:62vh;transform:translateX(-50%)"><div style="position:relative;height:58vh;margin-top:-6vh;display:flex;align-items:center;justify-content:center;animation:pop .5s cubic-bezier(.2,1.6,.4,1)">${itemPic(it,'60vh')}</div></div>
+          <div style="flex:0 0 auto;position:relative;width:58vh;height:66vh;display:flex;align-items:flex-start;justify-content:center"><div class="spot" style="width:70vh;height:80vh;animation:spotOn .8s ease-out"><div class="beam"></div><div class="halo"></div><div class="floor"></div></div><div style="position:relative;height:58vh;margin-top:-6vh;display:flex;align-items:center;justify-content:center;animation:pop .5s cubic-bezier(.2,1.6,.4,1)">${itemPic(it,'60vh')}</div></div>
           <div style="flex:1;min-width:0"><div class="bh" style="font-size:12vh;line-height:1.1;word-break:keep-all">${esc(it[1])}</div><div class="sub" style="font-size:5vh;margin-top:1.5vh;color:#fff;word-break:keep-all">“${esc(it[2]||'')}”</div>
           <div style="margin-top:3vh;font-size:7vh;font-weight:900">${g.sub==='pick'?'<div style="display:flex;align-items:center;gap:2vw"><img src="assets/w/mystery_box.webp" alt="" style="height:20vh;animation:breathe 1.4s ease-in-out infinite"><span style="color:var(--dim)">가격 정하는 중… 🤫</span></div>':`<div style="display:flex;align-items:center;gap:3vw"><div style="position:relative;height:22vh;aspect-ratio:1600/900"><img src="assets/w/price_tag.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%"><div class="bh" style="position:absolute;left:8%;right:6%;top:16%;bottom:10%;display:flex;align-items:center;justify-content:center;font-size:9vh;color:var(--gold)">???</div></div><span id="pcnt" style="color:var(--mint)">${n}명 적음</span></div>`}</div></div></div>${hud()}`}}
     else if(ph==='slot'){
