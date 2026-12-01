@@ -350,7 +350,7 @@ function SCREEN(){
     else if(ph==='aging'){
       const g=S.aging;
       if(g.sub==='result')h+=resultView('숙성 7초 · '+g.round+'회차',rankOf(g.res,v=>Math.abs(v-7000)),v=>(v/1000).toFixed(2)+'초',x=>{const d=(x[1]-7000)/1000;return (d>=0?'+':'')+d.toFixed(2)});
-      else h+=`<div class="tag bh">⏳ 숙성 7초 맞히기</div><div class="sub" style="position:absolute;left:3vw;top:14vh;font-size:5.5vh">버튼을 <b style="color:#fff">꾹 누르고</b> 있다가 <b style="color:var(--gold)">딱 7초</b>라고 생각될 때 떼세요!</div>
+      else h+=`<div class="tag bh">⏳ 숙성 7초 맞히기</div><div class="sub" style="position:absolute;left:3vw;top:14vh;font-size:5.5vh">폰 버튼을 <b style="color:#fff">한 번 눌러 시작</b>, <b style="color:var(--gold)">딱 7초</b>라고 생각될 때 <b style="color:#fff">한 번 더 눌러 멈춤!</b></div>
         <div class="agebar"><div class="agefill" id="agefill" style="width:0%"></div><div class="agefog" id="agefog" style="left:100%">이제부터는 감으로!</div></div>
         <div class="sub" style="position:absolute;left:0;right:0;top:66vh;text-align:center;font-size:6vh" id="agecnt">${g.sub==='play'?'제출 '+Object.keys(g.res).length+'명':'MC가 시작하면 출발!'}</div>${hud()}`}
     else if(ph==='sushi'){
@@ -376,7 +376,7 @@ function SCREEN(){
         <div class="sub" style="font-size:3.4vh;column-count:3;column-gap:2vw">${rk.slice(3,21).map(x=>`<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x[2]}. <b style="color:#fff">${esc(nameOf(x[0]))}</b> ${won(x[1])}</div>`).join('')}</div></div>`;
         if(!rk.length)h+=`<div class="center" style="left:46vw"><div class="bh" style="font-size:8vh">아무도 안 적었어요</div></div>`}
       else{const n=Object.keys(g.res).length;
-        h+=`<div class="tag bh">💰 얼마에 팔래?</div><div class="sub" style="position:absolute;left:3vw;top:14vh;font-size:5.5vh">${g.sub==='pick'?(g.who?esc(g.who)+'님,':'')+' 이 물건을 <b style="color:var(--gold)">판다면 얼마</b>에 파시겠어요? (MC 폰에 몰래 적어 주세요)':`<b style="color:#fff">${g.who?esc(g.who)+'님':'높은 분'}</b>이 정한 가격을 맞혀라! 폰에 가격을 적으세요 — 가장 가까운 사람이 이 물건(상품)을 가져가요`}</div>
+        h+=`<div class="tag bh">💰 얼마에 팔래?</div><div class="sub" style="position:absolute;left:3vw;top:14vh;font-size:5.5vh">${g.sub==='pick'?(g.who?esc(g.who)+'님,':'')+' 이 물건을 <b style="color:var(--gold)">판다면 얼마</b>에 파시겠어요? (MC 폰에 몰래 적어 주세요)':`<b style="color:#fff">${g.who?esc(g.who)+'님':'높은 분'}</b>이 정한 가격을 맞혀라! <b style="color:var(--gold)">1원 단위까지</b> 적으세요 — 가장 가까운 사람이 이 물건(상품)을 가져가요`}</div>
         <div style="position:absolute;left:3vw;right:3vw;top:24vh;bottom:6vh;display:flex;align-items:center;gap:4vw">
           <div style="flex:0 0 auto;height:62vh;max-width:40vw;display:flex;align-items:center;justify-content:center;animation:pop .5s cubic-bezier(.2,1.6,.4,1)">${itemPic(it,'60vh')}</div>
           <div style="flex:1;min-width:0"><div class="bh" style="font-size:12vh;line-height:1.1;word-break:keep-all">${esc(it[1])}</div><div class="sub" style="font-size:5vh;margin-top:1.5vh;color:#fff;word-break:keep-all">“${esc(it[2]||'')}”</div>
@@ -477,14 +477,17 @@ function PLAYER(){
     clearInterval(local.ci);
     if(ph==='aging'){
       if(g.sub==='result'){const me=(g.res||[]).find(x=>x[0]===pid);app.innerHTML=`<div class="ph">${top()}<p>내 기록</p><div class="res bh">${me?(me[1]/1000).toFixed(2)+'초':'—'}</div><p>${me?me[2]+'등 / '+g.res.length+'명':'이번 판엔 참가 안 했어요'}</p></div>`;return}
-      if(g.sub!=='play'){app.innerHTML=`<div class="ph">${top()}<h1 class="bh">숙성 7초</h1><p>시작하면 버튼을 꾹 누르고 있다가<br><b style="color:#fff">딱 7초</b>라고 생각될 때 떼세요</p><p>(속으로 세는 건 자유!)</p></div>`;return}
+      if(g.sub!=='play'){app.innerHTML=`<div class="ph">${top()}<h1 class="bh">숙성 7초</h1><p>버튼을 <b style="color:#fff">한 번 누르면 시작</b>,<br><b style="color:var(--gold)">딱 7초</b>라고 생각될 때 <b style="color:#fff">한 번 더 누르면 멈춤</b></p><p>(시간은 안 보여요 · 속으로 세는 건 자유!)</p></div>`;return}
       if(local.aRid===g.rid&&local.aDone){app.innerHTML=`<div class="ph">${top()}<h1 class="bh">제출 완료!</h1><p>결과는 큰 화면에서 공개돼요</p></div>`;return}
       local.aRid=g.rid;local.aDone=false;
-      app.innerHTML=`<div class="ph">${top()}<p>꾹 누르고… 7초에 떼기!</p><button class="huge bh" id="hold" style="margin-top:6vw">꾹!<small>누르고 있기</small></button></div>`;
+      /* 2026-12-01 사용자 "꾹 누르는 건 실수가 잦다 → 한 번 눌러 시작, 한 번 더 눌러 멈춤" */
+      app.innerHTML=`<div class="ph">${top()}<p>한 번 눌러 시작 → 7초에 한 번 더!</p><button class="huge bh" id="hold" style="margin-top:6vw">시작<small>한 번 누르기</small></button><p id="agehint" style="margin-top:5vw">&nbsp;</p></div>`;
       const b=$('#hold');let t0=0;
-      b.addEventListener('pointerdown',e=>{e.preventDefault();if(local.aDone)return;t0=now();b.classList.add('hold');b.innerHTML='숙성 중…<small>7초에 떼기</small>';try{b.setPointerCapture(e.pointerId)}catch(_){}navigator.vibrate&&navigator.vibrate(30)});
-      const up=e=>{if(!t0||local.aDone)return;const ms=now()-t0;t0=0;if(ms<300){b.classList.remove('hold');b.innerHTML='꾹!<small>누르고 있기</small>';return}local.aDone=true;R.send('act',{pid,k:'age',ms:Math.round(ms),rid:g.rid});navigator.vibrate&&navigator.vibrate(80);draw()};
-      b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('contextmenu',e=>e.preventDefault());return}
+      b.addEventListener('pointerdown',e=>{e.preventDefault();if(local.aDone)return;
+        if(!t0){t0=now();b.classList.add('hold');b.innerHTML='숙성 중…<small>7초라고 생각되면 한 번 더!</small>';$('#agehint').textContent='⏳ 마음속으로 세는 중…';navigator.vibrate&&navigator.vibrate(30);return}
+        const ms=now()-t0;if(ms<400)return;   // 두 번 눌림 실수 막기
+        local.aDone=true;R.send('act',{pid,k:'age',ms:Math.round(ms),rid:g.rid});navigator.vibrate&&navigator.vibrate(80);draw()});
+      b.addEventListener('contextmenu',e=>e.preventDefault());return}
     if(ph==='sushi'){
       if(g.sub==='result'){const me=(g.res||[]).find(x=>x[0]===pid);app.innerHTML=`<div class="ph">${top()}<p>내 기록</p><div class="res bh">${me&&me[1]!=null?Math.abs(me[1]/1000).toFixed(3)+'초':'놓침'}</div><p>${me&&me[1]!=null?(me[1]<0?'빨랐어요':'늦었어요')+' · '+me[2]+'등':'이번 판엔 못 눌렀어요'}</p></div>`;return}
       if(g.sub!=='play'){app.innerHTML=`<div class="ph">${top()}<h1 class="bh">회전초밥</h1><p>시작하면 <b style="color:var(--gold)">오늘의 초밥</b>이 위에 크게 나와요.<br>그 초밥이 빨간 동그라미에 들어올 때<br>화면을 한 번 누르세요! (기회는 한 번)</p></div>`;return}
@@ -508,7 +511,7 @@ function PLAYER(){
       if(g.sub==='result'){const me=(g.res||[]).find(x=>x[0]===pid);app.innerHTML=`<div class="ph">${top()}<div style="height:30vw;display:flex;align-items:center">${itemPic(it,'28vw')}</div><p>정답 가격</p><div class="res bh" style="font-size:11vw">${won(g.price)}</div><p>${me?'내 답 '+won(me[1])+'<br>차이 '+won(Math.abs(me[1]-g.price))+' · <b style="color:#fff">'+me[2]+'등</b>':'이번엔 안 적었어요'}</p></div>`;if(me&&me[2]===1){SFX.fanfare();confetti(200)}return}
       if(g.sub!=='guess'){app.innerHTML=`<div class="ph">${top()}<div style="height:40vw;display:flex;align-items:center">${itemPic(it,'38vw')}</div><h1 class="bh" style="font-size:7vw">${esc(it[1])}</h1><p style="color:#fff">“${esc(it[2]||'')}”</p><p>${g.who?esc(g.who)+'님이':'높은 분이'} 가격을 정하는 중… 🤫<br>곧 여기서 가격을 적을 수 있어요</p></div>`;return}
       const mine=local.pRid===g.rid?local.pV:null;
-      app.innerHTML=`<div class="ph">${top()}<div style="height:28vw;display:flex;align-items:center">${itemPic(it,'26vw')}</div><h1 class="bh" style="font-size:6.4vw;margin-top:2vw">${esc(it[1])}</h1><p>${g.who?esc(g.who)+'님은':'높은 분은'} 얼마에 팔까?</p>
+      app.innerHTML=`<div class="ph">${top()}<div style="height:28vw;display:flex;align-items:center">${itemPic(it,'26vw')}</div><h1 class="bh" style="font-size:6.4vw;margin-top:2vw">${esc(it[1])}</h1><p>${g.who?esc(g.who)+'님은':'높은 분은'} 얼마에 팔까? <b style="color:var(--gold)">1원 단위까지!</b></p>
         <input id="pv" inputmode="numeric" pattern="[0-9]*" placeholder="숫자만 (원)" value="${mine!=null?mine:''}" style="margin-top:4vw"><p id="pko" style="color:var(--gold);font-size:6vw;font-weight:900;min-height:8vw;margin-top:2vw">${mine!=null?wonKo(mine):''}</p>
         <button class="btn" id="psend">${mine!=null?'다시 내기 (고칠 수 있어요)':'이 가격으로 내기!'}</button><p id="pdone" style="font-size:4vw">${mine!=null?'✔ '+won(mine)+' 냈어요 — 공개 전까지 고칠 수 있어요':''}</p></div>`;
       const inp=$('#pv'),ko=$('#pko');const val=()=>Math.min(1e11,parseInt(String(inp.value).replace(/[^0-9]/g,''))||0);
@@ -530,9 +533,13 @@ function MC(){
   const R=joinRoom(room,'mc'+rid(4),{bc:{st:p=>{st=p;draw()}},ready:()=>R.send('need',{})});
   const cmd=(c,a)=>{R.send('cmd',{k,c,a});navigator.vibrate&&navigator.vibrate(20)};
   window.__cmd=cmd;
+  /* 2026-12-01 사용자: 가격이 10의 배수로 딱 떨어지면 동점자가 생긴다 → 높은 분 사번을 더하거나 빼서 1원 단위까지 나오게 */
+  window.__pfinal=()=>{const v=+(window.__pv||0),sb=+(window.__psab||0),sg=window.__ps||1;if(!v)return {ok:false,msg:'가격을 적어 주세요'};const f=v+sg*sb;if(f<=0)return {ok:false,msg:'사번을 빼면 0원 아래가 돼요. 더하기로 바꿔 주세요'};return {ok:true,v:f,base:v,sb,sg}};
+  window.__pcalc=()=>{const ko=document.getElementById('pko'),fin=document.getElementById('pfin');if(!ko)return;const v=+(window.__pv||0);ko.textContent=v?wonKo(v):'';const f=__pfinal();
+    if(fin)fin.innerHTML=!v?'가격을 먼저 적어 주세요':!f.ok?'<span style="color:var(--red)">'+f.msg+'</span>':f.sb?`정답 = ${won(f.base)} ${f.sg>0?'+':'−'} 사번 ${f.sb.toLocaleString('ko-KR')}<br><b style="color:var(--gold);font-size:6vw">${won(f.v)}</b>`:`정답 = <b style="color:var(--gold);font-size:6vw">${won(f.v)}</b> <span style="color:var(--dim)">(사번 없음 — 동점이 나올 수 있어요)</span>`};
   let tab='run';
   function draw(){
-    const ae=document.activeElement;if(ae&&(ae.id==='nb'||ae.id==='pset'||ae.id==='pwho'))return;   // 신입 문장 적는 중엔 다시 그리지 않는다
+    const ae=document.activeElement;if(ae&&(ae.id==='nb'||ae.id==='pset'||ae.id==='pwho'||ae.id==='psab'))return;   // 신입 문장 적는 중엔 다시 그리지 않는다
     if(!st){app.innerHTML=`<div class="mc"><h2>연결 중… (방 ${esc(room)})</h2><p class="st">빔 화면이 켜져 있어야 해요</p></div>`;return}
     const g=st.g||{},ph=st.phase;
     let h=`<div class="mc"><div class="st">방 <b>${esc(room)}</b> · 지금 <b style="color:var(--gold)">${GAMES[ph]||'MC 연결'}</b><br>접속 ${st.online}명 / 이름 ${st.total}명 · 상품권 지급 ${st.winners.length}명</div>`;
@@ -546,8 +553,12 @@ function MC(){
     if(ph==='price'){const it=ITEMS[g.item]||ITEMS[0];h+=`</div><div class="st" style="margin-top:2vw;font-size:5vw">${it[0]} ${esc(it[1])}<br><span style="font-size:3.8vw;color:var(--dim)">${g.sub==='pick'?'가격 정하는 중':g.sub==='guess'?'맞히는 중 · '+g.n+'명 적음':'공개됨'}</span></div>
       <div class="grid" style="margin-top:2.4vw">${g.sub==='pick'?`<button onclick="__cmd('item')">🎲 다른 물건</button>`:''}${g.sub==='result'?`<button class="go" onclick="__cmd('again')">다음 물건 ▶</button>`:''}${g.sub==='guess'?`<button class="go" onclick="__cmd('reveal')">정답 공개!</button>`:''}</div>
       ${g.sub!=='result'?`<h2>높은 분 이름 (화면에 나와요, 비워도 돼요)</h2><input id="pwho" value="${esc(g.who)}" placeholder="예: 김 부장님" style="width:100%;font-size:5vw;padding:3vw;border-radius:3vw;border:0;font-family:inherit" onchange="__cmd('who',this.value)">
-      <h2>🤫 판매 가격 (높은 분께 폰을 드리세요)</h2><input id="pset" type="password" inputmode="numeric" placeholder="숫자만 — 화면에 안 보여요" style="width:100%;font-size:6vw;padding:3vw;border-radius:3vw;border:0;font-family:inherit" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,11);document.getElementById('pko').textContent=this.value?wonKo(+this.value):''"><div id="pko" style="color:var(--gold);font-weight:900;font-size:5vw;margin-top:1vw;min-height:6vw"></div>
-      <button class="wide" style="background:var(--mint);color:#06281f" onclick="const v=+document.getElementById('pset').value;if(!v){alert('가격을 적어 주세요');return}__cmd('setprice',v+${PMASK(k)});document.getElementById('pset').value='';document.getElementById('pko').textContent='';alert('가격 확정! ${g.sub==='guess'?'(고쳤어요)':'이제 모두 맞히기 시작'}')">${g.set?'가격 고치기':'가격 확정 → 맞히기 시작'}</button>`:''}<div class="grid">`}
+      <h2>🤫 판매 가격 (높은 분께 폰을 드리세요)</h2><input id="pset" type="password" inputmode="numeric" placeholder="숫자만 — 화면에 안 보여요" value="${esc(window.__pv||'')}" style="width:100%;font-size:6vw;padding:3vw;border-radius:3vw;border:0;font-family:inherit" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,11);window.__pv=this.value;__pcalc()"><div id="pko" style="color:var(--gold);font-weight:900;font-size:5vw;margin-top:1vw;min-height:6vw"></div>
+      <h2>사번으로 끝자리 만들기 (동점 막기)</h2>
+      <div class="grid"><button id="psp" class="${(window.__ps||1)>0?'on':''}" onclick="window.__ps=1;this.classList.add('on');document.getElementById('psm').classList.remove('on');__pcalc()">＋ 사번 더하기</button><button id="psm" class="${(window.__ps||1)<0?'on':''}" onclick="window.__ps=-1;this.classList.add('on');document.getElementById('psp').classList.remove('on');__pcalc()">－ 사번 빼기</button></div>
+      <input id="psab" type="password" inputmode="numeric" placeholder="사번 (숫자만, 비워도 돼요)" value="${esc(window.__psab||'')}" style="width:100%;font-size:5.5vw;padding:3vw;border-radius:3vw;border:0;font-family:inherit;margin-top:2.4vw" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10);window.__psab=this.value;__pcalc()">
+      <div id="pfin" class="st" style="margin-top:2vw;font-size:4.4vw;line-height:1.5"></div>
+      <button class="wide" style="background:var(--mint);color:#06281f" onclick="const f=__pfinal();if(!f.ok){alert(f.msg);return}__cmd('setprice',f.v+${PMASK(k)});window.__pv='';window.__psab='';['pset','psab'].forEach(i=>document.getElementById(i).value='');__pcalc();alert('가격 확정! 정답 '+won(f.v)+' ${g.sub==='guess'?'(고쳤어요)':'— 이제 모두 맞히기 시작'}')">${g.set?'가격 고치기':'가격 확정 → 맞히기 시작'}</button>`:''}<div class="grid">`}
     if(ph==='slot')h+=`<button class="go" onclick="__cmd('start')">돌리기!</button><button onclick="__cmd('excl',${st.excl?0:1})">${st.excl?'받은 사람 빼기 ✔':'받은 사람도 포함'}</button>`;
     h+=`</div>`;
     if(['aging','sushi','price','ttl','slot'].includes(ph))h+=`<h2>상품권</h2><div class="grid"><button onclick="__cmd('prize',1)">🎁 1등 지급</button><button onclick="__cmd('prize',3)">🎁 1~3등 지급</button></div>`;
@@ -555,7 +566,7 @@ function MC(){
     h+=`<h2>신입 문장 (이름 | 문장1 | 문장2 | 문장3 | 거짓번호)</h2><textarea id="nb" oninput="localStorage.setItem('hs_nb_${room}',JSON.stringify(this.value))" placeholder="${esc(SAMPLE_NEWBIES)}">${esc(ls.get('hs_nb_'+room,''))}</textarea><button class="wide" onclick="localStorage.setItem('hs_nb_${room}',JSON.stringify(document.getElementById('nb').value));__cmd('newbies',document.getElementById('nb').value);alert('보냈어요')">신입 문장 보내기</button>`;
     h+=`<h2>참가자 (눌러서 내보내기)</h2><div class="st" style="font-size:3.6vw">${Object.entries(st.names).map(([p,n])=>`<span onclick="if(confirm('${esc(n)} 내보내기?'))__cmd('kick','${p}')" style="display:inline-block;margin:1vw;padding:1vw 2vw;background:#1b5b8a;border-radius:2vw">${esc(n)}</span>`).join('')}</div>`;
     h+=`<h2>기타</h2><div class="grid"><button onclick="__cmd('sound')">🔊 소리 시험</button><button class="warn" onclick="if(confirm('전부 처음부터? (이름 · 상품권 기록 삭제)'))__cmd('reset')">전체 초기화</button></div><p class="st" style="margin-top:3vw;font-size:3.4vw">빔 화면 주소: ${esc(BASE)}?r=screen&room=${esc(room)}<br>(빔 화면을 새로 고쳐도 진행 상태는 그대로예요)</p><div style="height:20vw"></div></div>`;
-    const y=$('.mc')?$('.mc').scrollTop:0;app.innerHTML=h;$('.mc').scrollTop=y}
+    const y=$('.mc')?$('.mc').scrollTop:0;app.innerHTML=h;$('.mc').scrollTop=y;if(window.__pcalc)__pcalc()}
   draw();
 }
 
