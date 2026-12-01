@@ -20,6 +20,8 @@ button{font-family:inherit;border:0;cursor:pointer}
 .waves{position:absolute;left:0;right:0;bottom:0;height:22vh;opacity:.35;background:repeating-linear-gradient(90deg,transparent 0 6vh,rgba(255,255,255,.05) 6vh 6.4vh)}
 .bubbles span{position:absolute;bottom:-5vh;border-radius:50%;background:rgba(255,255,255,.08);animation:rise linear infinite}
 @keyframes rise{to{transform:translateY(-120vh)}}
+.brand{position:absolute;left:50%;top:2.6vh;height:6.5vh;transform:translateX(-50%);opacity:.92;z-index:2;pointer-events:none}
+.tlogo{height:.9em;vertical-align:-.08em;margin-right:.35em}
 .title{position:absolute;left:3vw;top:5vh;font-size:13vh;letter-spacing:.02em;color:var(--sal2);text-shadow:0 .8vh 0 #7a2a17,0 0 4vh rgba(255,122,89,.6)}
 .sub{color:var(--dim);font-size:4.4vh;font-weight:700}
 .big{font-size:22vh;line-height:1}
@@ -199,6 +201,7 @@ function joinRoom(room,pkey,handlers,client,host){
 /* ---------------- 게임 이름 ---------------- */
 const VER='2026-12-01d';   // 빔 화면 · 폰 · MC 가 같은 판인지 확인 (다르면 MC 에 새로고침 안내)
 const TITLE='K5 물류파트 송년회';
+const LOGO='assets/amkor_logo_white.png';   // 2026-12-01 사용자가 준 회사 로고 (흰색판 — 어두운 화면용)
 const TAGS=['파레트는 내려놓고 잔은 들고','건배사는 짧게, 박수는 길게','오늘 마신 술은 연봉에 반영되지 않습니다','1차는 필수, 2차는 자율, 3차는 전설','부장님 노래는 딱 한 곡만','내일 아침 숙취는 각자의 몫','오늘만큼은 잔 비우기가 업무입니다','고기는 막내 말고 다 같이 굽기'];
 const GAMES={lobby:'입장',cheers:'건배 게이지',aging:'숙성 7초',sushi:'회전초밥',price:'얼마에 팔래?',ttl:'신입 진실 or 거짓',slot:'상품권 추첨'};
 /* 얼마에 팔래? (2026-12-01 사용자 아이디어): 아무 물건이나 띄우고 → 높은 분이 '이걸 판다면 얼마?' 를 MC 폰에 몰래 적고 → 모두 폰으로 가격 맞히기 → 가장 가까운 사람이 상품 */
@@ -333,14 +336,14 @@ function SCREEN(){
   function hud(){return `<div class="hud">접속 <b>${Object.keys(online).length}</b> / ${Object.keys(S.names).length}명</div>`}
   function stopAnim(){if(anim){cancelAnimationFrame(anim);anim=null}}
   function draw(){
-    stopAnim();const ph=S.phase;let h='<div class="scr">'+bubbles();
+    stopAnim();const ph=S.phase;let h='<div class="scr">'+bubbles()+(ph!=='setup'&&ph!=='lobby'?`<img class="brand" src="${LOGO}" alt="">`:'');
     if(ph==='setup'){
-      h+=`<div class="title bh">${TITLE}</div><div class="center"><div style="display:flex;gap:6vw;align-items:center">
+      h+=`<div class="title bh"><img class="tlogo" src="${LOGO}" alt="">${TITLE}</div><div class="center"><div style="display:flex;gap:6vw;align-items:center">
       <div style="text-align:center"><div class="qrbox" style="width:46vh;height:46vh"><img src="${qrImg(mcUrl,6)}"></div><div class="sub" style="margin-top:2vh">MC 폰으로 찍고 비밀번호 입력</div></div>
       <div style="text-align:left;max-width:50vw"><div class="bh" style="font-size:9vh;color:var(--gold)">MC 연결 화면</div><div class="sub" style="margin-top:2vh">MC 폰에서 <b style="color:#fff">‘입장 화면 열기’</b>를 누르면<br>참가 QR 화면으로 넘어가요</div><div class="sub" style="margin-top:2vh">방 코드 <span class="pill" style="color:#fff">${room}</span></div></div></div></div>`}
     else if(ph==='lobby'){
       const nm=Object.entries(S.names);
-      h+=`<div class="title bh" style="font-size:11vh">${TITLE}</div><div class="sub" id="tagline" style="position:absolute;left:3vw;top:19vh;color:var(--gold);font-size:4.6vh">${TAGS[0]}</div><div class="sub" style="position:absolute;left:3vw;top:25.5vh;font-size:4vh">QR 찍고 이름 넣으면 끝!</div>
+      h+=`<div class="title bh" style="font-size:11vh"><img class="tlogo" src="${LOGO}" alt="">${TITLE}</div><div class="sub" id="tagline" style="position:absolute;left:3vw;top:19vh;color:var(--gold);font-size:4.6vh">${TAGS[0]}</div><div class="sub" style="position:absolute;left:3vw;top:25.5vh;font-size:4vh">QR 찍고 이름 넣으면 끝!</div>
       <div class="qrbox" style="position:absolute;left:3vw;top:33vh;width:56vh;height:56vh"><img src="${qrImg(playUrl,8)}"></div>
       <div class="names" style="left:calc(6vw + 56vh);right:3vw;top:31vh;bottom:4vh">${nm.map(([p,n])=>`<div class="nm ${online[p]?'':'off'}">${esc(n)}${isWin(p)?'<span class="gift">🎁</span>':''}</div>`).join('')}</div>${hud()}`}
     else if(ph==='cheers'){
@@ -452,7 +455,7 @@ function PLAYER(){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}R.send('need',{})}});
   const myName=()=>st&&st.names&&st.names[pid]||name;
   const top=()=>`<div class="me"><span>🙋 ${esc(myName())}</span><span>${st?GAMES[st.phase]||'':''}</span></div>`;
-  function joinView(){app.innerHTML=`<div class="ph"><h1 class="bh">${TITLE}</h1><p style="color:var(--gold)">${TAGS[Math.random()*TAGS.length|0]}</p><p>화면에 보일 이름을 적어 주세요</p><input id="nm" maxlength="10" placeholder="이름" value="${esc(name)}"><button class="btn" id="go">입장!</button></div>`;
+  function joinView(){app.innerHTML=`<div class="ph"><img src="${LOGO}" alt="" style="width:46vw;margin-bottom:5vw"><h1 class="bh">${TITLE}</h1><p style="color:var(--gold)">${TAGS[Math.random()*TAGS.length|0]}</p><p>화면에 보일 이름을 적어 주세요</p><input id="nm" maxlength="10" placeholder="이름" value="${esc(name)}"><button class="btn" id="go">입장!</button></div>`;
     $('#go').onclick=()=>{const v=$('#nm').value.trim();if(!v){$('#nm').focus();return}name=v.slice(0,10);ls.set('hs_name_'+room,name);joined=true;audio();hello();draw()}}
   let lastKey='';
   function onState(prev){
