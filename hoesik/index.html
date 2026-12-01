@@ -230,7 +230,9 @@ const ITEMS=[
  ['⌚','스마트워치','걸음 수는 거짓말을 안 한다','items/13.png'],
  ['🌬️','공기청정기','켜 두면 마음까지 맑아지는 기계','items/14.png'],
  ['✈️','제주도 왕복 항공권 2장','휴가 신청서랑 세트로 드려요','items/15.png'],
- ['🪙','순금 한 돈','요즘 시세 아는 사람 손?','items/16.png']];
+ ['🪙','순금 한 돈','요즘 시세 아는 사람 손?','items/16.png'],
+ ['🛒','물류 자키 · 핸드파레트','밀어 본 사람만 그 무게를 안다','items/17.png']];
+const ROLL_MS=5400;   // 물건 고르기 연출: 빠르게 휙휙 → 점점 느려지며 멈춤
 
 function itemPic(it,size){return it[3]?`<img src="${it[3]}" alt="" style="height:${size};max-width:100%;object-fit:contain;border-radius:2vh;box-shadow:0 2vh 4vh rgba(0,0,0,.45)" onerror="this.outerHTML='<span style=&quot;font-size:${size};line-height:1&quot;>${it[0]}</span>'">`:`<span style="font-size:${size};line-height:1">${it[0]}</span>`}
 function won(n){n=Math.round(n||0);return n.toLocaleString('ko-KR')+'원'}
@@ -278,7 +280,7 @@ function SCREEN(){
     if(S.phase==='sushi')o.g={sub:S.sushi.sub,rid:S.sushi.rid,round:S.sushi.round,seed:S.sushi.seed,speed:S.sushi.speed,n:Object.keys(S.sushi.res).length,res:S.sushi.sub==='result'?rankOf(S.sushi.res,v=>v==null?1e9:Math.abs(v)):null};
     if(S.phase==='ttl'){const nb=S.newbies[S.ttl.i];o.g={sub:S.ttl.sub,rid:S.ttl.rid,i:S.ttl.i,cnt:S.newbies.length,nb:nb?{name:nb.name,s:nb.s,lie:S.ttl.sub==='reveal'?nb.lie:null}:null,n:Object.keys(S.ttl.ans).length,score:S.ttl.sub!=='q'?rankOf(S.ttl.score,v=>-v):null,left:S.ttl.sub==='q'?Math.max(0,15000-(Date.now()-S.ttl.at)):0}}
     if(S.phase==='slot')o.g={sub:S.slot.sub,win:S.slot.win};
-    if(S.phase==='price'){const g=S.price;o.g={sub:g.sub,rid:g.rid,item:g.item,it:ITEMS[g.item]||ITEMS[0],n:Object.keys(g.res).length,set:g.price!=null,price:g.sub==='result'?g.price:null,base:g.sub==='result'?g.base:null,adj:g.sub==='result'?g.adj:null,res:g.sub==='result'?priceRank():null}}
+    if(S.phase==='price'){const g=S.price;const rolling=!!g.rollAt&&Date.now()-g.rollAt<ROLL_MS;o.g={sub:g.sub,rid:g.rid,rolling,item:rolling?-1:g.item,it:rolling?null:(ITEMS[g.item]||ITEMS[0]),n:Object.keys(g.res).length,set:g.price!=null,price:g.sub==='result'?g.price:null,base:g.sub==='result'?g.base:null,adj:g.sub==='result'?g.adj:null,res:g.sub==='result'?priceRank():null}}
     if(S.last)o.last=S.last;
     return o}
   function bcast(){R.send('st',pub())}
@@ -304,13 +306,13 @@ function SCREEN(){
       if(a==='sushi')S.sushi={round:S.sushi.round,sub:'ready',res:{},rid:rid(5)};
       if(a==='ttl')S.ttl={i:0,sub:'ready',ans:{},score:S.ttl.score||{},rid:rid(5)};
       if(a==='slot')S.slot={sub:'ready',win:null};
-      if(a==='price')S.price={sub:'pick',item:Math.random()*ITEMS.length|0,res:{},round:S.price.round||0,rid:rid(5)};
+      if(a==='price')S.price={sub:'pick',item:Math.random()*ITEMS.length|0,res:{},round:S.price.round||0,rid:rid(5),rollAt:Date.now()};
       SFX.ding()}
     if(S.phase==='price'){const g=S.price;
-      if(c==='item'&&g.sub!=='result'&&g.sub!=='guess'){g.item=(a==null?(g.item+1+(Math.random()*(ITEMS.length-1)|0))%ITEMS.length:a|0);g.price=null;g.sub='pick';SFX.pop()}
+      if(c==='item'&&g.sub!=='result'&&g.sub!=='guess'){g.item=(a==null?(g.item+1+(Math.random()*(ITEMS.length-1)|0))%ITEMS.length:a|0);g.price=null;g.sub='pick';g.rollAt=Date.now()}
       if(c==='setprice'&&g.sub!=='result'){const M=PMASK(key||S.mk);const o=typeof a==='object'&&a?a:{f:a,b:a,s:M};const v=Math.round((+o.f||0)-M);if(v>0){g.price=v;g.base=Math.round((+o.b||0)-M);g.adj=Math.round((+o.s||0)-M);if(g.sub==='pick'){g.sub='guess';g.res={};g.rid=rid(5);g.round++;SFX.go()}else SFX.ding()}}
       if(c==='reveal'&&g.sub==='guess'&&g.price!=null){g.sub='result';SFX.drum(20)}
-      if(c==='again'){S.price={sub:'pick',item:(g.item+1+(Math.random()*(ITEMS.length-1)|0))%ITEMS.length,res:{},round:g.round,rid:rid(5)};SFX.pop()}}
+      if(c==='again'){S.price={sub:'pick',item:(g.item+1+(Math.random()*(ITEMS.length-1)|0))%ITEMS.length,res:{},round:g.round,rid:rid(5),rollAt:Date.now()}}}
     if(c==='start'){
       if(S.phase==='aging'){S.aging={round:S.aging.round+1,sub:'play',res:{},rid:rid(5),at:Date.now()};SFX.go()}
       if(S.phase==='sushi'){const r=S.sushi.round+1;S.sushi={round:r,sub:'play',res:{},rid:rid(5),seed:(Math.random()*1e9)|0,speed:1+(r-1)*.35,at:Date.now()};SFX.go();setTimeout(()=>{if(S.phase==='sushi'&&S.sushi.sub==='play'){S.sushi.sub='result';save();draw();bcast();SFX.drum();setTimeout(SFX.fanfare,1000)}},sushiPlan(S.sushi.seed,S.sushi.speed).end+1800)}
@@ -383,6 +385,12 @@ function SCREEN(){
         ${g.sub==='q'?`<div class="timer" id="ttltimer" style="width:100%"></div>`:''}
         <div class="ttlq">${nb.s.map((s,i)=>`<div class="opt ${g.sub==='reveal'&&i===nb.lie?'lie':''}"><div class="k bh">${i+1}</div><div class="t">${esc(s)}</div>${g.sub==='reveal'?`<div class="bar" style="width:${cnt[i]/tot*100}%"></div><div class="cnt">${cnt[i]}명</div>`:''}</div>`).join('')}</div>
         <div class="sub" style="position:absolute;left:0;right:0;bottom:5vh;text-align:center;font-size:5vh" id="ttlcnt">${g.sub==='ready'?'MC가 시작하면 폰으로 거짓을 고르세요':g.sub==='q'?'답한 사람 '+Object.keys(g.ans).length+'명':esc(nb.name)+' 님, 한마디 부탁해요! 🎤'}</div>${hud()}`}}
+    else if(ph==='price'&&S.price.rollAt&&Date.now()-S.price.rollAt<ROLL_MS){
+      h+=`<div class="tag bh">💰 얼마에 팔래?</div><div class="sub" style="position:absolute;left:0;right:0;top:12vh;text-align:center;font-size:6vh;color:#fff">두구두구… 오늘의 물건은?</div>
+        <div id="rollname" class="bh" style="position:absolute;left:0;right:0;top:20vh;text-align:center;font-size:9vh;color:var(--gold);text-shadow:0 .6vh 1.6vh #000;z-index:2"></div>
+        <div style="position:absolute;left:0;right:0;top:32vh;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end">
+          <img src="assets/w/auction_stage.webp" alt="" style="position:absolute;left:50%;bottom:-8vh;width:56vh;transform:translateX(-50%)">
+          <div id="rollpic" style="position:relative;height:42vh;display:flex;align-items:center;justify-content:center;margin-bottom:13vh"></div></div>`}
     else if(ph==='price'){
       const g=S.price,it=ITEMS[g.item]||ITEMS[0];
       if(g.sub==='result'){const rk=priceRank();
@@ -410,6 +418,7 @@ function SCREEN(){
     if(ph==='slot')slotDraw();
     if(ph==='ttl'&&S.ttl.sub==='q')ttlAnim();
     if(ph==='price'&&S.price.sub==='result')priceReveal();
+    if(ph==='price'&&S.price.rollAt&&Date.now()-S.price.rollAt<ROLL_MS)priceRoll();
   }
   function drawLive(){ // 다시 그리지 않고 숫자만
     if(S.phase==='cheers'){const c=S.cheers,pc=Math.min(100,Math.round(c.total/c.target*100)),b=$('#beer'),t=$('#pct');if(b)b.style.width=pc+'%';if(t)t.textContent=c.done?'건배!!!':pc+'%'}
@@ -425,6 +434,17 @@ function SCREEN(){
     h+=`</div><div class="rest">${rest.map(x=>`<div>${x[2]}. <b>${esc(nameOf(x[0]))}</b> ${fmt(x[1])}</div>`).join('')}</div>`;
     if(!rk.length)h+=`<div class="center"><div class="bh" style="font-size:10vh">아직 기록이 없어요</div></div>`;
     setTimeout(()=>confetti(160,.35,.25),1900);return h}
+  /* 물건 고르기 연출 (2026-12-01 사용자 "모든 물건을 빠르게 보여 주다가 마지막에 느려지며 골라지게") */
+  let rollTimer=null;
+  function priceRoll(){
+    clearTimeout(rollTimer);const g=S.price,at=g.rollAt,target=g.item,N=30;
+    const order=[];let k=Math.random()*ITEMS.length|0;for(let i=0;i<N;i++){k=(k+1+(Math.random()*3|0))%ITEMS.length;order.push(k)}order[N-1]=target;if(order[N-2]===target)order[N-2]=(target+1)%ITEMS.length;
+    const T=i=>{const x=i/(N-1);return (ROLL_MS-600)*(.88*Math.pow(x,4.5)+.12*x)};   // 처음엔 휙휙, 끝으로 갈수록 길게
+    const pic=$('#rollpic'),nm=$('#rollname');
+    const show=(i)=>{if(S.price.rollAt!==at||S.phase!=='price')return;const it=ITEMS[order[i]];if(pic){pic.innerHTML=itemPic(it,'40vh');pic.firstElementChild&&pic.firstElementChild.animate([{transform:'scale(.82)',opacity:.4},{transform:'scale(1)',opacity:1}],{duration:Math.min(260,80+i*8),easing:'ease-out'})}if(nm)nm.textContent=it[1];
+      if(i<N-1){SFX.tick();const el=Date.now()-at,next=T(i+1);rollTimer=setTimeout(()=>show(i+1),Math.max(15,next-el))}
+      else{SFX.drum(6);setTimeout(()=>{SFX.fanfare();confetti(220,.5,.4)},450);rollTimer=setTimeout(()=>{if(S.price.rollAt===at){draw();bcast()}},Math.max(900,ROLL_MS-(Date.now()-at)+700))}};
+    const el=Date.now()-at;let i0=0;while(i0<N-1&&T(i0+1)<el)i0++;show(i0)}
   function priceReveal(){ // 북소리 → 숫자가 0 부터 차오르다 정답에서 쾅 → 순위
     const el=$('#pnum'),rk=$('#prank'),P=S.price.price;if(!el)return;if(S.price.shown===S.price.rid){el.textContent=won(P);if(rk)rk.style.opacity=1;return}S.price.shown=S.price.rid;save();const t0=Date.now(),D=2600;   // 지급 등으로 다시 그릴 땐 숫자를 다시 굴리지 않는다
     const loop=()=>{const k=Math.min(1,(Date.now()-t0)/D);const e=1-Math.pow(1-k,3);el.textContent=won(P*e*(k<1?(.9+Math.random()*.1):1));if(k<1){anim=requestAnimationFrame(loop)}else{el.textContent=won(P);el.classList.add('flash');SFX.fanfare();confetti(260,.2,.35);setTimeout(()=>{if(rk)rk.style.opacity=1},500)}};loop()}
@@ -442,6 +462,7 @@ function SCREEN(){
     let k=0;const tk=()=>{if(k>40)return;SFX.tick();k++;setTimeout(tk,40+k*k*2.2)};tk();
     setTimeout(()=>{S.slot.sub='done';S.last=null;save();SFX.fanfare();confetti(320);const r=$('#slotres');if(r)r.innerHTML=`<div class="bh" style="font-size:14vh;color:var(--gold)">🎉 ${esc(nameOf(S.slot.win))} 🎉</div>`;bcast()},7200)}
   addEventListener('resize',()=>{sizeFx();if(S.phase==='slot')slotDraw()});
+  ITEMS.forEach(it=>{if(it[3]){const im=new Image();im.src=it[3]}});
   draw();
   window.__S=()=>S;
 }
@@ -475,7 +496,7 @@ function PLAYER(){
     if(!joined)return;
     if(st.names&&!st.names[pid]&&prev&&prev.names&&prev.names[pid]){/* 내보내짐 */}
     if(st.last&&st.last.prize&&st.last.prize.includes(pid)&&local.prizeShown!==st.last.t){local.prizeShown=st.last.t;showWon()}
-    const key=st.phase+'|'+(st.g?(st.g.rid||'')+'|'+(st.g.sub||'')+'|'+(st.g.done?1:0)+'|'+(st.g.i??'')+'|'+(st.g.item??'')+'|'+(st.g.it?st.g.it[1]:''):'');
+    const key=st.phase+'|'+(st.g?(st.g.rid||'')+'|'+(st.g.sub||'')+'|'+(st.g.done?1:0)+'|'+(st.g.i??'')+'|'+(st.g.item??'')+'|'+(st.g.it?st.g.it[1]:'')+'|'+(st.g.rolling?1:0):'');
     if(key!==lastKey){lastKey=key;draw()}else live()}
   function showWon(){const d=document.createElement('div');d.className='won bh';d.innerHTML='<img src="assets/w/giftcard.webp" alt="" style="width:70vw"><div>상품권<br>당첨!</div>';document.body.appendChild(d);confetti(200);SFX.fanfare();navigator.vibrate&&navigator.vibrate([200,100,200,100,400]);setTimeout(()=>d.remove(),5000)}
   function live(){const g=st&&st.g;if(!g)return;if(st.phase==='cheers'){const e=$('#cpct');if(e)e.textContent=g.done?'건배!!!':Math.round(g.total/g.target*100)+'%'}}
@@ -523,6 +544,7 @@ function PLAYER(){
       app.innerHTML=`<div class="ph">${top()}<p><b style="color:#fff">${esc(nb.name)}</b>의 거짓말은?</p><div class="opts">${nb.s.map((s,i)=>`<button data-i="${i}" class="${mine===i?'sel':''}">${i+1}. ${esc(s)}</button>`).join('')}</div></div>`;
       document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(local.tRid===g.rid)return;local.tRid=g.rid;local.tC=+b.dataset.i;R.send('act',{pid,k:'ttl',c:+b.dataset.i,rid:g.rid});navigator.vibrate&&navigator.vibrate(40);b.classList.add('sel');document.querySelectorAll('.opts button').forEach(x=>x.disabled=true)});return}
     if(ph==='price'){
+      if(g.rolling){app.innerHTML=`<div class="ph">${top()}<div style="font-size:26vw">🎲</div><h1 class="bh">오늘의 물건은?</h1><p>두구두구… 큰 화면을 봐 주세요!</p></div>`;return}
       const it=g.it||ITEMS[g.item]||ITEMS[0];   // 물건은 빔 화면이 보낸 그대로 (판이 달라도 같은 물건)
       if(g.sub==='result'){const me=(g.res||[]).find(x=>x[0]===pid);app.innerHTML=`<div class="ph">${top()}<div style="height:30vw;display:flex;align-items:center">${itemPic(it,'28vw')}</div><p>적은 가격 ${won(g.base??g.price)}${g.adj?` ${g.adj>0?'+':'−'} 사번 ${Math.abs(g.adj).toLocaleString('ko-KR')}`:''}<br>= 정답</p><div class="res bh" style="font-size:11vw">${won(g.price)}</div><p>${me?'내 답 '+won(me[1])+'<br>차이 '+won(Math.abs(me[1]-g.price))+' · <b style="color:#fff">'+me[2]+'등</b>':'이번엔 안 적었어요'}</p></div>`;if(me&&me[2]===1){SFX.fanfare();confetti(200)}return}
       if(g.sub!=='guess'){app.innerHTML=`<div class="ph">${top()}<div style="height:40vw;display:flex;align-items:center">${itemPic(it,'38vw')}</div><h1 class="bh" style="font-size:7vw">${esc(it[1])}</h1><p style="color:#fff">“${esc(it[2]||'')}”</p><p>이 물건을 판다면 얼마에 파시겠어요? 🤫<br>곧 여기서 가격을 적을 수 있어요</p></div>`;return}
@@ -566,7 +588,7 @@ function MC(){
     if(ph==='aging')h+=`<button class="go" onclick="__cmd('start')">${g.sub==='play'?'다시 시작':'시작!'}</button><button onclick="__cmd('reveal')">결과 공개</button><div class="st">${g.sub==='play'?'제출 '+g.n+'명':g.sub==='result'?'공개됨':'대기'}</div>`;
     if(ph==='sushi')h+=`<button class="go" onclick="__cmd('start')">${g.round?'다음 판 · 더 빠르게':'시작!'}</button><button onclick="__cmd('reveal')">결과 공개</button><div class="st">${g.sub==='play'?'누른 사람 '+g.n+'명':g.sub==='result'?'공개됨':'대기'}</div>`;
     if(ph==='ttl')h+=`<button class="go" onclick="__cmd('start')">문제 내기</button><button onclick="__cmd('reveal')">정답 공개</button><button onclick="__cmd('next')">다음 신입 ▶</button><div class="st">${g.nb?esc(g.nb.name)+' · '+(g.i+1)+'/'+g.cnt:'최종'} · 답 ${g.n||0}명</div>`;
-    if(ph==='price'){const it=g.it||ITEMS[g.item]||ITEMS[0];h+=`</div><div class="st" style="margin-top:2vw;font-size:5vw">${it[0]} ${esc(it[1])}<br><span style="font-size:3.8vw;color:var(--dim)">${g.sub==='pick'?'가격 정하는 중':g.sub==='guess'?'맞히는 중 · '+g.n+'명 적음':'공개됨'}</span></div>
+    if(ph==='price'){const it=g.it||ITEMS[g.item]||ITEMS[0];h+=`</div><div class="st" style="margin-top:2vw;font-size:5vw">${g.rolling?'🎲 물건 고르는 중…':it[0]+' '+esc(it[1])}<br><span style="font-size:3.8vw;color:var(--dim)">${g.sub==='pick'?'가격 정하는 중':g.sub==='guess'?'맞히는 중 · '+g.n+'명 적음':'공개됨'}</span></div>
       <div class="grid" style="margin-top:2.4vw">${g.sub==='pick'?`<button onclick="__cmd('item')">🎲 다른 물건</button>`:''}${g.sub==='result'?`<button class="go" onclick="__cmd('again')">다음 물건 ▶</button>`:''}${g.sub==='guess'?`<button class="go" onclick="__cmd('reveal')">정답 공개!</button>`:''}</div>
       ${g.sub!=='result'?`<h2>🤫 판매 가격</h2><input id="pset" type="password" inputmode="numeric" placeholder="숫자만 — 화면에 안 보여요" value="${esc(window.__pv||'')}" style="width:100%;font-size:6vw;padding:3vw;border-radius:3vw;border:0;font-family:inherit" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,11);window.__pv=this.value;__pcalc()"><div id="pko" style="color:var(--gold);font-weight:900;font-size:5vw;margin-top:1vw;min-height:6vw"></div>
       <h2>사번 더하기 · 빼기</h2>
