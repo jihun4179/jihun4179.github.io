@@ -16,12 +16,18 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:'Noto Sa
 #app{position:fixed;inset:0}
 button{font-family:inherit;border:0;cursor:pointer}
 /* ---------- 큰 화면 (가로 3.5:1) ---------- */
-.scr{position:absolute;inset:0;background:radial-gradient(120% 140% at 50% 120%,#12466e 0%,var(--bg2) 40%,var(--bg) 75%);overflow:hidden}
-.waves{position:absolute;left:0;right:0;bottom:0;height:22vh;opacity:.35;background:repeating-linear-gradient(90deg,transparent 0 6vh,rgba(255,255,255,.05) 6vh 6.4vh)}
+.scr{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,14,35,.30),rgba(5,14,35,.70)),url(assets/w/bg_wide.webp) center/cover,var(--bg);overflow:hidden}
+.scr.game{background:linear-gradient(180deg,rgba(5,14,35,.62),rgba(5,14,35,.86)),url(assets/w/bg_wide.webp) center/cover,var(--bg)}
+.waves{display:none;position:absolute;left:0;right:0;bottom:0;height:22vh;opacity:.35;background:repeating-linear-gradient(90deg,transparent 0 6vh,rgba(255,255,255,.05) 6vh 6.4vh)}
 .bubbles span{position:absolute;bottom:-5vh;border-radius:50%;background:rgba(255,255,255,.08);animation:rise linear infinite}
 @keyframes rise{to{transform:translateY(-120vh)}}
 .brand{position:absolute;left:50%;top:2.6vh;height:6.5vh;transform:translateX(-50%);opacity:.92;z-index:2;pointer-events:none}
 .tlogo{height:.9em;vertical-align:-.08em;margin-right:.35em}
+.trow{position:absolute;left:2.5vw;top:3vh;height:17vh;display:flex;align-items:center;gap:1.6vw;z-index:2}
+.trow .lg{height:8.5vh}
+.tplate{position:relative;height:17vh;aspect-ratio:2400/520;background:url(assets/w/title_plate.webp) center/100% 100% no-repeat;filter:drop-shadow(0 1.2vh 2vh rgba(0,0,0,.5))}
+.tplate .mas{position:absolute;left:2.4%;top:28%;height:56%;aspect-ratio:1;object-fit:contain}
+.tplate .tx{position:absolute;left:12.5%;right:13.5%;top:22%;bottom:16%;display:flex;align-items:center;justify-content:center;font-size:5.6vh;color:#fff;white-space:nowrap;text-shadow:0 .5vh 0 rgba(0,0,0,.35)}
 .title{position:absolute;left:3vw;top:5vh;font-size:13vh;letter-spacing:.02em;color:var(--sal2);text-shadow:0 .8vh 0 #7a2a17,0 0 4vh rgba(255,122,89,.6)}
 .sub{color:var(--dim);font-size:4.4vh;font-weight:700}
 .big{font-size:22vh;line-height:1}
@@ -91,7 +97,7 @@ canvas.fx{position:fixed;inset:0;pointer-events:none;z-index:40}
 .opt.lie:after{content:'거짓!';position:absolute;right:2vw;top:2vh;font-size:8vh;font-family:'Black Han Sans';transform:rotate(8deg);color:#fff;border:.6vh solid #fff;padding:0 1.5vh;border-radius:1.5vh}
 .timer{position:absolute;left:0;top:0;height:1.4vh;background:var(--gold);transition:width .2s linear}
 /* ---------- 폰 ---------- */
-.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6vw;text-align:center;background:linear-gradient(180deg,#0b2a45,#06182b)}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6vw;text-align:center;background:linear-gradient(180deg,rgba(6,20,45,.45),rgba(6,20,45,.75)),url(assets/w/phone_bg.webp) center/cover,#06182b}
 .ph h1{font-size:9vw;color:var(--sal2)}
 .ph p{color:var(--dim);font-size:4.6vw;font-weight:700;margin-top:2vw;line-height:1.5}
 .ph input{width:100%;font-size:7vw;padding:4vw;border-radius:4vw;border:0;text-align:center;font-weight:900;margin-top:6vw;font-family:inherit}
@@ -99,7 +105,8 @@ canvas.fx{position:fixed;inset:0;pointer-events:none;z-index:40}
 .btn:active{transform:translateY(1.5vw);box-shadow:0 .5vw 0 #8a3a22}
 .btn[disabled]{filter:grayscale(1) brightness(.6)}
 .huge{width:72vw;height:72vw;max-width:60vh;max-height:60vh;border-radius:50%;font-size:14vw;font-weight:900;color:#2b1206;background:radial-gradient(circle at 35% 30%,#ffd9c7,var(--sal) 60%,#c24a2c);box-shadow:0 3vw 0 #7a2a17,0 0 10vw rgba(255,122,89,.45);display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.1}
-.huge.hold{transform:scale(.94);background:radial-gradient(circle at 35% 30%,#fff1c2,var(--gold) 60%,#b88a00);box-shadow:0 1vw 0 #6b4d00,0 0 14vw rgba(255,210,63,.7)}
+.huge{background:url(assets/w/btn_round.webp) center/100% 100% no-repeat!important;box-shadow:none!important;color:#3a1206;text-shadow:0 .4vw 0 rgba(255,255,255,.35)}
+.huge.hold{filter:brightness(1.18) saturate(1.2);transform:scale(.94);background:radial-gradient(circle at 35% 30%,#fff1c2,var(--gold) 60%,#b88a00);box-shadow:0 1vw 0 #6b4d00,0 0 14vw rgba(255,210,63,.7)}
 .huge small{font-size:4.5vw;font-weight:700;opacity:.8}
 .me{position:absolute;top:3vw;left:4vw;right:4vw;display:flex;justify-content:space-between;font-weight:900;font-size:4vw;color:var(--dim)}
 .opts{width:100%;display:flex;flex-direction:column;gap:3vw;margin-top:4vw}
@@ -331,7 +338,8 @@ function SCREEN(){
     if(S.phase==='slot'&&S.slot.win)return [[S.slot.win,0,1]];
     if(S.phase==='price'&&S.price.sub==='result')return priceRank();
     return []}
-  function giveTop(n){const rk=currentRank().filter(x=>!isWin(x[0])).slice(0,Math.max(1,n));for(const [p] of rk)S.winners.push({pid:p,name:nameOf(p),game:GAMES[S.phase]});S.last={prize:rk.map(x=>x[0]),t:Date.now()};SFX.fanfare();confetti(260)}
+  function giveTop(n){const rk=currentRank().filter(x=>!isWin(x[0])).slice(0,Math.max(1,n));for(const [p] of rk)S.winners.push({pid:p,name:nameOf(p),game:GAMES[S.phase]});S.last={prize:rk.map(x=>x[0]),t:Date.now()};SFX.fanfare();confetti(260);
+    if(rk.length){const d=document.createElement('div');d.className='overlay';d.style.background='rgba(3,10,25,.78)';d.innerHTML=`<img src="assets/w/giftcard.webp" alt="" style="height:48vh;animation:pop .6s cubic-bezier(.2,1.6,.4,1)"><div class="bh" style="font-size:11vh;color:var(--gold);margin-top:1vh">🎉 ${rk.map(x=>esc(nameOf(x[0]))).join(' · ')} 🎉</div><div class="sub" style="font-size:5vh;color:#fff">상품권 당첨!</div>`;document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}}
 
   /* ---- 화면 그리기 ---- */
   function qrImg(url,cell){const q=qrcode(0,'M');q.addData(url);q.make();return q.createDataURL(cell||8,0)}
@@ -341,16 +349,16 @@ function SCREEN(){
   function hud(){return `<div class="hud">접속 <b>${Object.keys(online).length}</b> / ${Object.keys(S.names).length}명</div>`}
   function stopAnim(){if(anim){cancelAnimationFrame(anim);anim=null}}
   function draw(){
-    stopAnim();const ph=S.phase;let h='<div class="scr">'+bubbles()+(ph!=='setup'&&ph!=='lobby'?`<img class="brand" src="${LOGO}" alt="">`:'');
+    stopAnim();const ph=S.phase;let h='<div class="scr'+(ph!=='setup'&&ph!=='lobby'?' game':'')+'">'+bubbles()+(ph!=='setup'&&ph!=='lobby'?`<img class="brand" src="${LOGO}" alt="">`:'');
     if(ph==='setup'){
-      h+=`<div class="title bh"><img class="tlogo" src="${LOGO}" alt="">${TITLE}</div><div class="center"><div style="display:flex;gap:6vw;align-items:center">
+      h+=`<div class="trow"><img class="lg" src="${LOGO}" alt=""><div class="tplate"><img class="mas" src="assets/w/mascot_cheer.webp" alt=""><div class="tx bh">${TITLE}</div></div></div><div class="center"><div style="display:flex;gap:6vw;align-items:center">
       <div style="text-align:center"><div class="qrbox" style="width:46vh;height:46vh"><img src="${qrImg(mcUrl,6)}"></div><div class="sub" style="margin-top:2vh">MC 폰으로 찍고 비밀번호 입력</div></div>
       <div style="text-align:left;max-width:50vw"><div class="bh" style="font-size:9vh;color:var(--gold)">MC 연결 화면</div><div class="sub" style="margin-top:2vh">MC 폰에서 <b style="color:#fff">‘입장 화면 열기’</b>를 누르면<br>참가 QR 화면으로 넘어가요</div><div class="sub" style="margin-top:2vh">방 코드 <span class="pill" style="color:#fff">${room}</span></div></div></div></div>`}
     else if(ph==='lobby'){
       const nm=Object.entries(S.names);
-      h+=`<div class="title bh" style="font-size:11vh"><img class="tlogo" src="${LOGO}" alt="">${TITLE}</div><div class="sub" id="tagline" style="position:absolute;left:3vw;top:19vh;color:var(--gold);font-size:4.6vh">${TAGS[0]}</div><div class="sub" style="position:absolute;left:3vw;top:25.5vh;font-size:4vh">QR 찍고 이름 넣으면 끝!</div>
+      h+=`<div class="trow"><img class="lg" src="${LOGO}" alt=""><div class="tplate"><img class="mas" src="assets/w/mascot_cheer.webp" alt=""><div class="tx bh">${TITLE}</div></div></div><div class="sub" id="tagline" style="position:absolute;left:3vw;top:21vh;color:var(--gold);font-size:4.6vh;text-shadow:0 .4vh 1vh #000">${TAGS[0]}</div><div class="sub" style="position:absolute;left:3vw;top:27vh;font-size:4vh;color:#fff">QR 찍고 이름 넣으면 끝!</div>
       <div class="qrbox" style="position:absolute;left:3vw;top:33vh;width:56vh;height:56vh"><img src="${qrImg(playUrl,8)}"></div>
-      <div class="names" style="left:calc(6vw + 56vh);right:3vw;top:31vh;bottom:4vh">${nm.map(([p,n])=>`<div class="nm ${online[p]?'':'off'}">${esc(n)}${isWin(p)?'<span class="gift">🎁</span>':''}</div>`).join('')}</div>${hud()}`}
+      <img src="assets/w/mascot_gift.webp" alt="" style="position:absolute;right:1.5vw;bottom:0;height:52vh;filter:drop-shadow(0 1vh 2vh rgba(0,0,0,.5))"><div class="names" style="left:calc(6vw + 56vh);right:19vw;top:31vh;bottom:4vh">${nm.map(([p,n])=>`<div class="nm ${online[p]?'':'off'}">${esc(n)}${isWin(p)?'<span class="gift">🎁</span>':''}</div>`).join('')}</div>${hud()}`}
     else if(ph==='cheers'){
       const c=S.cheers;const pc=Math.min(100,Math.round(c.total/c.target*100));
       h+=`<div class="tag bh">🍻 건배 게이지</div><div class="sub" style="position:absolute;left:3vw;top:14vh;font-size:5.5vh">폰 화면의 <b style="color:#fff">짠!</b> 버튼을 마구 누르세요 — 다 같이 채우면 건배!</div>
@@ -379,14 +387,14 @@ function SCREEN(){
       const g=S.price,it=ITEMS[g.item]||ITEMS[0];
       if(g.sub==='result'){const rk=priceRank();
         h+=`<div class="tag bh">💰 얼마에 팔래? · ${esc(it[1])}</div>
-        <div style="position:absolute;left:3vw;top:18vh;width:40vw;text-align:center"><div style="height:34vh;display:flex;align-items:center;justify-content:center">${itemPic(it,'32vh')}</div><div class="sub" style="font-size:4.6vh;margin-top:1vh">적은 가격 <b style="color:#fff">${won(g.base??g.price)}</b>${g.adj?` ${g.adj>0?'+':'−'} 사번 <b style="color:#fff">${Math.abs(g.adj).toLocaleString('ko-KR')}</b>`:''}</div><div class="sub" style="font-size:4vh">= 정답</div><div class="bh" id="pnum" style="font-size:13vh;color:var(--gold)">???</div></div>
-        <div id="prank" style="position:absolute;left:46vw;right:3vw;top:20vh;bottom:4vh;opacity:0;transition:opacity .6s">${rk.slice(0,3).map((x,i)=>`<div style="display:flex;align-items:center;gap:2vw;margin-bottom:2vh;padding:1.6vh 2vw;border-radius:2vh;background:${i?'rgba(255,255,255,.08)':'linear-gradient(90deg,rgba(255,210,63,.35),rgba(255,210,63,.08))'}"><div style="font-size:9vh">${['🥇','🥈','🥉'][i]}</div><div style="flex:1;min-width:0"><div style="font-size:7vh;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(nameOf(x[0]))}${isWin(x[0])?'<span class="gift">🎁</span>':''}</div><div class="sub" style="font-size:4vh">${won(x[1])} · 차이 ${won(Math.abs(x[1]-g.price))}</div></div></div>`).join('')}
+        <div style="position:absolute;left:3vw;top:13vh;width:40vw;text-align:center"><div style="position:relative;height:40vh"><img src="assets/w/auction_stage.webp" alt="" style="position:absolute;left:50%;bottom:-4vh;width:34vh;transform:translateX(-50%)"><div style="position:absolute;left:0;right:0;bottom:10vh;display:flex;justify-content:center">${itemPic(it,'26vh')}</div></div><div class="sub" style="font-size:4.6vh;margin-top:1vh">적은 가격 <b style="color:#fff">${won(g.base??g.price)}</b>${g.adj?` ${g.adj>0?'+':'−'} 사번 <b style="color:#fff">${Math.abs(g.adj).toLocaleString('ko-KR')}</b>`:''}</div><div class="sub" style="font-size:4vh">= 정답</div><div class="bh" id="pnum" style="font-size:13vh;color:var(--gold)">???</div></div>
+        <div id="prank" style="position:absolute;left:46vw;right:3vw;top:20vh;bottom:4vh;opacity:0;transition:opacity .6s">${rk.slice(0,3).map((x,i)=>`<div style="display:flex;align-items:center;gap:2vw;margin-bottom:2vh;padding:1.6vh 2vw;border-radius:2vh;background:${i?'rgba(255,255,255,.08)':'linear-gradient(90deg,rgba(255,210,63,.35),rgba(255,210,63,.08))'}"><img src="assets/w/medal_${i+1}.webp" alt="" style="height:11vh;margin:-1vh 0"><div style="flex:1;min-width:0"><div style="font-size:7vh;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(nameOf(x[0]))}${isWin(x[0])?'<span class="gift">🎁</span>':''}</div><div class="sub" style="font-size:4vh">${won(x[1])} · 차이 ${won(Math.abs(x[1]-g.price))}</div></div></div>`).join('')}
         <div class="sub" style="font-size:3.4vh;column-count:3;column-gap:2vw">${rk.slice(3,21).map(x=>`<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x[2]}. <b style="color:#fff">${esc(nameOf(x[0]))}</b> ${won(x[1])}</div>`).join('')}</div></div>`;
         if(!rk.length)h+=`<div class="center" style="left:46vw"><div class="bh" style="font-size:8vh">아무도 안 적었어요</div></div>`}
       else{const n=Object.keys(g.res).length;
         h+=`<div class="tag bh">💰 얼마에 팔래?</div><div class="sub" style="position:absolute;left:3vw;top:14vh;font-size:5.5vh">${g.sub==='pick'?'이 물건을 <b style="color:var(--gold)">판다면 얼마</b>에 파시겠어요?':'정한 가격을 맞혀라! <b style="color:var(--gold)">1원 단위까지</b> — 가장 가까운 사람이 이 물건을 가져가요'}</div>
         <div style="position:absolute;left:3vw;right:3vw;top:24vh;bottom:6vh;display:flex;align-items:center;gap:4vw">
-          <div style="flex:0 0 auto;height:62vh;max-width:40vw;display:flex;align-items:center;justify-content:center;animation:pop .5s cubic-bezier(.2,1.6,.4,1)">${itemPic(it,'60vh')}</div>
+          <div style="flex:0 0 auto;position:relative;width:58vh;height:66vh;display:flex;align-items:flex-start;justify-content:center"><img src="assets/w/auction_stage.webp" alt="" style="position:absolute;left:50%;bottom:-14vh;width:62vh;transform:translateX(-50%)"><div style="position:relative;height:50vh;display:flex;align-items:center;justify-content:center;animation:pop .5s cubic-bezier(.2,1.6,.4,1)">${itemPic(it,'46vh')}</div></div>
           <div style="flex:1;min-width:0"><div class="bh" style="font-size:12vh;line-height:1.1;word-break:keep-all">${esc(it[1])}</div><div class="sub" style="font-size:5vh;margin-top:1.5vh;color:#fff;word-break:keep-all">“${esc(it[2]||'')}”</div>
           <div style="margin-top:3vh;font-size:7vh;font-weight:900">${g.sub==='pick'?'<span class="pill" style="color:var(--dim)">가격 정하는 중… 🤫</span>':`<span class="pill" style="color:var(--gold)">가격 ??? 원</span> <span id="pcnt" style="color:var(--mint);margin-left:2vw">${n}명 적음</span>`}</div></div></div>${hud()}`}}
     else if(ph==='slot'){
@@ -469,7 +477,7 @@ function PLAYER(){
     if(st.last&&st.last.prize&&st.last.prize.includes(pid)&&local.prizeShown!==st.last.t){local.prizeShown=st.last.t;showWon()}
     const key=st.phase+'|'+(st.g?(st.g.rid||'')+'|'+(st.g.sub||'')+'|'+(st.g.done?1:0)+'|'+(st.g.i??'')+'|'+(st.g.item??'')+'|'+(st.g.it?st.g.it[1]:''):'');
     if(key!==lastKey){lastKey=key;draw()}else live()}
-  function showWon(){const d=document.createElement('div');d.className='won bh';d.innerHTML='🎁<br>상품권<br>당첨!';document.body.appendChild(d);confetti(200);SFX.fanfare();navigator.vibrate&&navigator.vibrate([200,100,200,100,400]);setTimeout(()=>d.remove(),5000)}
+  function showWon(){const d=document.createElement('div');d.className='won bh';d.innerHTML='<img src="assets/w/giftcard.webp" alt="" style="width:70vw"><div>상품권<br>당첨!</div>';document.body.appendChild(d);confetti(200);SFX.fanfare();navigator.vibrate&&navigator.vibrate([200,100,200,100,400]);setTimeout(()=>d.remove(),5000)}
   function live(){const g=st&&st.g;if(!g)return;if(st.phase==='cheers'){const e=$('#cpct');if(e)e.textContent=g.done?'건배!!!':Math.round(g.total/g.target*100)+'%'}}
   function draw(){
     if(!joined)return joinView();
