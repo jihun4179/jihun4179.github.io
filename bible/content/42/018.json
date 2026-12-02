@@ -1,0 +1,198 @@
+{
+ "book": 42,
+ "chapter": 18,
+ "kind": "story",
+ "theme": "낮은 마음으로 구하는 사람을 하나님이 들으신다",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    8
+   ],
+   "title": "끈질긴 과부",
+   "cast": [
+    "jesus"
+   ],
+   "summary": [
+    "낙심하지 말고 늘 기도하라고 비유하심",
+    "과부가 재판관에게 자주 찾아가 호소함",
+    "하나님은 속히 원한을 풀어 주신다 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 8,
+     "text": "하나님은 속히 원한을 풀어 주세요."
+    }
+   ],
+   "extras": "an unjust judge in his fifties in a dark robe seated on a stone bench; a determined widow in a plain gray head covering",
+   "image": "In a town courtyard, a determined widow stands before a bored judge on a stone bench, her hands raised in a pleading gesture. Mood: persistent."
+  },
+  {
+   "no": 2,
+   "verses": [
+    9,
+    14
+   ],
+   "title": "바리새인과 세리의 기도",
+   "cast": [],
+   "summary": [
+    "두 사람이 기도하러 성전에 올라감",
+    "바리새인은 자기 자랑만 늘어놓음",
+    "세리는 죄인이라 고백해 의롭다 하심 받음"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 14,
+     "text": "자기를 낮추는 사람이 높아져요."
+    }
+   ],
+   "extras": "a Pharisee in a long pale robe standing upright and proud; a tax collector in a plain dark robe standing far back with bowed head",
+   "image": "In the temple courtyard, a Pharisee stands tall praying with chin raised while far behind a tax collector bows his head and beats his chest. Mood: humble."
+  },
+  {
+   "no": 3,
+   "verses": [
+    15,
+    17
+   ],
+   "title": "아이들을 부르신 예수님",
+   "cast": [
+    "jesus",
+    "disciples"
+   ],
+   "summary": [
+    "사람들이 아기들을 예수님께 데려옴",
+    "제자들이 꾸짖자 예수님이 아이들을 부르심",
+    "아이처럼 받드는 사람이 들어간다 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 16,
+     "text": "아이들이 오는 걸 막지 마세요."
+    }
+   ],
+   "extras": "young parents with small children and babies",
+   "image": "Jesus kneels and smiles as small children gather around him, while two disciples step back in surprise. Mood: tender."
+  },
+  {
+   "no": 4,
+   "verses": [
+    18,
+    23
+   ],
+   "title": "부자 관리의 질문",
+   "cast": [
+    "jesus"
+   ],
+   "summary": [
+    "한 관리가 영생 얻는 법을 물음",
+    "계명은 어려서부터 다 지켰다고 함",
+    "재산을 나누라 하시자 몹시 근심함"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 22,
+     "text": "가진 걸 팔아 나누고 나를 따라와요."
+    }
+   ],
+   "extras": "a wealthy ruler in a fine embroidered robe with rings",
+   "image": "On the road, a richly dressed ruler stands before Jesus, looking down sadly at the rings on his hands. Mood: torn."
+  },
+  {
+   "no": 5,
+   "verses": [
+    24,
+    30
+   ],
+   "title": "하나님은 하실 수 있다",
+   "cast": [
+    "jesus",
+    "peter",
+    "disciples"
+   ],
+   "summary": [
+    "부자가 하나님 나라에 들기 어렵다 하심",
+    "사람은 못 해도 하나님은 하실 수 있음",
+    "주를 위해 버린 이는 영생을 받는다 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 27,
+     "text": "사람은 못 해도 하나님은 하실 수 있어요."
+    },
+    {
+     "who": "peter",
+     "verse": 28,
+     "text": "우리는 다 버리고 따라왔어요."
+    }
+   ],
+   "extras": "",
+   "image": "Peter looks up at Jesus with an earnest open hand while the other disciples listen, a camel resting far in the background. Mood: assurance."
+  },
+  {
+   "no": 6,
+   "verses": [
+    31,
+    34
+   ],
+   "title": "예루살렘으로 가는 길",
+   "cast": [
+    "jesus",
+    "disciples"
+   ],
+   "summary": [
+    "열두 제자에게 예루살렘으로 간다 하심",
+    "고난받고 죽고 삼 일 만에 살아난다 하심",
+    "제자들은 이 말씀을 깨닫지 못함"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 33,
+     "text": "사흘 만에 다시 살아날 거예요."
+    }
+   ],
+   "extras": "",
+   "image": "Jesus walks ahead on a winding road toward distant Jerusalem while the disciples follow behind, looking at each other in confusion. Mood: foreboding."
+  },
+  {
+   "no": 7,
+   "verses": [
+    35,
+    43
+   ],
+   "title": "여리고의 눈먼 사람",
+   "cast": [
+    "jesus",
+    "crowd"
+   ],
+   "summary": [
+    "여리고 길가의 눈먼 거지가 크게 외침",
+    "무엇을 원하냐 물으시자 보기를 원함",
+    "곧 보게 되어 예수님을 따라감"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 41,
+     "text": "무엇을 해 주기를 원해요?"
+    },
+    {
+     "who": "jesus",
+     "verse": 42,
+     "text": "보세요. 믿음이 당신을 구원했어요."
+    }
+   ],
+   "extras": "a blind beggar in a worn brown cloak sitting by the roadside",
+   "image": "By the roadside near Jericho, a blind beggar lifts his face and blinks with sudden joy as Jesus stands before him, the crowd pausing behind. Mood: wonder."
+  }
+ ],
+ "keyline": "예수님은 낙심하지 말고 낮은 마음으로 기도하라 하시며, 어린아이처럼 믿고 구하는 사람을 구원하셨다.",
+ "question": "오늘 예수님이 \"무엇을 원하느냐\" 물으시면 나는 뭐라고 대답할까요?"
+}

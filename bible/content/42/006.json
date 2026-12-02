@@ -1,0 +1,195 @@
+{
+ "book": 42,
+ "chapter": 6,
+ "kind": "story",
+ "theme": "들은 말씀을 행하는 사람이 되라",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    5
+   ],
+   "title": "안식일의 주인",
+   "cast": [
+    "jesus",
+    "disciples",
+    "pharisees"
+   ],
+   "summary": [
+    "제자들이 안식일에 이삭을 비벼 먹음",
+    "바리새인들이 안식일 법을 어겼다 따짐",
+    "인자는 안식일의 주인이라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "pharisees",
+     "verse": 2,
+     "text": "왜 안식일에 안 되는 일을 해요?"
+    },
+    {
+     "who": "jesus",
+     "verse": 5,
+     "text": "인자는 안식일의 주인이에요."
+    }
+   ],
+   "extras": "",
+   "image": "Walking through a golden wheat field, the disciples rub heads of grain in their hands while Jesus turns calmly toward two questioning Pharisees. Mood: calm."
+  },
+  {
+   "no": 2,
+   "verses": [
+    6,
+    11
+   ],
+   "title": "손 마른 사람을 고치심",
+   "cast": [
+    "jesus",
+    "pharisees"
+   ],
+   "summary": [
+    "안식일에 회당에서 손 마른 사람을 만나심",
+    "선을 행하는 것이 옳으냐 물으심",
+    "손이 회복되자 반대자들이 분노함"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 9,
+     "text": "안식일에 선을 행하는 게 옳지 않나요?"
+    },
+    {
+     "who": "jesus",
+     "verse": 10,
+     "text": "손을 내밀어 보세요."
+    }
+   ],
+   "extras": "a man in a plain gray tunic stretching out his healed right hand",
+   "image": "In a synagogue, a man stretches out his healed right hand in wonder in front of Jesus, while Pharisees along the wall watch with tight faces. Mood: tension."
+  },
+  {
+   "no": 3,
+   "verses": [
+    12,
+    16
+   ],
+   "title": "열두 사도를 세우심",
+   "cast": [
+    "jesus",
+    "peter",
+    "disciples"
+   ],
+   "summary": [
+    "산에서 밤새 하나님께 기도하심",
+    "날이 밝자 제자 중에서 열둘을 택하심",
+    "그들을 사도라 부르심"
+   ],
+   "bubbles": [],
+   "extras": "the twelve apostles as a group of Jewish men of different ages",
+   "image": "At sunrise on a mountainside, Jesus stands with his hands open as twelve men gather around him, Simon Peter at the front. Mood: commissioning."
+  },
+  {
+   "no": 4,
+   "verses": [
+    17,
+    26
+   ],
+   "title": "평지에서 하신 복과 화",
+   "cast": [
+    "jesus",
+    "disciples",
+    "crowd"
+   ],
+   "summary": [
+    "평지에 모인 많은 사람을 고치심",
+    "가난하고 주리고 우는 자는 복이 있다 하심",
+    "부요하고 배부른 자는 화가 있다 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 20,
+     "text": "가난한 사람은 복이 있어요."
+    }
+   ],
+   "extras": "",
+   "image": "On a broad plain, Jesus stands among seated disciples and a large crowd, lifting his eyes toward them as he begins to speak. Mood: hopeful."
+  },
+  {
+   "no": 5,
+   "verses": [
+    27,
+    38
+   ],
+   "title": "원수를 사랑하라",
+   "cast": [
+    "jesus",
+    "disciples"
+   ],
+   "summary": [
+    "원수를 사랑하고 미워하는 자를 선대하라 하심",
+    "받고 싶은 대로 남을 대접하라 하심",
+    "비판하지 말고 주라, 넘치게 받으리라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 27,
+     "text": "원수를 사랑하세요."
+    },
+    {
+     "who": "jesus",
+     "verse": 31,
+     "text": "받고 싶은 대로 남을 대접해요."
+    }
+   ],
+   "extras": "",
+   "image": "On the plain, Jesus speaks gently to listening disciples with his open hands held out as if giving something away. Mood: gentle."
+  },
+  {
+   "no": 6,
+   "verses": [
+    39,
+    45
+   ],
+   "title": "나무는 열매로 안다",
+   "cast": [
+    "jesus",
+    "disciples"
+   ],
+   "summary": [
+    "소경이 소경을 인도할 수 없다 하심",
+    "남의 티보다 내 눈의 들보를 먼저 보라",
+    "좋은 나무가 좋은 열매를 맺는다 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 42,
+     "text": "내 눈의 들보부터 빼세요."
+    }
+   ],
+   "extras": "",
+   "image": "Jesus stands beside a fig tree heavy with fruit, holding up one ripe fig as he teaches the listening disciples. Mood: reflective."
+  },
+  {
+   "no": 7,
+   "verses": [
+    46,
+    49
+   ],
+   "title": "반석 위에 지은 집",
+   "cast": [],
+   "summary": [
+    "주여 하면서 왜 행하지 않느냐 하심",
+    "듣고 행하는 자는 반석 위에 지은 집 같음",
+    "행하지 않는 자는 무너지는 집 같음"
+   ],
+   "bubbles": [],
+   "extras": "two simple first-century stone houses in a parable picture, no people",
+   "image": "A sturdy stone house set on a deep rock foundation stands firm as muddy floodwater rushes past, while a house built on bare earth nearby collapses into the stream. Mood: sobering."
+  }
+ ],
+ "keyline": "안식일의 주인이신 예수님은 열두 사도를 세우시고, 복과 원수 사랑을 가르치시며 말씀을 듣고 행하는 삶을 부르셨다.",
+ "question": "예수님은 듣고 행하는 사람이 반석 위에 집을 짓는다고 하셨어요. 오늘 내가 행할 말씀 한 가지는 무엇인가요?"
+}

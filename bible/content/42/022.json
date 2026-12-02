@@ -1,0 +1,223 @@
+{
+ "book": 42,
+ "chapter": 22,
+ "kind": "story",
+ "theme": "예수님은 섬기는 자로 고난의 길을 걸으셨다",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    6
+   ],
+   "title": "유다의 배신 모의",
+   "cast": [
+    "judas",
+    "high_priest"
+   ],
+   "summary": [
+    "지도자들이 예수님을 죽일 방법을 찾음",
+    "유다가 대제사장들에게 가서 의논함",
+    "돈을 받기로 하고 넘길 기회를 찾음"
+   ],
+   "bubbles": [],
+   "extras": "",
+   "image": "In a dim stone room, Judas stands before the high priest who holds out a small leather money pouch, an oil lamp casting long shadows. Mood: betrayal."
+  },
+  {
+   "no": 2,
+   "verses": [
+    7,
+    13
+   ],
+   "title": "유월절 준비",
+   "cast": [
+    "peter",
+    "john_apostle"
+   ],
+   "summary": [
+    "예수님이 베드로와 요한을 보내심",
+    "물동이 진 사람을 따라 집에 들어감",
+    "큰 다락방에서 유월절을 준비함"
+   ],
+   "bubbles": [],
+   "extras": "a man carrying a clay water jar on his shoulder",
+   "image": "Peter and John follow a man carrying a clay water jar on his shoulder through a narrow city street toward a doorway with an outside stair. Mood: expectant."
+  },
+  {
+   "no": 3,
+   "verses": [
+    14,
+    23
+   ],
+   "title": "마지막 만찬",
+   "cast": [
+    "jesus",
+    "disciples"
+   ],
+   "summary": [
+    "예수님이 떡을 떼어 내 몸이라 하심",
+    "잔을 주시며 새 언약이라 하심",
+    "파는 자가 함께 있다 하시자 제자들이 술렁임"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 19,
+     "text": "나를 기억하며 이것을 행하세요."
+    }
+   ],
+   "extras": "",
+   "image": "In a simple upper room lit by oil lamps, Jesus breaks a round loaf of bread at a low table while his disciples watch quietly, a cup of wine before him. Mood: reverent."
+  },
+  {
+   "no": 4,
+   "verses": [
+    24,
+    38
+   ],
+   "title": "섬기는 자와 베드로의 장담",
+   "cast": [
+    "jesus",
+    "peter",
+    "disciples"
+   ],
+   "summary": [
+    "누가 크냐 다투는 제자들에게 섬기라 하심",
+    "베드로의 믿음을 위해 기도했다 하심",
+    "닭 울기 전 세 번 부인하리라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 27,
+     "text": "나는 섬기는 사람으로 여기 있어요."
+    },
+    {
+     "who": "peter",
+     "verse": 33,
+     "text": "주님과 함께라면 죽는 데도 갈게요!"
+    }
+   ],
+   "extras": "",
+   "image": "At the table after the meal, Peter leans forward with his hand on his chest making a bold promise while Jesus looks at him with gentle sadness. Mood: earnest."
+  },
+  {
+   "no": 5,
+   "verses": [
+    39,
+    46
+   ],
+   "title": "감람산의 기도",
+   "cast": [
+    "jesus",
+    "angel",
+    "disciples"
+   ],
+   "summary": [
+    "시험에 들지 않게 기도하라 하심",
+    "무릎 꿇고 아버지의 뜻대로 되기를 기도하심",
+    "슬픔 때문에 잠든 제자들을 깨우심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 42,
+     "text": "내 뜻 말고 아버지 뜻대로 되기를 원해요."
+    }
+   ],
+   "extras": "",
+   "image": "Under dark olive trees at night, Jesus kneels in earnest prayer beside a large rock while an angel stands quietly near him, the disciples asleep in the distance. Mood: anguish."
+  },
+  {
+   "no": 6,
+   "verses": [
+    47,
+    53
+   ],
+   "title": "입맞춤과 체포",
+   "cast": [
+    "jesus",
+    "judas"
+   ],
+   "summary": [
+    "유다가 무리를 이끌고 와 입 맞추려 함",
+    "제자가 종의 귀를 치자 예수님이 낫게 하심",
+    "이제는 어둠의 때라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 48,
+     "text": "유다야, 입맞춤으로 나를 넘기나요?"
+    },
+    {
+     "who": "jesus",
+     "verse": 51,
+     "text": "그만하세요."
+    }
+   ],
+   "extras": "a crowd of temple guards with torches and clubs shown only as silhouettes behind",
+   "image": "At night in the olive grove, Judas leans close to Jesus as if to greet him, while torch-lit silhouettes of temple guards wait behind them. Mood: betrayal."
+  },
+  {
+   "no": 7,
+   "verses": [
+    54,
+    62
+   ],
+   "title": "베드로의 부인",
+   "cast": [
+    "peter",
+    "jesus"
+   ],
+   "summary": [
+    "베드로가 대제사장 집 뜰 불가에 앉음",
+    "세 번이나 예수님을 모른다고 부인함",
+    "닭이 울고 주님이 보시자 밖에서 통곡함"
+   ],
+   "bubbles": [
+    {
+     "who": "peter",
+     "verse": 57,
+     "text": "나는 그 사람을 몰라요."
+    }
+   ],
+   "extras": "a young servant girl pointing at Peter by a courtyard fire",
+   "image": "By a small fire in a night courtyard, a servant girl points at Peter, who pulls back with a startled face, while in the background Jesus turns to look at him. Mood: regret."
+  },
+  {
+   "no": 8,
+   "verses": [
+    63,
+    71
+   ],
+   "title": "조롱과 공회의 심문",
+   "cast": [
+    "jesus",
+    "high_priest"
+   ],
+   "summary": [
+    "지키는 사람들이 예수님을 조롱함",
+    "날이 새자 공회가 예수님을 심문함",
+    "하나님의 아들이냐 묻자 그렇다 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "high_priest",
+     "verse": 70,
+     "text": "그럼 당신이 하나님의 아들인가요?"
+    },
+    {
+     "who": "jesus",
+     "verse": 70,
+     "text": "여러분 말대로 내가 그예요."
+    }
+   ],
+   "extras": "council elders and scribes seated in a semicircle",
+   "image": "At dawn in a stone council hall, Jesus stands quietly before the high priest and a semicircle of seated elders whose faces are stern. Mood: silence."
+  }
+ ],
+ "keyline": "예수님은 제자들과 마지막 만찬을 나누시고 아버지의 뜻에 순종하시며, 배신과 부인 속에서도 묵묵히 고난의 길로 들어가셨다.",
+ "question": "베드로처럼 넘어진 순간이 있었나요? 나를 바라보시는 예수님 앞에 다시 설 수 있을까요?"
+}

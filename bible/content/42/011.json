@@ -1,0 +1,119 @@
+{
+ "book": 42,
+ "chapter": 11,
+ "kind": "teaching",
+ "theme": "구하는 사람에게 하나님은 좋은 것을 주신다",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    13
+   ],
+   "title": "기도를 가르치심",
+   "cast": [
+    "jesus",
+    "disciples"
+   ],
+   "summary": [
+    "제자들이 기도를 가르쳐 달라 부탁함",
+    "아버지께 드리는 기도를 알려 주심",
+    "구하고 찾고 두드리라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "disciples",
+     "verse": 1,
+     "text": "저희에게도 기도를 가르쳐 주세요."
+    },
+    {
+     "who": "jesus",
+     "verse": 9,
+     "text": "구하면 받고, 두드리면 열려요."
+    }
+   ],
+   "extras": "a man at night holding a small oil lamp, knocking on his friend's closed wooden door",
+   "image": "At night in a quiet village lane, a man holding a small oil lamp knocks persistently on his friend's closed wooden door. Mood: persistent."
+  },
+  {
+   "no": 2,
+   "verses": [
+    14,
+    26
+   ],
+   "title": "바알세불 논쟁",
+   "cast": [
+    "jesus",
+    "crowd"
+   ],
+   "summary": [
+    "말 못 하던 사람이 귀신이 나가 말하게 됨",
+    "어떤 이들이 바알세불의 힘이라 함",
+    "하나님의 나라가 이미 임했다 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 17,
+     "text": "서로 싸우는 나라는 무너져요."
+    }
+   ],
+   "extras": "a man who had been unable to speak, in a plain tan tunic, now speaking with a joyful face",
+   "image": "A man who could not speak now talks joyfully before Jesus, while some people in the crowd behind whisper suspiciously to each other. Mood: tension."
+  },
+  {
+   "no": 3,
+   "verses": [
+    27,
+    36
+   ],
+   "title": "듣고 지키는 사람의 복",
+   "cast": [
+    "jesus",
+    "crowd"
+   ],
+   "summary": [
+    "한 여자가 예수님의 어머니가 복되다 외침",
+    "말씀을 듣고 지키는 사람이 복 있다 하심",
+    "요나의 표적과 몸의 등불인 눈을 말씀하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 28,
+     "text": "말씀을 듣고 지키는 사람이 복 있어요."
+    }
+   ],
+   "extras": "a woman in the crowd in a sand-colored head covering, raising her hand",
+   "image": "Among a gathered crowd, a woman lifts her hand and calls out to Jesus, who turns toward her to answer, a lit oil lamp on a stand nearby. Mood: attentive."
+  },
+  {
+   "no": 4,
+   "verses": [
+    37,
+    54
+   ],
+   "title": "겉과 속을 꾸짖으심",
+   "cast": [
+    "jesus",
+    "pharisees"
+   ],
+   "summary": [
+    "바리새인이 손 씻지 않으신 것을 이상히 여김",
+    "겉만 깨끗하고 속은 욕심 가득하다 하심",
+    "바리새인과 율법사들이 트집 잡으려 함"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 39,
+     "text": "잔 겉은 씻어도 속은 욕심이 가득해요."
+    }
+   ],
+   "extras": "an expert in the law in a long dark-blue robe",
+   "image": "In a Pharisee's dining room, Jesus reclines at a low table while the Pharisees stare at a water basin left unused beside him. Mood: tense."
+  }
+ ],
+ "keyline": "예수님은 기도를 가르치시며 구하는 자에게 성령을 주신다 약속하시고, 겉만 꾸미는 신앙을 꾸짖으셨다.",
+ "question": "나는 겉모습보다 마음속을 깨끗이 하려고 하나님께 구하고 있나요?"
+}

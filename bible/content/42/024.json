@@ -1,0 +1,163 @@
+{
+ "book": 42,
+ "chapter": 24,
+ "kind": "story",
+ "theme": "예수님은 살아나셔서 우리와 함께 걸으신다",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    12
+   ],
+   "title": "빈 무덤",
+   "cast": [
+    "mary_magdalene",
+    "angel"
+   ],
+   "summary": [
+    "여자들이 새벽에 무덤에 가니 시신이 없음",
+    "빛난 옷 입은 두 사람이 살아나셨다 전함",
+    "사도들은 믿지 않고 베드로가 무덤에 달려감"
+   ],
+   "bubbles": [
+    {
+     "who": "angel",
+     "verse": 5,
+     "text": "왜 살아 계신 분을 무덤에서 찾나요?"
+    },
+    {
+     "who": "angel",
+     "verse": 6,
+     "text": "여기 안 계세요. 살아나셨어요!"
+    }
+   ],
+   "extras": "two men in shining white robes (angels); Joanna and Mary the mother of James carrying jars of spices",
+   "image": "At dawn by an open rock tomb with its stone rolled aside, Mary Magdalene bows low holding a spice jar, two other women faint behind her, as two figures in shining white stand beside the tomb. Mood: awe."
+  },
+  {
+   "no": 2,
+   "verses": [
+    13,
+    27
+   ],
+   "title": "엠마오로 가는 길",
+   "cast": [
+    "jesus"
+   ],
+   "summary": [
+    "두 제자가 엠마오로 가며 이야기함",
+    "예수님이 동행하셨으나 알아보지 못함",
+    "성경에서 자기에 관한 것을 풀어 주심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 17,
+     "text": "길에서 무슨 이야기를 하고 있나요?"
+    }
+   ],
+   "extras": "Cleopas, a middle-aged man in a dusty brown cloak, and his companion, a younger traveler in a gray mantle",
+   "image": "On a quiet country road at late afternoon, Cleopas and his companion walk with sad faces beside Jesus, who speaks to them as they go. Mood: longing."
+  },
+  {
+   "no": 3,
+   "verses": [
+    28,
+    35
+   ],
+   "title": "떡을 떼실 때 알아봄",
+   "cast": [
+    "jesus"
+   ],
+   "summary": [
+    "함께 묵기를 강권해 집에 들어가심",
+    "떡을 떼어 주실 때 눈이 밝아져 알아봄",
+    "곧 예루살렘으로 돌아가 사도들에게 전함"
+   ],
+   "bubbles": [],
+   "extras": "Cleopas and his companion at a small table",
+   "image": "At a small table in a simple house at evening, Jesus breaks bread while Cleopas and his companion look up with sudden recognition. Mood: recognition."
+  },
+  {
+   "no": 4,
+   "verses": [
+    36,
+    43
+   ],
+   "title": "제자들에게 나타나심",
+   "cast": [
+    "jesus",
+    "disciples",
+    "peter"
+   ],
+   "summary": [
+    "예수님이 제자들 가운데 서서 평강을 주심",
+    "놀란 제자들에게 손과 발을 보이심",
+    "구운 생선을 받아 그 앞에서 잡수심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 36,
+     "text": "너희에게 평화가 있기를!"
+    },
+    {
+     "who": "jesus",
+     "verse": 39,
+     "text": "나를 만져 보세요. 나예요."
+    }
+   ],
+   "extras": "",
+   "image": "In a lamp-lit room, Jesus stands among the startled disciples, Peter in front, as a piece of broiled fish rests on a plate on the table. Mood: joy."
+  },
+  {
+   "no": 5,
+   "verses": [
+    44,
+    49
+   ],
+   "title": "너희는 증인이라",
+   "cast": [
+    "jesus",
+    "disciples"
+   ],
+   "summary": [
+    "성경을 깨닫도록 마음을 열어 주심",
+    "회개와 죄 사함이 모든 민족에게 전파될 것",
+    "능력을 입을 때까지 성에 머물라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 48,
+     "text": "너희는 이 모든 일의 증인이에요."
+    }
+   ],
+   "extras": "",
+   "image": "Jesus sits with his disciples around an open scroll, their faces bright with understanding in soft lamp light. Mood: understanding."
+  },
+  {
+   "no": 6,
+   "verses": [
+    50,
+    53
+   ],
+   "title": "축복하며 하늘로",
+   "cast": [
+    "jesus",
+    "disciples"
+   ],
+   "summary": [
+    "베다니 앞에서 손을 들어 축복하심",
+    "축복하시며 하늘로 올려지심",
+    "제자들이 큰 기쁨으로 성전에서 찬송함"
+   ],
+   "bubbles": [],
+   "extras": "",
+   "image": "On a hill near Bethany, the disciples look upward with lifted faces and open hands as Jesus is taken up into soft white clouds. Mood: joy."
+  }
+ ],
+ "keyline": "예수님은 다시 살아나셔서 낙심한 제자들과 함께 걸으시고 성경을 풀어 주신 뒤, 그들을 증인으로 세우고 축복하며 하늘로 올라가셨다.",
+ "question": "엠마오 제자들처럼 낙심한 길 위에서, 나와 함께 걸으시는 예수님을 알아보고 있나요?"
+}

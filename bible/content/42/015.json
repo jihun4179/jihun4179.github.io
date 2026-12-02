@@ -1,0 +1,144 @@
+{
+ "book": 42,
+ "chapter": 15,
+ "kind": "story",
+ "theme": "잃은 하나를 찾으면 하늘이 기뻐한다",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    3
+   ],
+   "title": "죄인들과 함께하심",
+   "cast": [
+    "jesus",
+    "pharisees"
+   ],
+   "summary": [
+    "세리와 죄인들이 말씀을 들으러 나아옴",
+    "바리새인과 서기관들이 원망함",
+    "예수님이 비유로 대답하심"
+   ],
+   "bubbles": [
+    {
+     "who": "pharisees",
+     "verse": 2,
+     "text": "저 사람은 죄인들과 같이 먹어요."
+    }
+   ],
+   "extras": "tax collectors and ordinary sinners in plain worn clothes sitting close and listening",
+   "image": "Jesus sits on a low bench sharing bread with tax collectors and plain-dressed people while two Pharisees stand apart, frowning and whispering. Mood: welcoming."
+  },
+  {
+   "no": 2,
+   "verses": [
+    4,
+    7
+   ],
+   "title": "잃은 양 한 마리",
+   "cast": [],
+   "summary": [
+    "양 백 마리 중 한 마리를 잃은 사람",
+    "찾을 때까지 다니다 찾아 어깨에 멤",
+    "회개하는 죄인 하나로 하늘이 기뻐함"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 7,
+     "text": "죄인 하나가 돌아오면 하늘이 더 기뻐해요."
+    }
+   ],
+   "extras": "a shepherd in a rough wool cloak with a wooden staff",
+   "image": "On a rocky hillside, a shepherd carries a small lost lamb on his shoulders, smiling as he walks home. Mood: joyful."
+  },
+  {
+   "no": 3,
+   "verses": [
+    8,
+    10
+   ],
+   "title": "잃은 은전 하나",
+   "cast": [],
+   "summary": [
+    "드라크마 열 개 중 하나를 잃은 여자",
+    "등불을 켜고 집을 쓸며 부지런히 찾음",
+    "찾고 나서 이웃과 함께 기뻐함"
+   ],
+   "bubbles": [],
+   "extras": "a village woman in a plain plum dress holding a small clay oil lamp and a broom",
+   "image": "In a dim simple house, a woman kneels with a small oil lamp and a broom, happily lifting a single silver coin from the floor. Mood: delight."
+  },
+  {
+   "no": 4,
+   "verses": [
+    11,
+    16
+   ],
+   "title": "집을 떠난 둘째 아들",
+   "cast": [],
+   "summary": [
+    "둘째 아들이 자기 몫의 재산을 받아 떠남",
+    "먼 나라에서 재산을 다 허비함",
+    "흉년이 들어 돼지 치는 일을 하며 굶주림"
+   ],
+   "bubbles": [],
+   "extras": "a young man in his twenties in a once-fine, now worn and dirty robe",
+   "image": "A thin young man in a worn robe sits alone at the edge of a muddy pig field, staring at empty pods in his hand. Mood: empty."
+  },
+  {
+   "no": 5,
+   "verses": [
+    17,
+    19
+   ],
+   "title": "정신이 든 아들",
+   "cast": [],
+   "summary": [
+    "아버지 집 품꾼들은 양식이 넉넉함을 떠올림",
+    "아버지께 가서 죄를 고백하기로 함",
+    "품꾼 하나로 받아 달라 하기로 결심함"
+   ],
+   "bubbles": [],
+   "extras": "a young man in his twenties in a worn and dirty robe",
+   "image": "The young man rises from the ground and looks toward the far horizon, hand on his chest, deciding to go home. Mood: resolve."
+  },
+  {
+   "no": 6,
+   "verses": [
+    20,
+    24
+   ],
+   "title": "달려 나온 아버지",
+   "cast": [],
+   "summary": [
+    "멀리서 아들을 본 아버지가 달려가 안음",
+    "좋은 옷과 가락지와 신을 신겨 줌",
+    "잃었던 아들을 다시 얻었다며 잔치를 엶"
+   ],
+   "bubbles": [],
+   "extras": "an elderly father with a gray beard in a cream robe; the younger son in a worn robe; a servant bringing a fine robe",
+   "image": "On a dusty path near a farmhouse, an elderly father runs and embraces his ragged younger son tightly while a servant hurries behind carrying a fine robe. Mood: compassion."
+  },
+  {
+   "no": 7,
+   "verses": [
+    25,
+    32
+   ],
+   "title": "맏아들의 불평",
+   "cast": [],
+   "summary": [
+    "맏아들이 잔치 소리를 듣고 화가 남",
+    "아버지가 나와서 들어오라고 권함",
+    "동생이 살아 돌아왔으니 기뻐하자고 함"
+   ],
+   "bubbles": [],
+   "extras": "an elderly father with a gray beard in a cream robe; an elder son in his thirties in a work tunic with dusty sandals",
+   "image": "Outside the lit house, the elder son stands with folded arms and turned face while the elderly father gently reaches out to him, music and dancing faintly behind. Mood: plea."
+  }
+ ],
+ "keyline": "하나님은 잃어버린 한 사람을 끝까지 찾으시고, 돌아오는 사람을 기쁨으로 맞아 주신다.",
+ "question": "나는 돌아온 동생일까요, 밖에 서 있는 형일까요?"
+}

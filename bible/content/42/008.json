@@ -1,0 +1,212 @@
+{
+ "book": 42,
+ "chapter": 8,
+ "kind": "story",
+ "theme": "말씀을 듣고 믿는 사람에게 예수님의 능력이 나타난다",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    3
+   ],
+   "title": "함께 다닌 사람들",
+   "cast": [
+    "jesus",
+    "disciples",
+    "mary_magdalene"
+   ],
+   "summary": [
+    "예수님이 마을마다 하나님 나라를 전하심",
+    "열두 제자가 함께 다님",
+    "고침받은 여자들이 자기 재산으로 섬김"
+   ],
+   "bubbles": [],
+   "extras": "Joanna, a well-dressed woman in her thirties in a muted teal robe; Susanna, a quiet young woman in a soft yellow-beige head covering",
+   "image": "On a dusty village road, Jesus walks ahead with his disciples while Mary Magdalene, Joanna and Susanna follow carrying baskets of bread and water jars. Mood: devoted."
+  },
+  {
+   "no": 2,
+   "verses": [
+    4,
+    18
+   ],
+   "title": "씨 뿌리는 비유",
+   "cast": [
+    "jesus",
+    "crowd",
+    "disciples"
+   ],
+   "summary": [
+    "예수님이 무리에게 씨 뿌리는 비유를 말씀하심",
+    "씨는 하나님의 말씀이라고 풀어 주심",
+    "좋은 마음으로 듣고 지키면 열매 맺음"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 8,
+     "text": "들을 귀 있는 사람은 들으세요!"
+    },
+    {
+     "who": "jesus",
+     "verse": 15,
+     "text": "좋은 마음으로 듣고 지키면 열매를 맺어요."
+    }
+   ],
+   "extras": "a farmer sowing seed by hand from a cloth bag slung over his shoulder",
+   "image": "A farmer scatters seed across a field where some falls on the path with birds pecking, some on rocks, some among thorns, and some on rich dark soil sprouting tall green grain. Mood: hopeful."
+  },
+  {
+   "no": 3,
+   "verses": [
+    19,
+    21
+   ],
+   "title": "예수님의 참 가족",
+   "cast": [
+    "jesus",
+    "mary",
+    "crowd"
+   ],
+   "summary": [
+    "예수님의 어머니와 동생들이 찾아옴",
+    "무리 때문에 가까이 오지 못함",
+    "말씀을 듣고 행하는 이가 가족이라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 21,
+     "text": "말씀을 듣고 행하는 사람이 내 가족이에요."
+    }
+   ],
+   "extras": "Jesus' younger brothers, two Jewish men in their twenties in plain brown tunics",
+   "image": "Outside a crowded house, Mary (in her forties now) stands with two of Jesus' brothers at the edge of the crowd, looking toward the doorway where Jesus sits teaching. Mood: tender."
+  },
+  {
+   "no": 4,
+   "verses": [
+    22,
+    25
+   ],
+   "title": "풍랑을 잠잠하게 하심",
+   "cast": [
+    "jesus",
+    "disciples",
+    "peter"
+   ],
+   "summary": [
+    "배에서 예수님이 잠드신 사이 큰 바람이 붊",
+    "제자들이 죽겠다며 예수님을 깨움",
+    "예수님이 꾸짖으시자 바람과 물결이 그침"
+   ],
+   "bubbles": [
+    {
+     "who": "disciples",
+     "verse": 24,
+     "text": "주님, 주님! 우리 죽게 생겼어요!"
+    },
+    {
+     "who": "jesus",
+     "verse": 25,
+     "text": "여러분의 믿음은 어디 있나요?"
+    }
+   ],
+   "extras": "",
+   "image": "On a small wooden fishing boat on a suddenly calm lake under parting gray clouds, Peter and the disciples sit soaked and amazed, staring at Jesus who stands with one hand raised over the still water. Mood: awe."
+  },
+  {
+   "no": 5,
+   "verses": [
+    26,
+    39
+   ],
+   "title": "거라사의 귀신 들린 사람",
+   "cast": [
+    "jesus",
+    "crowd"
+   ],
+   "summary": [
+    "무덤 사이에 살던 귀신 들린 사람을 만나심",
+    "귀신들이 나가 돼지 떼에 들어감",
+    "나은 사람이 온 성에 예수님이 하신 일을 전함"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 39,
+     "text": "집에 가서 하나님이 하신 일을 전하세요."
+    }
+   ],
+   "extras": "the man from Gerasa, a thin man in his thirties with untidy dark hair, now calm and dressed in a clean plain tunic",
+   "image": "On a grassy hillside by the lake, the healed man from Gerasa sits peacefully at Jesus' feet, clean and clothed, while townspeople stand at a distance watching in fear. Mood: peaceful."
+  },
+  {
+   "no": 6,
+   "verses": [
+    40,
+    48
+   ],
+   "title": "옷자락을 만진 여인",
+   "cast": [
+    "jesus",
+    "peter",
+    "crowd"
+   ],
+   "summary": [
+    "야이로가 죽어 가는 딸을 위해 간구함",
+    "열두 해 앓던 여인이 옷 가에 손을 대어 나음",
+    "예수님이 그 믿음이 구원했다고 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "peter",
+     "verse": 45,
+     "text": "주님, 무리가 다 밀고 있잖아요."
+    },
+    {
+     "who": "jesus",
+     "verse": 48,
+     "text": "딸이여, 믿음이 당신을 구원했어요. 평안히 가요."
+    }
+   ],
+   "extras": "a frail woman in her forties in a faded gray-brown robe and head covering, kneeling; Jairus, a synagogue leader in his forties, neat dark beard, deep-green robe with a simple prayer shawl",
+   "image": "In a busy village street, a frail woman kneels trembling before Jesus, who turns to her with kindness, while Peter stands beside him amid the pressing crowd. Mood: healing."
+  },
+  {
+   "no": 7,
+   "verses": [
+    49,
+    56
+   ],
+   "title": "야이로의 딸을 살리심",
+   "cast": [
+    "jesus",
+    "peter",
+    "john_apostle"
+   ],
+   "summary": [
+    "딸이 죽었다는 소식이 전해짐",
+    "예수님이 두려워 말고 믿기만 하라 하심",
+    "아이의 손을 잡아 일으키심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 50,
+     "text": "두려워 말고 믿기만 해요."
+    },
+    {
+     "who": "jesus",
+     "verse": 54,
+     "text": "아이야, 일어나요."
+    }
+   ],
+   "extras": "Jairus, a synagogue leader in his forties, neat dark beard, deep-green robe with a simple prayer shawl; his wife in a dusty-rose head covering; their twelve-year-old daughter in a simple white dress",
+   "image": "In a quiet room of a stone house, Jesus holds the hand of Jairus' twelve-year-old daughter as she sits up on her mat, her parents gasping with joy while Peter and John watch from the doorway. Mood: astonished joy."
+  }
+ ],
+ "keyline": "예수님은 풍랑과 귀신과 병과 죽음까지 다스리시며, 말씀을 듣고 믿는 사람을 살리셨다.",
+ "question": "예수님은 \"두려워 말고 믿기만 하라\" 하셨어요. 나는 지금 무엇을 두려워하고 있나요?"
+}

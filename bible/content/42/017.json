@@ -1,0 +1,166 @@
+{
+ "book": 42,
+ "chapter": 17,
+ "kind": "story",
+ "theme": "믿음은 감사하며 돌아오는 것이다",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    4
+   ],
+   "title": "끝없이 용서하라",
+   "cast": [
+    "jesus",
+    "disciples"
+   ],
+   "summary": [
+    "작은 이를 넘어지게 하는 자는 화가 있음",
+    "형제가 회개하면 용서하라 하심",
+    "하루 일곱 번이라도 용서하라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 4,
+     "text": "일곱 번 돌아와도 용서하세요."
+    }
+   ],
+   "extras": "",
+   "image": "Jesus sits with his disciples on a grassy slope, raising his hand gently as he speaks, one disciple counting on his fingers. Mood: earnest."
+  },
+  {
+   "no": 2,
+   "verses": [
+    5,
+    10
+   ],
+   "title": "믿음과 종의 마음",
+   "cast": [
+    "jesus",
+    "disciples"
+   ],
+   "summary": [
+    "사도들이 믿음을 더해 달라고 구함",
+    "겨자씨만 한 믿음이면 뽕나무도 순종함",
+    "할 일을 했을 뿐이라 말하라고 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "disciples",
+     "verse": 5,
+     "text": "우리 믿음을 더해 주세요."
+    },
+    {
+     "who": "jesus",
+     "verse": 10,
+     "text": "해야 할 일을 했을 뿐이라고 하세요."
+    }
+   ],
+   "extras": "",
+   "image": "Jesus and his disciples stand beside a large mulberry tree, Jesus holding out a tiny mustard seed on his open palm. Mood: humble."
+  },
+  {
+   "no": 3,
+   "verses": [
+    11,
+    14
+   ],
+   "title": "열 명의 나병 환자",
+   "cast": [
+    "jesus",
+    "disciples"
+   ],
+   "summary": [
+    "나병 환자 열 명이 멀리 서서 외침",
+    "제사장들에게 몸을 보이라 하심",
+    "가는 길에 모두 깨끗해짐"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 14,
+     "text": "제사장들에게 가서 몸을 보이세요."
+    }
+   ],
+   "extras": "ten men with skin disease in ragged cloaks standing at a distance",
+   "image": "At the edge of a village, ten ragged men stand far off calling out with raised hands while Jesus looks toward them and points down the road. Mood: hope."
+  },
+  {
+   "no": 4,
+   "verses": [
+    15,
+    19
+   ],
+   "title": "돌아온 한 사람",
+   "cast": [
+    "jesus"
+   ],
+   "summary": [
+    "한 사람이 나은 것을 보고 돌아옴",
+    "예수님 발 앞에 엎드려 감사한 사마리아인",
+    "믿음이 그를 구원했다고 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 17,
+     "text": "열 명이 나았는데 아홉은 어디 있나요?"
+    },
+    {
+     "who": "jesus",
+     "verse": 19,
+     "text": "일어나 가요. 믿음이 당신을 구원했어요."
+    }
+   ],
+   "extras": "a healed Samaritan man in a simple patched cloak, his skin now clean",
+   "image": "On a dusty road, a healed Samaritan man kneels at Jesus' feet with face bowed in thanks, while far behind nine figures walk away. Mood: gratitude."
+  },
+  {
+   "no": 5,
+   "verses": [
+    20,
+    25
+   ],
+   "title": "하나님 나라는 어디에",
+   "cast": [
+    "jesus",
+    "pharisees"
+   ],
+   "summary": [
+    "하나님 나라가 언제 오냐고 바리새인이 물음",
+    "여기나 저기라 할 수 없다고 하심",
+    "인자는 먼저 많은 고난을 받아야 함"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 21,
+     "text": "하나님 나라는 여러분 안에 있어요."
+    }
+   ],
+   "extras": "",
+   "image": "Pharisees ask Jesus a question in an open village square while he answers calmly, the disciples listening nearby. Mood: searching."
+  },
+  {
+   "no": 6,
+   "verses": [
+    26,
+    37
+   ],
+   "title": "노아와 롯의 때처럼",
+   "cast": [],
+   "summary": [
+    "노아의 때처럼 사람들이 먹고 마시며 지냄",
+    "롯의 처를 생각하라 하심",
+    "하나는 데려가고 하나는 남겨진다 하심"
+   ],
+   "bubbles": [],
+   "extras": "ordinary villagers eating and carrying grain; a large wooden ark far in the background",
+   "image": "People go about daily life eating at a table and carrying grain in a village while a huge wooden ark stands quietly far in the background. Mood: unaware."
+  }
+ ],
+ "keyline": "예수님은 용서와 겸손한 믿음을 가르치시고, 감사하러 돌아온 사람을 칭찬하시며 그날을 준비하라고 하셨다.",
+ "question": "내가 받은 은혜에 감사하러 돌아간 적이 언제였나요?"
+}

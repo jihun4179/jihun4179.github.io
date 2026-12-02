@@ -1,0 +1,173 @@
+{
+ "book": 42,
+ "chapter": 7,
+ "kind": "story",
+ "theme": "믿음으로 나아오는 이를 받으심",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    10
+   ],
+   "title": "백부장의 믿음",
+   "cast": [
+    "jesus",
+    "centurion"
+   ],
+   "summary": [
+    "백부장이 병든 종을 위해 장로들을 보냄",
+    "말씀만 하시면 종이 낫겠다고 전함",
+    "믿음을 칭찬하시고 종이 이미 나음"
+   ],
+   "bubbles": [
+    {
+     "who": "centurion",
+     "verse": 7,
+     "text": "말씀만 하시면 제 종이 나을 거예요."
+    },
+    {
+     "who": "jesus",
+     "verse": 9,
+     "text": "이스라엘에서도 이런 믿음은 못 봤어요."
+    }
+   ],
+   "extras": "two of the centurion's friends, Jewish men in simple robes, bowing respectfully on the road",
+   "image": "On a road near Capernaum, Jesus stops and listens with amazement as the centurion's friends bow and deliver his message, while the centurion waits humbly at the doorway of his house in the distance. Mood: humble."
+  },
+  {
+   "no": 2,
+   "verses": [
+    11,
+    17
+   ],
+   "title": "나인 성 과부의 아들",
+   "cast": [
+    "jesus",
+    "crowd"
+   ],
+   "summary": [
+    "나인 성 문에서 과부의 외아들 장례를 만나심",
+    "울지 말라 하시고 청년을 일으키심",
+    "사람들이 하나님께 영광을 돌림"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 13,
+     "text": "울지 마세요."
+    },
+    {
+     "who": "jesus",
+     "verse": 14,
+     "text": "청년아, 일어나요."
+    }
+   ],
+   "extras": "a grieving widow in a dark gray head covering, and a young man sitting up on an open wooden bier held by bearers",
+   "image": "At the town gate of Nain, a young man sits up on an open wooden bier, and Jesus gently turns him toward his weeping widowed mother as the bearers stand still. Mood: joy."
+  },
+  {
+   "no": 3,
+   "verses": [
+    18,
+    23
+   ],
+   "title": "요한이 보낸 질문",
+   "cast": [
+    "jesus",
+    "crowd"
+   ],
+   "summary": [
+    "요한이 제자 둘을 예수님께 보냄",
+    "오실 그분이 당신이냐고 물음",
+    "보고 들은 일을 요한에게 전하라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 22,
+     "text": "보고 들은 것을 요한에게 전해 주세요."
+    }
+   ],
+   "extras": "two of John's disciples, men in plain rough brown robes; a blind man whose eyes are opening",
+   "image": "Two of John's disciples watch closely as Jesus gently touches the eyes of a blind man who begins to see, other healed people standing around them. Mood: reassuring."
+  },
+  {
+   "no": 4,
+   "verses": [
+    24,
+    35
+   ],
+   "title": "요한에 대한 말씀",
+   "cast": [
+    "jesus",
+    "crowd"
+   ],
+   "summary": [
+    "요한은 선지자보다 나은 자라 하심",
+    "백성은 받아들였지만 바리새인은 거부함",
+    "피리 불어도 춤추지 않는 세대라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 28,
+     "text": "요한보다 큰 사람은 없어요."
+    }
+   ],
+   "extras": "a few children sitting in a marketplace, one holding a small wooden flute",
+   "image": "Jesus speaks to a crowd while gesturing toward the open wilderness in the distance, and nearby a few children sit in a marketplace with a small wooden flute. Mood: earnest."
+  },
+  {
+   "no": 5,
+   "verses": [
+    36,
+    39
+   ],
+   "title": "향유를 부은 여인",
+   "cast": [
+    "jesus"
+   ],
+   "summary": [
+    "바리새인의 집에서 식사하심",
+    "죄인인 여자가 눈물로 발을 씻고 향유를 부음",
+    "집주인 바리새인이 속으로 의심함"
+   ],
+   "bubbles": [],
+   "extras": "a weeping woman in a plain dark-brown dress and head covering holding an alabaster jar; Simon the Pharisee, the host, in a fine pale robe with a blue-fringed shawl",
+   "image": "At a low dinner table, a weeping woman kneels at Jesus' feet pouring perfume from an alabaster jar, while Simon the Pharisee watches with a doubtful frown. Mood: devotion."
+  },
+  {
+   "no": 6,
+   "verses": [
+    40,
+    50
+   ],
+   "title": "많이 용서받은 사람의 사랑",
+   "cast": [
+    "jesus"
+   ],
+   "summary": [
+    "빚을 탕감받은 두 사람의 비유를 드심",
+    "많이 용서받은 사람이 많이 사랑한다 하심",
+    "여자의 죄를 사하시고 평안히 가라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 48,
+     "text": "당신의 죄가 용서받았어요."
+    },
+    {
+     "who": "jesus",
+     "verse": 50,
+     "text": "믿음이 당신을 구원했어요. 평안히 가세요."
+    }
+   ],
+   "extras": "the same woman in a plain dark-brown dress kneeling; Simon the Pharisee, the host, in a fine pale robe with a blue-fringed shawl",
+   "image": "Jesus turns kindly toward the kneeling woman and speaks to her, while Simon the Pharisee and the guests at the table look on in silence. Mood: peace."
+  }
+ ],
+ "keyline": "예수님은 백부장의 믿음과 과부의 슬픔, 요한의 질문과 죄인 여인의 사랑에 응답하시며 믿음으로 구원하셨다.",
+ "question": "많이 용서받은 사람이 많이 사랑한다고 하셨어요. 나는 받은 용서를 기억하며 예수님을 사랑하고 있나요?"
+}

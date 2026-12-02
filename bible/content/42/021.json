@@ -1,0 +1,125 @@
+{
+ "book": 42,
+ "chapter": 21,
+ "kind": "teaching",
+ "theme": "끝까지 깨어 기도하며 인내하라",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    4
+   ],
+   "title": "가난한 과부의 두 렙돈",
+   "cast": [
+    "jesus",
+    "disciples"
+   ],
+   "summary": [
+    "부자들이 헌금함에 헌금을 넣음",
+    "가난한 과부가 두 렙돈을 넣음",
+    "생활비 전부를 넣은 과부가 가장 많이 넣었다 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 3,
+     "text": "이 과부가 누구보다 많이 넣었어요."
+    }
+   ],
+   "extras": "a poor widow in a worn gray head covering dropping two tiny copper coins into a temple offering box",
+   "image": "A poor widow in a worn gray head covering drops two tiny copper coins into a temple offering box while Jesus watches from a short distance with his disciples. Mood: devotion."
+  },
+  {
+   "no": 2,
+   "verses": [
+    5,
+    19
+   ],
+   "title": "성전이 무너질 날과 박해",
+   "cast": [
+    "jesus",
+    "disciples"
+   ],
+   "summary": [
+    "아름다운 성전이 다 무너지리라 하심",
+    "속지 말고 전쟁 소문에도 두려워 말라 하심",
+    "박해 속에서도 인내하면 영혼을 얻는다 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 8,
+     "text": "속지 않도록 조심하세요."
+    },
+    {
+     "who": "jesus",
+     "verse": 19,
+     "text": "참고 견디면 생명을 얻을 거예요."
+    }
+   ],
+   "extras": "",
+   "image": "Jesus and his disciples stand on a terrace looking at the large carved stones of the temple, one disciple pointing upward in admiration while Jesus speaks soberly. Mood: sober."
+  },
+  {
+   "no": 3,
+   "verses": [
+    20,
+    28
+   ],
+   "title": "머리를 들라",
+   "cast": [
+    "jesus",
+    "disciples"
+   ],
+   "summary": [
+    "예루살렘이 군대에 둘러싸이면 멸망이 가까움",
+    "해와 달과 별에 징조가 있으리라 하심",
+    "인자가 구름 타고 오실 때 머리를 들라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 28,
+     "text": "그때 고개를 들어요. 구원이 가까워요."
+    }
+   ],
+   "extras": "",
+   "image": "A small group of disciples look up from a hilltop toward a wide, softly clouded sky, their faces calm and hopeful. Mood: hope."
+  },
+  {
+   "no": 4,
+   "verses": [
+    29,
+    38
+   ],
+   "title": "무화과나무와 깨어 있음",
+   "cast": [
+    "jesus",
+    "disciples",
+    "crowd"
+   ],
+   "summary": [
+    "싹 난 무화과나무로 때를 알라 하심",
+    "내 말은 없어지지 않는다 하심",
+    "항상 기도하며 깨어 있으라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 33,
+     "text": "하늘과 땅은 없어져도 내 말은 남아요."
+    },
+    {
+     "who": "jesus",
+     "verse": 36,
+     "text": "늘 기도하며 깨어 있으세요."
+    }
+   ],
+   "extras": "a fig tree with fresh green buds",
+   "image": "Jesus points to a fig tree with fresh green buds on the Mount of Olives as his disciples gather around in the early light. Mood: watchful."
+  }
+ ],
+ "keyline": "예수님은 성전의 멸망과 마지막 때의 징조를 말씀하시며, 두려워하지 말고 기도하며 깨어 있으라고 가르치셨다.",
+ "question": "나는 오늘 무엇에 마음이 둔해져 있고, 어떻게 깨어 기도할 수 있을까요?"
+}

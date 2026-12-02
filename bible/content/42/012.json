@@ -1,0 +1,155 @@
+{
+ "book": 42,
+ "chapter": 12,
+ "kind": "teaching",
+ "theme": "염려 대신 하나님 나라를 구하고 깨어 있으라",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    12
+   ],
+   "title": "두려워하지 말라",
+   "cast": [
+    "jesus",
+    "disciples",
+    "crowd"
+   ],
+   "summary": [
+    "바리새인의 위선을 조심하라 하심",
+    "하나님은 참새 하나도 잊지 않으심",
+    "사람 앞에서 예수님을 시인하라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 1,
+     "text": "바리새인의 위선을 조심하세요."
+    },
+    {
+     "who": "jesus",
+     "verse": 7,
+     "text": "여러분은 참새보다 귀해요."
+    }
+   ],
+   "extras": "a few small brown sparrows on a low stone wall",
+   "image": "Jesus speaks to his disciples beside a low stone wall where a few small sparrows perch, a huge crowd shown softly in the distance. Mood: reassuring."
+  },
+  {
+   "no": 2,
+   "verses": [
+    13,
+    21
+   ],
+   "title": "어리석은 부자 비유",
+   "cast": [
+    "jesus"
+   ],
+   "summary": [
+    "한 사람이 유산을 나눠 달라고 함",
+    "모든 탐심을 물리치라 하심",
+    "곡간만 늘리던 부자가 그날 밤 생명을 잃음"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 15,
+     "text": "생명은 가진 것이 많은 데 있지 않아요."
+    }
+   ],
+   "extras": "a rich farmer in his fifties in a fine mustard-yellow robe, satisfied face",
+   "image": "At dusk, a rich farmer stands with hands on hips before overflowing grain heaps and small old barns, planning bigger ones. Mood: complacent."
+  },
+  {
+   "no": 3,
+   "verses": [
+    22,
+    34
+   ],
+   "title": "염려하지 말라",
+   "cast": [
+    "jesus",
+    "disciples"
+   ],
+   "summary": [
+    "까마귀와 백합화도 하나님이 돌보심",
+    "먹을 것과 입을 것을 염려하지 말라 하심",
+    "오직 하나님의 나라를 구하라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 24,
+     "text": "까마귀도 하나님이 먹이세요."
+    },
+    {
+     "who": "jesus",
+     "verse": 31,
+     "text": "먼저 하나님 나라를 구하세요."
+    }
+   ],
+   "extras": "",
+   "image": "On a hillside full of wild lilies, Jesus points to the flowers as disciples sit among them, a few ravens flying across the sky. Mood: peaceful."
+  },
+  {
+   "no": 4,
+   "verses": [
+    35,
+    48
+   ],
+   "title": "깨어 있는 종",
+   "cast": [
+    "jesus",
+    "peter"
+   ],
+   "summary": [
+    "등불 켜고 주인을 기다리는 종이 복됨",
+    "생각지 않은 때에 인자가 오신다 하심",
+    "많이 받은 사람에게 많이 찾으신다 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 40,
+     "text": "생각지 않은 때에 인자가 와요."
+    },
+    {
+     "who": "peter",
+     "verse": 41,
+     "text": "이 비유는 저희에게 하시는 거예요?"
+    }
+   ],
+   "extras": "a servant in a plain gray tunic with his belt tied, holding a lit oil lamp",
+   "image": "At night, a servant stands by a closed door with his belt tied and a lit oil lamp in hand, waiting for his master's knock. Mood: watchful."
+  },
+  {
+   "no": 5,
+   "verses": [
+    49,
+    59
+   ],
+   "title": "이 시대를 분별하라",
+   "cast": [
+    "jesus",
+    "crowd"
+   ],
+   "summary": [
+    "예수님이 땅에 불을 던지러 왔다 하심",
+    "날씨는 알면서 이 시대는 모른다 꾸짖으심",
+    "재판 가기 전에 길에서 화해하라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 56,
+     "text": "날씨는 알면서 이 시대는 왜 몰라요?"
+    }
+   ],
+   "extras": "",
+   "image": "On an open field, Jesus points toward dark clouds rising in the west while people in the crowd look up at the sky. Mood: urgent."
+  }
+ ],
+ "keyline": "예수님은 탐심과 염려를 내려놓고 하나님 나라를 구하며, 주인을 기다리는 종처럼 깨어 있으라 하셨다.",
+ "question": "나는 무엇을 쌓으며 무엇을 염려하고 있나요? 오늘 하나님 나라를 먼저 구할 수 있을까요?"
+}

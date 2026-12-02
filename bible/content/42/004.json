@@ -1,0 +1,165 @@
+{
+ "book": 42,
+ "chapter": 4,
+ "kind": "story",
+ "theme": "말씀과 성령의 능력으로 일을 시작하심",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    13
+   ],
+   "title": "광야의 시험",
+   "cast": [
+    "jesus",
+    "tempter"
+   ],
+   "summary": [
+    "광야에서 사십 일 동안 시험을 받으심",
+    "떡, 천하 권세, 성전 꼭대기로 시험받으심",
+    "성경 말씀으로 모든 시험을 이기심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 4,
+     "text": "사람은 떡으로만 사는 게 아니에요."
+    },
+    {
+     "who": "jesus",
+     "verse": 8,
+     "text": "오직 하나님께만 경배해야 해요."
+    }
+   ],
+   "extras": "",
+   "image": "In a barren rocky wilderness, Jesus sits tired among scattered stones yet answers calmly, as the long dark shadow of the tempter stretches across the ground toward him. Mood: steadfast."
+  },
+  {
+   "no": 2,
+   "verses": [
+    14,
+    22
+   ],
+   "title": "나사렛 회당의 선포",
+   "cast": [
+    "jesus",
+    "crowd"
+   ],
+   "summary": [
+    "성령의 능력으로 갈릴리에서 가르치심",
+    "나사렛 회당에서 이사야의 글을 읽으심",
+    "이 글이 오늘 이루어졌다고 말씀하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 21,
+     "text": "이 말씀이 오늘 이루어졌어요."
+    }
+   ],
+   "extras": "",
+   "image": "In a simple stone synagogue, Jesus stands holding an open scroll and reads aloud while seated villagers look up at him attentively. Mood: anticipation."
+  },
+  {
+   "no": 3,
+   "verses": [
+    23,
+    30
+   ],
+   "title": "고향에서 배척당하심",
+   "cast": [
+    "jesus",
+    "crowd"
+   ],
+   "summary": [
+    "선지자는 고향에서 환영받지 못한다 하심",
+    "화난 무리가 산 낭떠러지로 끌고 감",
+    "예수님은 그들 가운데로 지나가심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 24,
+     "text": "선지자는 고향에서 환영받지 못해요."
+    }
+   ],
+   "extras": "",
+   "image": "On a rocky hilltop at the edge of Nazareth, an angry crowd halts in confusion as Jesus walks calmly through their midst and away. Mood: tense."
+  },
+  {
+   "no": 4,
+   "verses": [
+    31,
+    37
+   ],
+   "title": "더러운 귀신을 쫓으심",
+   "cast": [
+    "jesus",
+    "crowd"
+   ],
+   "summary": [
+    "가버나움에서 권세 있게 가르치심",
+    "귀신 들린 사람에게서 귀신을 꾸짖어 내쫓으심",
+    "사람들이 놀라고 소문이 사방에 퍼짐"
+   ],
+   "bubbles": [
+    {
+     "who": "crowd",
+     "verse": 36,
+     "text": "말씀 한마디에 귀신이 나가네요!"
+    }
+   ],
+   "extras": "a freed man in a plain gray tunic, now sitting calmly on the synagogue floor",
+   "image": "In the synagogue at Capernaum, a freed man sits calmly on the floor breathing easily while Jesus stands near him with a raised hand and amazed people look on. Mood: astonishment."
+  },
+  {
+   "no": 5,
+   "verses": [
+    38,
+    41
+   ],
+   "title": "시몬의 장모와 많은 병자",
+   "cast": [
+    "jesus",
+    "peter"
+   ],
+   "summary": [
+    "시몬의 장모의 열병을 꾸짖어 고치심",
+    "장모가 곧 일어나 사람들을 섬김",
+    "해 질 녘 병자마다 손을 얹어 고치심"
+   ],
+   "bubbles": [],
+   "extras": "Simon's mother-in-law, an older woman in a faded brown dress and head covering, rising from a sleeping mat",
+   "image": "In a simple house at sunset, Simon's mother-in-law rises from her mat and offers a bowl of water as Jesus stands beside her and Simon Peter watches gladly. Mood: relief."
+  },
+  {
+   "no": 6,
+   "verses": [
+    42,
+    44
+   ],
+   "title": "다른 동네로 가시는 예수님",
+   "cast": [
+    "jesus",
+    "crowd"
+   ],
+   "summary": [
+    "날이 밝자 한적한 곳으로 가심",
+    "무리가 떠나지 못하게 붙잡으려 함",
+    "다른 동네에도 복음을 전하러 떠나심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 43,
+     "text": "다른 동네에도 복음을 전해야 해요."
+    }
+   ],
+   "extras": "",
+   "image": "At dawn in a quiet open place outside town, Jesus gently gestures toward a distant road while villagers who came looking for him plead with him to stay. Mood: purposeful."
+  }
+ ],
+ "keyline": "예수님은 말씀으로 시험을 이기시고, 가난한 자에게 복음을 전하러 오셨음을 선포하시며 귀신을 쫓고 병자를 고치셨다.",
+ "question": "예수님은 시험을 말씀으로 이기셨어요. 나는 흔들릴 때 무엇을 붙잡나요?"
+}

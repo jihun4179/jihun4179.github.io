@@ -1,0 +1,156 @@
+{
+ "book": 42,
+ "chapter": 5,
+ "kind": "story",
+ "theme": "예수님은 죄인을 부르러 오셨다",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    11
+   ],
+   "title": "사람을 취하는 어부",
+   "cast": [
+    "jesus",
+    "peter"
+   ],
+   "summary": [
+    "배에서 가르치신 뒤 그물을 내리라 하심",
+    "그물이 찢어질 만큼 고기가 잡힘",
+    "시몬 일행이 모든 것을 버리고 따름"
+   ],
+   "bubbles": [
+    {
+     "who": "peter",
+     "verse": 8,
+     "text": "주님, 저를 떠나세요. 저는 죄인이에요."
+    },
+    {
+     "who": "jesus",
+     "verse": 10,
+     "text": "무서워 말아요. 이제 사람을 취할 거예요."
+    }
+   ],
+   "extras": "fishing partners (James and John) in a second small boat behind, hauling a net bursting with fish",
+   "image": "In a fishing boat overflowing with silver fish, Simon Peter kneels at Jesus' knees with his head bowed, while partners in a second boat struggle with bursting nets behind. Mood: awe."
+  },
+  {
+   "no": 2,
+   "verses": [
+    12,
+    16
+   ],
+   "title": "문둥병자를 깨끗하게",
+   "cast": [
+    "jesus"
+   ],
+   "summary": [
+    "문둥병 든 사람이 엎드려 고쳐 달라 구함",
+    "예수님이 손을 대시자 곧 깨끗해짐",
+    "소문이 퍼져도 한적한 곳에서 기도하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 13,
+     "text": "내가 원해요. 깨끗해지세요."
+    }
+   ],
+   "extras": "a man with leprosy, his arms wrapped in ragged gray cloth, kneeling on the road",
+   "image": "On a dusty village road, Jesus reaches out and touches the shoulder of a kneeling man with leprosy whose wrapped hands are lifted in pleading. Mood: compassion."
+  },
+  {
+   "no": 3,
+   "verses": [
+    17,
+    26
+   ],
+   "title": "지붕으로 내려온 중풍병자",
+   "cast": [
+    "jesus",
+    "pharisees",
+    "crowd"
+   ],
+   "summary": [
+    "친구들이 지붕을 벗기고 병자를 달아 내림",
+    "믿음을 보시고 죄 사함을 선포하심",
+    "병자가 침상을 들고 일어나 집으로 감"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 20,
+     "text": "이 사람아, 죄 사함을 받았어요."
+    },
+    {
+     "who": "jesus",
+     "verse": 24,
+     "text": "일어나 침상을 들고 집으로 가요."
+    }
+   ],
+   "extras": "a paralyzed man on a simple mat lowered by ropes held by his friends on the roof",
+   "image": "Inside a crowded house, a paralyzed man on a mat is lowered by ropes through an opening in the roof toward Jesus, while seated Pharisees watch with frowning faces. Mood: hopeful."
+  },
+  {
+   "no": 4,
+   "verses": [
+    27,
+    32
+   ],
+   "title": "레위를 부르심",
+   "cast": [
+    "jesus",
+    "matthew",
+    "pharisees"
+   ],
+   "summary": [
+    "세관에 앉은 레위에게 따르라 하심",
+    "레위가 모든 것을 버리고 따르며 잔치함",
+    "죄인을 불러 회개시키러 왔다 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 27,
+     "text": "나를 따라와요."
+    },
+    {
+     "who": "jesus",
+     "verse": 32,
+     "text": "죄인을 불러 회개시키러 왔어요."
+    }
+   ],
+   "extras": "tax collectors and ordinary guests sitting at a long low table",
+   "image": "At Levi's crowded table, Jesus sits and eats with tax collectors while Levi happily passes bread, and two Pharisees frown from the doorway. Mood: welcoming."
+  },
+  {
+   "no": 5,
+   "verses": [
+    33,
+    39
+   ],
+   "title": "새 포도주는 새 부대에",
+   "cast": [
+    "jesus",
+    "pharisees"
+   ],
+   "summary": [
+    "제자들은 왜 금식하지 않느냐 물음",
+    "신랑과 함께 있을 땐 금식하지 않는다 하심",
+    "새 포도주는 새 부대에 넣어야 한다 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 38,
+     "text": "새 포도주는 새 부대에 담아야 해요."
+    }
+   ],
+   "extras": "",
+   "image": "Jesus holds up a new leather wineskin beside an old cracked one on a simple table, explaining calmly to listening Pharisees. Mood: thoughtful."
+  }
+ ],
+ "keyline": "예수님은 어부와 병자와 세리를 부르시고 고치시며, 죄인을 불러 회개시키러 오신 분임을 보여 주셨다.",
+ "question": "베드로와 레위는 모든 것을 버리고 따랐어요. 예수님을 따르기 위해 내가 내려놓을 것은 무엇인가요?"
+}

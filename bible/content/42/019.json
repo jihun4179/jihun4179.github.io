@@ -1,0 +1,146 @@
+{
+ "book": 42,
+ "chapter": 19,
+ "kind": "story",
+ "theme": "예수님은 잃어버린 사람을 찾아 구원하러 오셨다",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    10
+   ],
+   "title": "뽕나무 위의 삭개오",
+   "cast": [
+    "jesus",
+    "zacchaeus",
+    "crowd"
+   ],
+   "summary": [
+    "키 작은 삭개오가 예수님을 보려고 나무에 오름",
+    "예수님이 삭개오의 집에 머물겠다 하심",
+    "삭개오가 재산을 나누고 갚겠다고 약속함"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 5,
+     "text": "삭개오야, 얼른 내려와요. 오늘 네 집에 묵을게요."
+    },
+    {
+     "who": "jesus",
+     "verse": 10,
+     "text": "잃어버린 사람을 찾아 구원하러 왔어요."
+    }
+   ],
+   "extras": "",
+   "image": "Zacchaeus peers down from the branches of a large sycamore tree while Jesus stops beneath it and looks up at him, a few villagers faint in the background. Mood: joyful surprise."
+  },
+  {
+   "no": 2,
+   "verses": [
+    11,
+    27
+   ],
+   "title": "열 므나 비유",
+   "cast": [
+    "jesus",
+    "disciples"
+   ],
+   "summary": [
+    "귀인이 종 열에게 한 므나씩 맡기고 떠남",
+    "돌아와서 남긴 종들을 칭찬하고 맡기심",
+    "수건에 싸 둔 종은 그 한 므나도 빼앗김"
+   ],
+   "bubbles": [],
+   "extras": "a nobleman in a fine travel cloak; his servant in a plain tunic holding a small cloth bundle",
+   "image": "In a parable scene, a servant kneels before a nobleman and unwraps a small cloth to show a single silver coin, while another servant stands nearby holding an open purse of many coins. Mood: accountability."
+  },
+  {
+   "no": 3,
+   "verses": [
+    28,
+    40
+   ],
+   "title": "나귀 타고 예루살렘으로",
+   "cast": [
+    "jesus",
+    "disciples",
+    "pharisees"
+   ],
+   "summary": [
+    "두 제자가 매인 나귀 새끼를 끌고 옴",
+    "제자들이 겉옷을 길에 펴고 하나님을 찬양함",
+    "바리새인들이 말리자 돌들이 소리치리라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "disciples",
+     "verse": 38,
+     "text": "주님 이름으로 오시는 왕, 찬송해요!"
+    },
+    {
+     "who": "jesus",
+     "verse": 40,
+     "text": "이 사람들이 잠잠하면 돌들이 소리칠 거예요."
+    }
+   ],
+   "extras": "a young donkey colt",
+   "image": "Jesus rides a young donkey colt down the slope of the Mount of Olives as disciples spread their cloaks on the dusty road and lift their hands in praise. Mood: celebration."
+  },
+  {
+   "no": 4,
+   "verses": [
+    41,
+    44
+   ],
+   "title": "예루살렘을 보고 우심",
+   "cast": [
+    "jesus"
+   ],
+   "summary": [
+    "예수님이 성을 보시고 우심",
+    "평화의 길을 알지 못함을 안타까워하심",
+    "성이 무너질 날이 오리라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 42,
+     "text": "평화의 길을 알았더라면 좋았을 텐데요."
+    }
+   ],
+   "extras": "",
+   "image": "From a quiet hillside, Jesus stands with his head bowed in tears, looking out over the distant walls of Jerusalem under a pale sky. Mood: sorrow."
+  },
+  {
+   "no": 5,
+   "verses": [
+    45,
+    48
+   ],
+   "title": "기도하는 집 성전",
+   "cast": [
+    "jesus",
+    "high_priest",
+    "crowd"
+   ],
+   "summary": [
+    "성전에서 장사하는 사람들을 내쫓으심",
+    "날마다 성전에서 가르치심",
+    "지도자들이 죽이려 하나 백성 때문에 못 함"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 46,
+     "text": "내 집은 기도하는 집이에요!"
+    }
+   ],
+   "extras": "a few merchants hurrying out with cages of doves and overturned tables",
+   "image": "In the temple courtyard, merchants hurry away with their dove cages and coin tables pushed aside while Jesus stands firm with one arm extended toward the gate. Mood: zeal."
+  }
+ ],
+ "keyline": "삭개오를 찾아오신 예수님은 예루살렘에 왕으로 들어가시며, 평화를 알지 못하는 성을 위해 우시고 성전을 기도하는 집으로 회복하셨다.",
+ "question": "예수님이 오늘 \"네 집에 묵을게\" 하신다면, 나는 무엇을 내려놓고 맞이하고 싶나요?"
+}

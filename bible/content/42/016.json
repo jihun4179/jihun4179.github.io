@@ -1,0 +1,147 @@
+{
+ "book": 42,
+ "chapter": 16,
+ "kind": "story",
+ "theme": "하나님과 재물을 함께 섬길 수 없다",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    4
+   ],
+   "title": "일자리를 잃게 된 청지기",
+   "cast": [],
+   "summary": [
+    "주인의 재산을 허비한 청지기가 들킴",
+    "주인이 맡은 일을 정리하라고 함",
+    "청지기가 앞날을 걱정하며 꾀를 냄"
+   ],
+   "bubbles": [],
+   "extras": "a wealthy master in a fine blue robe; a steward in his forties in a neat brown robe holding account tablets",
+   "image": "In a stone house, a stern master hands back a stack of account tablets to a worried steward who rubs his chin, thinking. Mood: worried."
+  },
+  {
+   "no": 2,
+   "verses": [
+    5,
+    8
+   ],
+   "title": "빚을 줄여 준 청지기",
+   "cast": [],
+   "summary": [
+    "빚진 사람들을 하나씩 불러 모음",
+    "기름 백 말은 오십, 밀 백 석은 팔십으로 씀",
+    "주인이 청지기의 지혜로움을 칭찬함"
+   ],
+   "bubbles": [],
+   "extras": "a steward in a neat brown robe; a debtor in a plain tunic rewriting a bill",
+   "image": "At a small table, the steward points to a bill while a surprised debtor rewrites the amount, jars of oil standing nearby. Mood: shrewd."
+  },
+  {
+   "no": 3,
+   "verses": [
+    9,
+    13
+   ],
+   "title": "작은 일에 충성",
+   "cast": [
+    "jesus",
+    "disciples"
+   ],
+   "summary": [
+    "작은 것에 충성하면 큰 것에도 충성함",
+    "재물에 충성해야 참된 것을 맡김",
+    "하나님과 재물을 함께 섬길 수 없다 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 13,
+     "text": "하나님과 돈을 함께 섬길 수 없어요."
+    }
+   ],
+   "extras": "",
+   "image": "Jesus sits on a low stone wall teaching his disciples, holding up a single small coin between his fingers. Mood: thoughtful."
+  },
+  {
+   "no": 4,
+   "verses": [
+    14,
+    18
+   ],
+   "title": "마음을 아시는 하나님",
+   "cast": [
+    "jesus",
+    "pharisees"
+   ],
+   "summary": [
+    "돈을 좋아하는 바리새인들이 비웃음",
+    "하나님은 사람의 마음을 아신다 하심",
+    "율법은 한 획도 없어지지 않는다 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 15,
+     "text": "하나님은 여러분의 마음을 아세요."
+    }
+   ],
+   "extras": "",
+   "image": "Two Pharisees with money pouches at their belts smirk while Jesus answers them calmly in a sunlit courtyard. Mood: confronting."
+  },
+  {
+   "no": 5,
+   "verses": [
+    19,
+    21
+   ],
+   "title": "부자와 거지 나사로",
+   "cast": [],
+   "summary": [
+    "부자는 좋은 옷을 입고 날마다 잔치함",
+    "거지 나사로는 부자의 대문 앞에 누워 있음",
+    "상에서 떨어지는 것으로 배를 채우려 함"
+   ],
+   "bubbles": [],
+   "extras": "a rich man in a purple robe and fine linen; Lazarus, a thin poor beggar in torn plain cloth",
+   "image": "Behind an open gate a rich man in purple dines at a full table, while outside the gate a thin beggar lies quietly on a mat with a stray dog beside him. Mood: neglect."
+  },
+  {
+   "no": 6,
+   "verses": [
+    22,
+    26
+   ],
+   "title": "건널 수 없는 거리",
+   "cast": [],
+   "summary": [
+    "나사로는 죽어 아브라함의 품에 들어감",
+    "부자는 죽어 음부에서 고통받음",
+    "둘 사이엔 건널 수 없는 큰 구렁이 있음"
+   ],
+   "bubbles": [],
+   "extras": "Abraham, a very old man with a long white beard in a simple cream robe; Lazarus at peace; the rich man in a purple robe far away",
+   "image": "Abraham sits peacefully with Lazarus resting beside him on one side of a wide deep gap, while the rich man stands small and alone far across on the other side, reaching out. Mood: separation."
+  },
+  {
+   "no": 7,
+   "verses": [
+    27,
+    31
+   ],
+   "title": "다섯 형제를 위한 부탁",
+   "cast": [],
+   "summary": [
+    "부자가 형제들에게 나사로를 보내 달라 함",
+    "모세와 선지자의 말을 들으라고 함",
+    "듣지 않으면 죽은 자가 살아나도 안 믿음"
+   ],
+   "bubbles": [],
+   "extras": "Abraham, a very old man with a long white beard in a simple cream robe; the rich man in a purple robe far away",
+   "image": "Across the wide gap, the rich man pleads with folded hands while Abraham, far on the other side, gently shakes his head with a rolled scroll in his lap. Mood: too late."
+  }
+ ],
+ "keyline": "예수님은 재물을 바르게 다루라고 가르치시며, 살아 있는 지금 하나님의 말씀에 귀 기울여야 한다고 하셨다.",
+ "question": "나는 지금 내 문 앞에 있는 나사로를 보고 있나요?"
+}

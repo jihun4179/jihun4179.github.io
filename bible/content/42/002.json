@@ -1,0 +1,190 @@
+{
+ "book": 42,
+ "chapter": 2,
+ "kind": "story",
+ "theme": "구주가 낮은 곳에 오시고 지혜롭게 자라심",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    7
+   ],
+   "title": "베들레헴에서 나신 예수님",
+   "cast": [
+    "mary",
+    "joseph",
+    "jesus_baby"
+   ],
+   "summary": [
+    "가이사의 명령으로 모두 호적하러 감",
+    "요셉과 마리아가 베들레헴으로 올라감",
+    "사관에 자리가 없어 아기를 구유에 뉘임"
+   ],
+   "bubbles": [],
+   "extras": "",
+   "image": "In a simple stable lit by a small oil lamp, Mary gently lays newborn baby Jesus in a wooden manger of straw while Joseph kneels beside them. Mood: tender."
+  },
+  {
+   "no": 2,
+   "verses": [
+    8,
+    14
+   ],
+   "title": "목자들에게 온 기쁜 소식",
+   "cast": [
+    "shepherds",
+    "angel"
+   ],
+   "summary": [
+    "밤에 양 떼를 지키던 목자들에게 천사가 옴",
+    "구주가 나셨다는 큰 기쁨의 소식을 전함",
+    "많은 천군이 하나님께 영광을 찬송함"
+   ],
+   "bubbles": [
+    {
+     "who": "angel",
+     "verse": 10,
+     "text": "무서워 말아요. 큰 기쁨의 소식이에요!"
+    },
+    {
+     "who": "angel",
+     "verse": 11,
+     "text": "오늘 여러분을 위해 구주가 나셨어요."
+    }
+   ],
+   "extras": "",
+   "image": "On a dark grassy hillside at night, three shepherds kneel among their sheep shielding their eyes as an angel stands before them in soft light. Mood: awe."
+  },
+  {
+   "no": 3,
+   "verses": [
+    15,
+    20
+   ],
+   "title": "아기를 찾아온 목자들",
+   "cast": [
+    "shepherds",
+    "mary",
+    "jesus_baby"
+   ],
+   "summary": [
+    "목자들이 서둘러 베들레헴으로 감",
+    "구유의 아기를 찾고 천사의 말을 전함",
+    "마리아는 이 모든 말을 마음에 간직함"
+   ],
+   "bubbles": [
+    {
+     "who": "shepherds",
+     "verse": 15,
+     "text": "베들레헴에 가서 그 일을 보자!"
+    }
+   ],
+   "extras": "",
+   "image": "Three shepherds kneel quietly at the stable entrance gazing at baby Jesus in the manger, while Mary sits beside him with a thoughtful face. Mood: wonder."
+  },
+  {
+   "no": 4,
+   "verses": [
+    21,
+    24
+   ],
+   "title": "예수라는 이름과 성전 봉헌",
+   "cast": [
+    "mary",
+    "joseph",
+    "jesus_baby"
+   ],
+   "summary": [
+    "팔 일째 아기 이름을 예수라 지음",
+    "율법대로 아기를 예루살렘에 데려감",
+    "아기를 주께 드리고 비둘기로 제사하려 함"
+   ],
+   "bubbles": [],
+   "extras": "",
+   "image": "On the stone steps of the temple courts in Jerusalem, Joseph carries a pair of turtledoves while Mary holds baby Jesus wrapped in cloth in her arms. Mood: devout."
+  },
+  {
+   "no": 5,
+   "verses": [
+    25,
+    35
+   ],
+   "title": "시므온의 찬송",
+   "cast": [
+    "simeon",
+    "mary",
+    "jesus_baby"
+   ],
+   "summary": [
+    "그리스도를 기다리던 의롭고 경건한 시므온",
+    "아기를 안고 주의 구원을 보았다고 찬송함",
+    "마리아에게 이 아이의 앞날을 말함"
+   ],
+   "bubbles": [
+    {
+     "who": "simeon",
+     "verse": 30,
+     "text": "제 눈이 주님의 구원을 보았어요."
+    }
+   ],
+   "extras": "",
+   "image": "In a quiet temple court, old Simeon lifts baby Jesus in his arms with tearful joy while Mary watches beside him in wonder. Mood: fulfilled."
+  },
+  {
+   "no": 6,
+   "verses": [
+    36,
+    40
+   ],
+   "title": "안나의 감사와 나사렛 귀향",
+   "cast": [
+    "anna",
+    "mary",
+    "jesus_baby"
+   ],
+   "summary": [
+    "밤낮 금식과 기도로 섬기던 선지자 안나",
+    "하나님께 감사하고 아기에 대해 전함",
+    "나사렛에 돌아가 아기가 지혜롭게 자람"
+   ],
+   "bubbles": [],
+   "extras": "a few listeners in the temple courts, ordinary Jewish men and women shown softly",
+   "image": "In the temple courts, elderly Anna lifts her hands in thanksgiving and speaks to a few listeners while Mary stands nearby holding baby Jesus in her arms. Mood: grateful."
+  },
+  {
+   "no": 7,
+   "verses": [
+    41,
+    52
+   ],
+   "title": "성전에 머문 열두 살 예수",
+   "cast": [
+    "jesus_boy",
+    "mary",
+    "joseph"
+   ],
+   "summary": [
+    "유월절 뒤 예수님이 예루살렘에 남으심",
+    "사흘 만에 성전에서 선생들과 함께 계심",
+    "나사렛에 내려가 순종하며 자라심"
+   ],
+   "bubbles": [
+    {
+     "who": "mary",
+     "verse": 48,
+     "text": "얘야, 걱정하며 너를 찾았단다."
+    },
+    {
+     "who": "jesus_boy",
+     "verse": 49,
+     "text": "제가 아버지 집에 있어야 하는 줄 모르셨어요?"
+    }
+   ],
+   "extras": "two or three elderly teachers of the law in pale robes seated on the temple floor with scrolls",
+   "image": "In a temple courtyard, twelve-year-old Jesus sits among elderly teachers listening and asking questions, as Mary and Joseph hurry in with worried, relieved faces. Mood: amazement."
+  }
+ ],
+ "keyline": "약속된 구주 예수님은 구유에 오셔서 목자와 시므온과 안나에게 기쁨이 되셨고, 아버지의 집을 아는 아이로 자라셨다.",
+ "question": "마리아는 모든 일을 마음에 간직하며 생각했어요. 나는 하나님이 하신 일을 마음에 담아 두고 있나요?"
+}

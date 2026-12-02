@@ -1,0 +1,153 @@
+{
+ "book": 42,
+ "chapter": 13,
+ "kind": "story",
+ "theme": "회개의 때를 놓치지 말고 좁은 문으로 들어가라",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    5
+   ],
+   "title": "회개하라는 경고",
+   "cast": [
+    "jesus",
+    "crowd"
+   ],
+   "summary": [
+    "사람들이 갈릴리 사람들이 죽은 일을 전함",
+    "그들이 더 죄인이라서가 아니라고 하심",
+    "회개하지 않으면 모두 망한다고 경고하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 3,
+     "text": "여러분도 회개하지 않으면 망해요."
+    }
+   ],
+   "extras": "",
+   "image": "Jesus speaks seriously to two men who have just arrived with news, a small crowd listening behind them on a dusty road. Mood: sober."
+  },
+  {
+   "no": 2,
+   "verses": [
+    6,
+    9
+   ],
+   "title": "열매 없는 무화과나무",
+   "cast": [],
+   "summary": [
+    "주인이 삼 년째 열매 없는 나무에 실망함",
+    "찍어 버리라고 하자 과원지기가 부탁함",
+    "한 해 더 거름을 주고 기다려 보자고 함"
+   ],
+   "bubbles": [],
+   "extras": "a vineyard owner in a plain brown robe; a vineyard keeper in a simple work tunic holding a small hoe",
+   "image": "In a quiet vineyard, a keeper kneels and loosens the soil around a leafy fig tree with no fruit while the owner stands nearby with crossed arms. Mood: patient."
+  },
+  {
+   "no": 3,
+   "verses": [
+    10,
+    17
+   ],
+   "title": "허리 굽은 여자를 고치심",
+   "cast": [
+    "jesus",
+    "crowd"
+   ],
+   "summary": [
+    "안식일에 18년 동안 허리 굽은 여자를 보심",
+    "손을 얹으시자 곧 펴고 하나님을 찬양함",
+    "화내는 회당장을 외식한다고 꾸짖으심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 12,
+     "text": "여자여, 병에서 풀려났어요."
+    }
+   ],
+   "extras": "a middle-aged woman in a faded gray dress, standing up straight for the first time; a synagogue leader in a dark robe frowning in the background",
+   "image": "Inside a simple stone synagogue, a woman who had been bent over straightens up with lifted face and open hands as Jesus gently lowers his hand from her shoulder. Mood: freedom."
+  },
+  {
+   "no": 4,
+   "verses": [
+    18,
+    21
+   ],
+   "title": "겨자씨와 누룩",
+   "cast": [],
+   "summary": [
+    "하나님 나라를 겨자씨에 비유하심",
+    "작은 씨가 자라 새들이 깃드는 나무가 됨",
+    "가루 서 말을 다 부풀게 하는 누룩 같음"
+   ],
+   "bubbles": [],
+   "extras": "a woman in a simple beige dress kneading dough in a large wooden bowl",
+   "image": "A tall leafy mustard tree with small birds resting in its branches stands in a garden, and in the foreground a woman kneads rising dough in a wide wooden bowl. Mood: growing."
+  },
+  {
+   "no": 5,
+   "verses": [
+    22,
+    30
+   ],
+   "title": "좁은 문",
+   "cast": [
+    "jesus",
+    "crowd"
+   ],
+   "summary": [
+    "구원받는 사람이 적으냐고 누가 물음",
+    "좁은 문으로 들어가기를 힘쓰라 하심",
+    "나중 된 사람이 먼저 될 수 있다 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 24,
+     "text": "좁은 문으로 들어가려고 힘쓰세요."
+    }
+   ],
+   "extras": "",
+   "image": "On the road toward Jerusalem, Jesus points toward a narrow wooden doorway in a stone wall while a few travelers listen thoughtfully. Mood: urgent."
+  },
+  {
+   "no": 6,
+   "verses": [
+    31,
+    35
+   ],
+   "title": "예루살렘을 향한 탄식",
+   "cast": [
+    "jesus",
+    "pharisees"
+   ],
+   "summary": [
+    "바리새인들이 헤롯이 죽이려 한다고 알림",
+    "예수님은 가야 할 길을 가겠다고 하심",
+    "예루살렘을 품으려 했던 마음을 탄식하심"
+   ],
+   "bubbles": [
+    {
+     "who": "pharisees",
+     "verse": 31,
+     "text": "여길 떠나세요. 헤롯이 죽이려 해요."
+    },
+    {
+     "who": "jesus",
+     "verse": 34,
+     "text": "암탉이 새끼를 품듯 모으려 했어요."
+    }
+   ],
+   "extras": "",
+   "image": "Jesus stands on a hillside looking toward the distant walls of Jerusalem with sorrow while two Pharisees behind him whisper a warning. Mood: longing."
+  }
+ ],
+ "keyline": "예수님은 회개를 촉구하시며 좁은 문으로 들어오라고 부르시고, 자기를 거부하는 예루살렘까지 품으려 하셨다.",
+ "question": "열매 없는 나무를 한 해 더 기다려 준 것처럼, 지금 내게 주어진 기회는 무엇인가요?"
+}

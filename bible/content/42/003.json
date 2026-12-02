@@ -1,0 +1,127 @@
+{
+ "book": 42,
+ "chapter": 3,
+ "kind": "story",
+ "theme": "요한이 길을 예비하고 예수님이 일을 시작하심",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    6
+   ],
+   "title": "광야에서 외치는 요한",
+   "cast": [
+    "john_baptist",
+    "crowd"
+   ],
+   "summary": [
+    "빈 들에서 요한에게 하나님 말씀이 임함",
+    "요단 강 부근에서 회개의 침례를 전파함",
+    "이사야가 말한 '주의 길을 예비하는 자'"
+   ],
+   "bubbles": [],
+   "extras": "",
+   "image": "John stands on a rocky bank of the Jordan River calling out with one arm raised, a small crowd gathering along the shore in the distance. Mood: urgent."
+  },
+  {
+   "no": 2,
+   "verses": [
+    7,
+    14
+   ],
+   "title": "회개에 합당한 열매",
+   "cast": [
+    "john_baptist",
+    "roman_soldier",
+    "crowd"
+   ],
+   "summary": [
+    "요한이 회개에 맞는 열매를 맺으라 외침",
+    "옷과 먹을 것을 없는 사람과 나누라 함",
+    "세리와 군인에게도 정직하게 살라 함"
+   ],
+   "bubbles": [
+    {
+     "who": "crowd",
+     "verse": 10,
+     "text": "그럼 우리는 무엇을 해야 하나요?"
+    },
+    {
+     "who": "john_baptist",
+     "verse": 11,
+     "text": "옷 두 벌 있으면 없는 사람과 나눠요."
+    }
+   ],
+   "extras": "a tax collector in a plain robe holding a small coin pouch",
+   "image": "Beside the Jordan, John speaks earnestly to a tax collector holding a coin pouch and a Roman soldier who listen with bowed heads, ordinary people waiting behind them. Mood: earnest."
+  },
+  {
+   "no": 3,
+   "verses": [
+    15,
+    20
+   ],
+   "title": "더 크신 분을 가리킨 요한",
+   "cast": [
+    "john_baptist",
+    "crowd"
+   ],
+   "summary": [
+    "사람들이 요한이 그리스도인지 궁금해함",
+    "요한은 성령과 불로 침례 주실 분을 알림",
+    "헤롯이 책망을 받자 요한을 옥에 가둠"
+   ],
+   "bubbles": [
+    {
+     "who": "john_baptist",
+     "verse": 16,
+     "text": "저보다 능력 많은 분이 오세요."
+    }
+   ],
+   "extras": "",
+   "image": "Standing knee-deep in the Jordan, John humbly points away down the river road toward one who is coming, while people on the bank turn to look. Mood: humble."
+  },
+  {
+   "no": 4,
+   "verses": [
+    21,
+    22
+   ],
+   "title": "예수님의 침례",
+   "cast": [
+    "jesus",
+    "john_baptist"
+   ],
+   "summary": [
+    "백성과 함께 예수님도 침례를 받으심",
+    "기도하실 때 하늘이 열리고 성령이 내려오심",
+    "하늘에서 '사랑하는 아들'이라는 소리가 남"
+   ],
+   "bubbles": [],
+   "extras": "a simple white dove",
+   "image": "Jesus stands in the Jordan River praying with his face lifted as a simple white dove descends toward him, and John stands nearby in the water looking up in awe. Mood: holy."
+  },
+  {
+   "no": 5,
+   "verses": [
+    23,
+    38
+   ],
+   "title": "예수님의 족보",
+   "cast": [
+    "jesus"
+   ],
+   "summary": [
+    "예수님이 서른 살쯤에 가르침을 시작하심",
+    "사람들은 요셉의 아들로 알았음",
+    "족보가 다윗, 아브라함을 지나 아담까지 이어짐"
+   ],
+   "bubbles": [],
+   "extras": "a long line of faint ancestor silhouettes of men in ancient robes fading into the distance",
+   "image": "Jesus stands quietly on a dusty path at dawn looking toward the road ahead, while a long line of faint ancestor silhouettes fades into the distance behind him. Mood: reverent."
+  }
+ ],
+ "keyline": "요한은 회개를 외치며 주의 길을 예비했고, 예수님은 침례를 받으신 뒤 아담까지 이어진 족보 안에서 일을 시작하셨다.",
+ "question": "요한은 '회개에 합당한 열매를 맺으라' 했어요. 오늘 내 삶에서 맺을 열매는 무엇일까요?"
+}

@@ -1,0 +1,214 @@
+{
+ "book": 42,
+ "chapter": 1,
+ "kind": "story",
+ "theme": "하나님은 약속을 기억하시고, 때가 되어 이루신다",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    4
+   ],
+   "title": "기록의 목적",
+   "cast": [
+    "luke"
+   ],
+   "summary": [
+    "누가가 예수님에 관한 일을 처음부터 자세히 살핌",
+    "데오빌로에게 차례대로 써 보냄",
+    "배운 것이 확실하다는 것을 알게 하려고"
+   ],
+   "bubbles": [],
+   "extras": "",
+   "image": "Luke sits at a simple wooden table writing carefully on a long scroll by an open window, other scrolls stacked neatly beside him. Mood: diligent."
+  },
+  {
+   "no": 2,
+   "verses": [
+    5,
+    10
+   ],
+   "title": "의로운 부부",
+   "cast": [
+    "zechariah",
+    "elizabeth"
+   ],
+   "summary": [
+    "하나님 앞에 흠 없이 사는 제사장 부부",
+    "나이가 많은데 자녀가 없음",
+    "사가랴가 성소에서 분향할 차례가 됨"
+   ],
+   "bubbles": [],
+   "extras": "",
+   "image": "Zechariah and Elizabeth stand side by side praying quietly with hands folded in a modest stone house. Mood: faithful."
+  },
+  {
+   "no": 3,
+   "verses": [
+    11,
+    25
+   ],
+   "title": "요한의 탄생 예고와 의심",
+   "cast": [
+    "gabriel",
+    "zechariah"
+   ],
+   "summary": [
+    "천사가 사가랴에게 아들(요한)을 약속함",
+    "사가랴가 믿지 않아 말을 못 하게 됨",
+    "이후 엘리사벳이 아이를 가짐"
+   ],
+   "bubbles": [
+    {
+     "who": "gabriel",
+     "verse": 13,
+     "text": "아들을 낳을 거예요. 이름은 요한!"
+    },
+    {
+     "who": "zechariah",
+     "verse": 18,
+     "text": "정말 그럴까요…?"
+    }
+   ],
+   "extras": "",
+   "image": "Inside the temple's holy place, Zechariah stands startled beside a small golden incense altar with a thin line of smoke while Gabriel appears calmly to the right of the altar, one hand raised gently. Mood: awe."
+  },
+  {
+   "no": 4,
+   "verses": [
+    26,
+    38
+   ],
+   "title": "예수님의 탄생 예고와 순종",
+   "cast": [
+    "gabriel",
+    "mary"
+   ],
+   "summary": [
+    "천사가 마리아에게 예수님의 탄생을 알림",
+    "그는 영원히 다스릴 왕이심",
+    "마리아가 하나님의 말씀에 순종함"
+   ],
+   "bubbles": [
+    {
+     "who": "gabriel",
+     "verse": 31,
+     "text": "아들을 낳을 거예요. 이름은 예수!"
+    },
+    {
+     "who": "mary",
+     "verse": 38,
+     "text": "말씀대로 제게 이루어지기를 원해요."
+    }
+   ],
+   "extras": "",
+   "image": "In a small simple house in Nazareth, Mary kneels with hands on her chest listening while Gabriel stands before her speaking gently, soft light from a doorway. Mood: humble surrender."
+  },
+  {
+   "no": 5,
+   "verses": [
+    39,
+    45
+   ],
+   "title": "믿음의 만남",
+   "cast": [
+    "mary",
+    "elizabeth"
+   ],
+   "summary": [
+    "마리아가 엘리사벳을 찾아감",
+    "엘리사벳의 배 속 아이가 기뻐 뜀",
+    "엘리사벳이 마리아의 믿음을 축복함"
+   ],
+   "bubbles": [
+    {
+     "who": "elizabeth",
+     "verse": 45,
+     "text": "믿은 당신은 복이 있어요!"
+    }
+   ],
+   "extras": "",
+   "image": "At the doorway of a stone house in the hill country, Elizabeth warmly takes Mary's hands, both smiling with joy. Mood: joyful blessing."
+  },
+  {
+   "no": 6,
+   "verses": [
+    46,
+    56
+   ],
+   "title": "마리아의 찬양",
+   "cast": [
+    "mary"
+   ],
+   "summary": [
+    "하나님은 낮은 사람을 높이심",
+    "교만한 사람을 흩으심",
+    "오랜 약속을 기억하심"
+   ],
+   "bubbles": [
+    {
+     "who": "mary",
+     "verse": 46,
+     "text": "내 영혼이 주님을 찬양해요."
+    }
+   ],
+   "extras": "",
+   "image": "Mary stands outdoors on a quiet hillside with open hands lifted slightly, eyes closed in thankful prayer, a few olive trees far behind. Mood: praise."
+  },
+  {
+   "no": 7,
+   "verses": [
+    57,
+    66
+   ],
+   "title": "요한의 탄생과 사가랴의 변화",
+   "cast": [
+    "elizabeth",
+    "zechariah",
+    "john_baby"
+   ],
+   "summary": [
+    "엘리사벳이 아들을 낳음",
+    "부부가 아이 이름을 요한이라 함",
+    "사가랴의 입이 열려 하나님을 찬송함"
+   ],
+   "bubbles": [
+    {
+     "who": "zechariah",
+     "verse": 63,
+     "text": "그 이름은 요한이에요."
+    }
+   ],
+   "extras": "",
+   "image": "Elizabeth sits holding newborn baby John wrapped in linen while Zechariah beside her writes on a small wax tablet, neighbors suggested only as faint silhouettes in the background. Mood: wonder."
+  },
+  {
+   "no": 8,
+   "verses": [
+    67,
+    80
+   ],
+   "title": "하나님의 구원과 요한의 사명",
+   "cast": [
+    "zechariah"
+   ],
+   "summary": [
+    "사가랴가 하나님의 구원을 노래함",
+    "요한은 주님의 길을 준비할 사람",
+    "아이가 자라며 심령이 강해짐"
+   ],
+   "bubbles": [
+    {
+     "who": "zechariah",
+     "verse": 76,
+     "text": "아이야, 너는 주님의 길을 준비할 거란다."
+    }
+   ],
+   "extras": "young John, a boy about five years old with dark curly hair in a plain camel-colored tunic",
+   "image": "Zechariah gently lays his hand on the head of young John (about five years old, plain camel-colored tunic) on a path leading toward a quiet open wilderness. Mood: hopeful calling."
+  }
+ ],
+ "keyline": "하나님은 요한과 예수님의 탄생을 통해, 오래전 약속하신 구원의 계획을 이루기 시작하셨다.",
+ "question": "사가랴는 의심했고 마리아는 \"말씀대로 이루어지이다\" 했어요. 나는 오늘 어떤 약속을 기다리고 있나요?"
+}

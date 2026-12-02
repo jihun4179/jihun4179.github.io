@@ -1,0 +1,146 @@
+{
+ "book": 42,
+ "chapter": 14,
+ "kind": "story",
+ "theme": "낮아지는 사람이 하나님 나라 잔치에 앉는다",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    6
+   ],
+   "title": "안식일에 고치심",
+   "cast": [
+    "jesus",
+    "pharisees"
+   ],
+   "summary": [
+    "안식일에 바리새인 지도자 집에서 식사하심",
+    "수종병 든 사람을 고쳐 보내심",
+    "아무도 예수님께 대답하지 못함"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 3,
+     "text": "안식일에 병 고치는 게 옳아요, 아니에요?"
+    }
+   ],
+   "extras": "a man with swollen arms and legs, in a plain tunic, looking hopeful",
+   "image": "In the courtyard of a Pharisee's house set for a meal, Jesus gently takes the hand of a sick man while Pharisees watch silently from their seats. Mood: tense."
+  },
+  {
+   "no": 2,
+   "verses": [
+    7,
+    11
+   ],
+   "title": "끝자리에 앉으라",
+   "cast": [
+    "jesus"
+   ],
+   "summary": [
+    "손님들이 높은 자리를 고르는 것을 보심",
+    "잔치에선 끝자리에 앉으라고 하심",
+    "자기를 낮추는 사람이 높아진다 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 11,
+     "text": "자기를 낮추는 사람이 높아져요."
+    }
+   ],
+   "extras": "a humble guest in a plain tunic sitting at the far end of a low banquet table; the host in a fine robe beckoning him to come up",
+   "image": "At a long low banquet table, a host smiles and waves a humble guest from the lowest seat up toward the place of honor. Mood: humble."
+  },
+  {
+   "no": 3,
+   "verses": [
+    12,
+    14
+   ],
+   "title": "갚을 수 없는 손님",
+   "cast": [
+    "jesus"
+   ],
+   "summary": [
+    "친구나 부자 이웃만 부르지 말라 하심",
+    "가난한 이와 아픈 이들을 초대하라 하심",
+    "의인들이 부활할 때 갚음을 받는다 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 13,
+     "text": "가난하고 아픈 사람들을 초대하세요."
+    }
+   ],
+   "extras": "poor, lame and blind guests in worn clothes; a host in a simple robe",
+   "image": "A host warmly welcomes poor guests, a man with a crutch and a blind man led by the hand, to a simple table with bread. Mood: generous."
+  },
+  {
+   "no": 4,
+   "verses": [
+    15,
+    20
+   ],
+   "title": "큰 잔치와 핑계",
+   "cast": [],
+   "summary": [
+    "어떤 사람이 큰 잔치를 열고 많이 초대함",
+    "종이 다 준비되었다고 부르러 다님",
+    "밭, 소, 결혼을 핑계로 모두 사양함"
+   ],
+   "bubbles": [],
+   "extras": "a servant in a plain tunic; a well-dressed man turning away and pointing at a field",
+   "image": "A servant stands at a doorway with an inviting gesture while a well-dressed man turns away, pointing toward his new field. Mood: refusal."
+  },
+  {
+   "no": 5,
+   "verses": [
+    21,
+    24
+   ],
+   "title": "거리에서 온 손님들",
+   "cast": [],
+   "summary": [
+    "주인이 노하여 가난한 사람들을 데려오게 함",
+    "그래도 자리가 남아 길가에서도 불러옴",
+    "처음 초대받은 사람은 맛보지 못한다 하심"
+   ],
+   "bubbles": [],
+   "extras": "a servant leading poor, lame and blind people toward a house",
+   "image": "A servant leads a line of poor and lame people through a town lane toward an open house where a long table is ready. Mood: welcome."
+  },
+  {
+   "no": 6,
+   "verses": [
+    25,
+    35
+   ],
+   "title": "제자가 되는 대가",
+   "cast": [
+    "jesus",
+    "crowd"
+   ],
+   "summary": [
+    "따르는 무리에게 돌아서서 말씀하심",
+    "자기 십자가를 지고 따라야 제자라 하심",
+    "망대 짓기 전 비용을 먼저 따져 보라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 27,
+     "text": "자기 십자가를 지고 나를 따라오세요."
+    }
+   ],
+   "extras": "",
+   "image": "Jesus turns around on a dusty road to face a large following crowd, speaking earnestly, an unfinished stone tower foundation on a hill far behind. Mood: serious."
+  }
+ ],
+ "keyline": "예수님은 낮은 자리를 택하고 갚을 수 없는 이를 초대하라 하시며, 모든 것을 걸고 따르는 것이 제자의 길이라고 가르치셨다.",
+ "question": "나는 오늘 높은 자리와 낮은 자리 중 어디를 고르고 있나요?"
+}

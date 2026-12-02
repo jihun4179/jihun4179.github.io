@@ -1,0 +1,148 @@
+{
+ "book": 42,
+ "chapter": 20,
+ "kind": "story",
+ "theme": "모든 권위와 생명은 하나님께 있다",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    8
+   ],
+   "title": "무슨 권세로 하느냐",
+   "cast": [
+    "jesus",
+    "high_priest"
+   ],
+   "summary": [
+    "지도자들이 예수님의 권세를 따져 물음",
+    "예수님이 요한의 세례에 대해 되물으심",
+    "그들이 대답하지 못하자 말하지 않으심"
+   ],
+   "bubbles": [
+    {
+     "who": "high_priest",
+     "verse": 2,
+     "text": "무슨 권세로 이런 일을 하나요?"
+    },
+    {
+     "who": "jesus",
+     "verse": 4,
+     "text": "요한의 세례는 하늘에서 왔나요, 사람에게서 왔나요?"
+    }
+   ],
+   "extras": "two scribes in long robes holding scrolls beside the high priest",
+   "image": "In a temple colonnade, the high priest and two scribes confront Jesus with stern faces while he calmly answers, a few listeners in the soft background. Mood: tension."
+  },
+  {
+   "no": 2,
+   "verses": [
+    9,
+    19
+   ],
+   "title": "포도원 농부 비유",
+   "cast": [
+    "jesus",
+    "crowd"
+   ],
+   "summary": [
+    "주인이 보낸 종들을 농부들이 때려 쫓아냄",
+    "사랑하는 아들마저 죽이고 유산을 노림",
+    "버린 돌이 머릿돌이 되었다 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 17,
+     "text": "건축자가 버린 돌이 머릿돌이 되었어요."
+    }
+   ],
+   "extras": "tenant farmers in rough work tunics in a vineyard; a servant walking away with empty hands",
+   "image": "In a parable scene, a vineyard owner's servant walks away empty-handed down a dirt path between grapevines while tenant farmers watch coldly from the vineyard gate. Mood: rejection."
+  },
+  {
+   "no": 3,
+   "verses": [
+    20,
+    26
+   ],
+   "title": "가이사의 것과 하나님의 것",
+   "cast": [
+    "jesus"
+   ],
+   "summary": [
+    "정탐꾼들이 세금 문제로 예수님을 떠봄",
+    "동전에 가이사의 얼굴이 있음을 보이심",
+    "하나님의 것은 하나님께 드리라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 24,
+     "text": "이 동전에 누구 얼굴이 있나요?"
+    },
+    {
+     "who": "jesus",
+     "verse": 25,
+     "text": "하나님의 것은 하나님께 드리세요."
+    }
+   ],
+   "extras": "two spies posing as sincere men, one holding up a small silver denarius coin",
+   "image": "Jesus holds up a small silver coin between two fingers toward two men in plain robes, who stare at it in surprised silence. Mood: wisdom."
+  },
+  {
+   "no": 4,
+   "verses": [
+    27,
+    40
+   ],
+   "title": "부활에 관한 질문",
+   "cast": [
+    "jesus"
+   ],
+   "summary": [
+    "사두개인들이 일곱 형제의 아내를 물음",
+    "부활한 사람은 장가가고 시집가지 않음",
+    "하나님은 산 자의 하나님이라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 38,
+     "text": "하나님은 산 사람의 하나님이세요."
+    }
+   ],
+   "extras": "two Sadducees, wealthy priestly men in fine pale robes, one counting on his fingers",
+   "image": "Two Sadducees in fine pale robes pose their question, one counting on his fingers, as Jesus listens calmly with an open hand in a quiet temple courtyard. Mood: insight."
+  },
+  {
+   "no": 5,
+   "verses": [
+    41,
+    47
+   ],
+   "title": "다윗의 주와 서기관 경계",
+   "cast": [
+    "jesus",
+    "disciples"
+   ],
+   "summary": [
+    "다윗이 그리스도를 주라 불렀다 하심",
+    "높은 자리를 좋아하는 서기관을 조심하라 하심",
+    "과부의 집을 삼키는 자는 더 큰 심판을 받음"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 46,
+     "text": "높은 자리를 좋아하는 서기관들을 조심하세요."
+    }
+   ],
+   "extras": "a scribe in a long flowing robe being greeted in the marketplace in the background",
+   "image": "Jesus speaks quietly to his disciples while, in the soft background, a scribe in a long flowing robe receives bows from people in the marketplace. Mood: warning."
+  }
+ ],
+ "keyline": "예수님은 지도자들의 시험하는 질문들에 지혜롭게 답하시며, 모든 권위와 생명이 하나님께 있음을 보여 주셨다.",
+ "question": "나는 하나님께 드려야 할 것을 하나님께 드리고 있나요?"
+}

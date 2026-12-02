@@ -1,0 +1,154 @@
+{
+ "book": 42,
+ "chapter": 10,
+ "kind": "story",
+ "theme": "자비를 베푸는 사람이 참 이웃이다",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    16
+   ],
+   "title": "칠십 인을 보내심",
+   "cast": [
+    "jesus",
+    "disciples"
+   ],
+   "summary": [
+    "예수님이 칠십 인을 둘씩 앞서 보내심",
+    "추수할 것은 많은데 일꾼이 적다 하심",
+    "집에 들어가면 평안을 빌라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 2,
+     "text": "추수할 것은 많은데 일꾼이 적어요."
+    },
+    {
+     "who": "jesus",
+     "verse": 5,
+     "text": "먼저 이 집이 평안하기를 빌어요."
+    }
+   ],
+   "extras": "",
+   "image": "Beside wide golden fields ready for harvest, Jesus sends pairs of disciples down several roads toward distant villages. Mood: sent."
+  },
+  {
+   "no": 2,
+   "verses": [
+    17,
+    24
+   ],
+   "title": "기뻐하며 돌아온 칠십 인",
+   "cast": [
+    "jesus",
+    "disciples"
+   ],
+   "summary": [
+    "칠십 인이 기뻐하며 돌아와 보고함",
+    "이름이 하늘에 기록됨을 기뻐하라 하심",
+    "예수님이 성령으로 기뻐하며 감사하심"
+   ],
+   "bubbles": [
+    {
+     "who": "disciples",
+     "verse": 17,
+     "text": "주님 이름으로 귀신도 항복했어요!"
+    },
+    {
+     "who": "jesus",
+     "verse": 20,
+     "text": "이름이 하늘에 적힌 걸 기뻐하세요."
+    }
+   ],
+   "extras": "",
+   "image": "Dusty, smiling disciples gather around Jesus at the roadside, eagerly telling him what happened, as he listens with joy. Mood: joyful."
+  },
+  {
+   "no": 3,
+   "verses": [
+    25,
+    29
+   ],
+   "title": "율법사의 질문",
+   "cast": [
+    "jesus"
+   ],
+   "summary": [
+    "율법사가 영생을 얻는 길을 물음",
+    "하나님과 이웃 사랑이 옳은 답이라 하심",
+    "율법사가 내 이웃이 누구냐고 되물음"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 28,
+     "text": "맞아요. 그대로 하면 살아요."
+    }
+   ],
+   "extras": "an expert in the law, a Jewish scholar in his forties in a long dark-blue robe, holding a small scroll",
+   "image": "In a village gathering place, an expert in the law stands holding a scroll and questions Jesus, who answers calmly while seated. Mood: probing."
+  },
+  {
+   "no": 4,
+   "verses": [
+    30,
+    37
+   ],
+   "title": "선한 사마리아인",
+   "cast": [
+    "jesus"
+   ],
+   "summary": [
+    "강도 만난 사람을 제사장과 레위인이 피해 감",
+    "사마리아인이 불쌍히 여겨 돌봐 줌",
+    "너도 가서 이와 같이 하라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 37,
+     "text": "가서 당신도 이렇게 하세요."
+    }
+   ],
+   "extras": "a Samaritan traveler in a dusty brown cloak with a donkey; a hurt traveler with a plain bandage on his arm; a priest and a Levite in pale robes walking away in the distance",
+   "image": "On a rocky desert road, a Samaritan kneels beside a hurt traveler, gently wrapping his arm with cloth, his donkey waiting nearby, while a priest and a Levite walk away far down the road. Mood: compassion."
+  },
+  {
+   "no": 5,
+   "verses": [
+    38,
+    42
+   ],
+   "title": "마르다와 마리아",
+   "cast": [
+    "jesus",
+    "martha",
+    "mary_bethany"
+   ],
+   "summary": [
+    "마르다가 예수님을 집으로 맞아들임",
+    "마리아는 예수님 발 앞에 앉아 말씀을 들음",
+    "예수님이 마리아가 좋은 편을 택했다 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "martha",
+     "verse": 40,
+     "text": "동생이 저 좀 돕게 해 주세요!"
+    },
+    {
+     "who": "jesus",
+     "verse": 42,
+     "text": "마리아는 좋은 편을 택했어요."
+    }
+   ],
+   "extras": "",
+   "image": "In a simple home, Mary of Bethany sits at Jesus' feet listening, while Martha stands nearby holding a bowl, looking flustered. Mood: gentle."
+  }
+ ],
+ "keyline": "예수님은 일꾼들을 보내시고, 자비를 베푸는 이웃이 되라 하시며, 말씀 듣는 것이 가장 좋은 편임을 가르치셨다.",
+ "question": "강도 만난 사람 곁을 지나치지 않은 사마리아인처럼, 내가 오늘 다가가야 할 이웃은 누구인가요?"
+}

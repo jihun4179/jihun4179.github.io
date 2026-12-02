@@ -1,0 +1,246 @@
+{
+ "book": 42,
+ "chapter": 9,
+ "kind": "story",
+ "theme": "예수님을 따르는 길은 자기를 내려놓는 길이다",
+ "scenes": [
+  {
+   "no": 1,
+   "verses": [
+    1,
+    6
+   ],
+   "title": "열두 제자를 보내심",
+   "cast": [
+    "jesus",
+    "disciples"
+   ],
+   "summary": [
+    "예수님이 열두 제자에게 능력과 권세를 주심",
+    "아무것도 가지지 말고 떠나라 하심",
+    "제자들이 마을마다 복음을 전하고 병을 고침"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 3,
+     "text": "길 떠날 때 아무것도 챙기지 마세요."
+    }
+   ],
+   "extras": "",
+   "image": "At the edge of a village at dawn, Jesus lays his hand on the shoulder of a disciple as the twelve set out in pairs down dirt roads carrying only walking sticks. Mood: sent."
+  },
+  {
+   "no": 2,
+   "verses": [
+    7,
+    9
+   ],
+   "title": "당황한 헤롯",
+   "cast": [
+    "herod_antipas"
+   ],
+   "summary": [
+    "헤롯이 예수님의 소문을 듣고 당황함",
+    "요한이나 엘리야가 살아났다는 말이 돎",
+    "헤롯이 예수님을 보고 싶어 함"
+   ],
+   "bubbles": [
+    {
+     "who": "herod_antipas",
+     "verse": 9,
+     "text": "이 사람은 대체 누구지요?"
+    }
+   ],
+   "extras": "",
+   "image": "In a quiet palace hall, Herod Antipas sits on a cushioned chair, chin in hand, frowning in troubled thought as a servant whispers news to him. Mood: uneasy."
+  },
+  {
+   "no": 3,
+   "verses": [
+    10,
+    17
+   ],
+   "title": "오천 명을 먹이심",
+   "cast": [
+    "jesus",
+    "disciples",
+    "crowd"
+   ],
+   "summary": [
+    "빈 들에 모인 무리를 예수님이 맞아 주심",
+    "떡 다섯 개와 물고기 두 마리를 축사하심",
+    "모두 배불리 먹고 열두 바구니가 남음"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 13,
+     "text": "여러분이 먹을 것을 주세요."
+    },
+    {
+     "who": "disciples",
+     "verse": 13,
+     "text": "떡 다섯 개, 물고기 두 마리뿐이에요."
+    }
+   ],
+   "extras": "",
+   "image": "On a wide grassy field at dusk, Jesus looks up to heaven giving thanks while holding five small loaves and two fish, disciples beside him with empty baskets and the crowd seated in groups. Mood: abundant."
+  },
+  {
+   "no": 4,
+   "verses": [
+    18,
+    27
+   ],
+   "title": "베드로의 고백",
+   "cast": [
+    "jesus",
+    "peter",
+    "disciples"
+   ],
+   "summary": [
+    "예수님이 나를 누구라 하느냐 물으심",
+    "베드로가 하나님의 그리스도라고 고백함",
+    "날마다 제 십자가를 지고 따르라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 20,
+     "text": "여러분은 나를 누구라고 해요?"
+    },
+    {
+     "who": "peter",
+     "verse": 20,
+     "text": "하나님의 그리스도세요!"
+    }
+   ],
+   "extras": "",
+   "image": "In a quiet place among rocks after prayer, Peter answers Jesus with a hand on his chest while the other disciples sit listening closely. Mood: confession."
+  },
+  {
+   "no": 5,
+   "verses": [
+    28,
+    36
+   ],
+   "title": "산 위에서 변화되심",
+   "cast": [
+    "jesus",
+    "peter"
+   ],
+   "summary": [
+    "예수님이 기도하실 때 옷이 희게 빛남",
+    "모세와 엘리야가 나타나 함께 이야기함",
+    "구름 속 소리 후 예수님만 보이심"
+   ],
+   "bubbles": [
+    {
+     "who": "peter",
+     "verse": 33,
+     "text": "여기 초막 셋을 지을게요!"
+    }
+   ],
+   "extras": "Moses, an elderly man with a long white beard in a gray-brown robe holding a staff; Elijah, a lean older prophet in a rough dark hair cloak; James and John, two young disciples kneeling beside Peter",
+   "image": "On a quiet mountaintop, Jesus' clothes shine bright white as he talks with Moses and Elijah, while Peter, just awake, kneels in the foreground with wide eyes. Mood: glory."
+  },
+  {
+   "no": 6,
+   "verses": [
+    37,
+    45
+   ],
+   "title": "귀신 들린 아이를 고치심",
+   "cast": [
+    "jesus",
+    "crowd"
+   ],
+   "summary": [
+    "한 아버지가 외아들을 고쳐 달라 부르짖음",
+    "예수님이 귀신을 꾸짖어 아이를 낫게 하심",
+    "예수님이 사람들 손에 넘겨질 것을 말하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 41,
+     "text": "아들을 이리 데려오세요."
+    },
+    {
+     "who": "jesus",
+     "verse": 44,
+     "text": "인자는 사람들 손에 넘겨질 거예요."
+    }
+   ],
+   "extras": "a worried father in his forties in a worn brown robe; his only son, a boy about ten, now calm and smiling",
+   "image": "At the foot of the mountain, Jesus gently hands a calm, smiling boy back into the arms of his relieved father, the crowd behind them amazed. Mood: relief."
+  },
+  {
+   "no": 7,
+   "verses": [
+    46,
+    50
+   ],
+   "title": "누가 큰 사람인가",
+   "cast": [
+    "jesus",
+    "disciples",
+    "john_apostle"
+   ],
+   "summary": [
+    "제자들이 누가 크냐고 다툼",
+    "예수님이 어린아이를 곁에 세우심",
+    "가장 작은 사람이 큰 사람이라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "jesus",
+     "verse": 48,
+     "text": "가장 작은 사람이 큰 사람이에요."
+    },
+    {
+     "who": "john_apostle",
+     "verse": 49,
+     "text": "우리와 함께 안 다녀서 막았어요."
+    }
+   ],
+   "extras": "a small child about four years old in a plain undyed tunic",
+   "image": "Jesus stands a small child beside him with a hand on the child's shoulder, while the disciples, who had been arguing, look on in embarrassed silence. Mood: humble."
+  },
+  {
+   "no": 8,
+   "verses": [
+    51,
+    62
+   ],
+   "title": "예루살렘을 향한 결심",
+   "cast": [
+    "jesus",
+    "james_zebedee",
+    "john_apostle"
+   ],
+   "summary": [
+    "예수님이 예루살렘으로 가기로 굳게 결심하심",
+    "사마리아 마을이 받아들이지 않음",
+    "따르려면 뒤돌아보지 말라 하심"
+   ],
+   "bubbles": [
+    {
+     "who": "james_zebedee",
+     "verse": 54,
+     "text": "하늘에서 불을 내려 버릴까요?"
+    },
+    {
+     "who": "jesus",
+     "verse": 62,
+     "text": "쟁기를 잡고 뒤를 돌아보면 안 돼요."
+    }
+   ],
+   "extras": "",
+   "image": "On a dusty road leading toward distant hills, Jesus walks steadily forward while James and John look back at a Samaritan village behind them. Mood: resolute."
+  }
+ ],
+ "keyline": "예수님은 제자들에게 자신이 그리스도이심을 보여 주시고, 자기를 부인하고 십자가를 지고 따르라 부르셨다.",
+ "question": "예수님은 \"너희는 나를 누구라 하느냐\" 물으셨어요. 나는 예수님을 누구라고 대답하나요?"
+}
