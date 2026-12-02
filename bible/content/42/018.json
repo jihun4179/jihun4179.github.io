@@ -23,7 +23,12 @@
     {
      "who": "jesus",
      "verse": 8,
-     "text": "하나님은 속히 원한을 풀어 주세요."
+     "text": "하나님은 속히 원한을 풀어 주세요.",
+     "at": [
+      21,
+      10
+     ],
+     "side": "left"
     }
    ],
    "extras": "an unjust judge in his fifties in a dark robe seated on a stone bench; a determined widow in a plain gray head covering",
@@ -46,7 +51,9 @@
     {
      "who": "jesus",
      "verse": 14,
-     "text": "자기를 낮추는 사람이 높아져요."
+     "text": "자기를 낮추는 사람이 높아져요.",
+     "at": null,
+     "side": "up"
     }
    ],
    "extras": "a Pharisee in a long pale robe standing upright and proud; a tax collector in a plain dark robe standing far back with bowed head",
@@ -72,7 +79,12 @@
     {
      "who": "jesus",
      "verse": 16,
-     "text": "아이들이 오는 걸 막지 마세요."
+     "text": "아이들이 오는 걸 막지 마세요.",
+     "at": [
+      51,
+      24
+     ],
+     "side": "up"
     }
    ],
    "extras": "young parents with small children and babies",
@@ -97,7 +109,12 @@
     {
      "who": "jesus",
      "verse": 22,
-     "text": "가진 걸 팔아 나누고 나를 따라와요."
+     "text": "가진 걸 팔아 나누고 나를 따라와요.",
+     "at": [
+      33,
+      3
+     ],
+     "side": "left"
     }
    ],
    "extras": "a wealthy ruler in a fine embroidered robe with rings",
@@ -124,12 +141,22 @@
     {
      "who": "jesus",
      "verse": 27,
-     "text": "사람은 못 해도 하나님은 하실 수 있어요."
+     "text": "사람은 못 해도 하나님은 하실 수 있어요.",
+     "at": [
+      60,
+      15
+     ],
+     "side": "right"
     },
     {
      "who": "peter",
      "verse": 28,
-     "text": "우리는 다 버리고 따라왔어요."
+     "text": "우리는 다 버리고 따라왔어요.",
+     "at": [
+      36,
+      19
+     ],
+     "side": "right"
     }
    ],
    "extras": "",
@@ -155,7 +182,12 @@
     {
      "who": "jesus",
      "verse": 33,
-     "text": "사흘 만에 다시 살아날 거예요."
+     "text": "사흘 만에 다시 살아날 거예요.",
+     "at": [
+      71,
+      21
+     ],
+     "side": "right"
     }
    ],
    "extras": "",
@@ -181,12 +213,22 @@
     {
      "who": "jesus",
      "verse": 41,
-     "text": "무엇을 해 주기를 원해요?"
+     "text": "무엇을 해 주기를 원해요?",
+     "at": [
+      40,
+      11
+     ],
+     "side": "right"
     },
     {
      "who": "jesus",
      "verse": 42,
-     "text": "보세요. 믿음이 당신을 구원했어요."
+     "text": "보세요. 믿음이 당신을 구원했어요.",
+     "at": [
+      40,
+      11
+     ],
+     "side": "right"
     }
    ],
    "extras": "a blind beggar in a worn brown cloak sitting by the roadside",

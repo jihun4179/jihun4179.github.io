@@ -24,7 +24,12 @@
     {
      "who": "jesus",
      "verse": 3,
-     "text": "이 과부가 누구보다 많이 넣었어요."
+     "text": "이 과부가 누구보다 많이 넣었어요.",
+     "at": [
+      36,
+      15
+     ],
+     "side": "right"
     }
    ],
    "extras": "a poor widow in a worn gray head covering dropping two tiny copper coins into a temple offering box",
@@ -50,12 +55,22 @@
     {
      "who": "jesus",
      "verse": 8,
-     "text": "속지 않도록 조심하세요."
+     "text": "속지 않도록 조심하세요.",
+     "at": [
+      57,
+      27
+     ],
+     "side": "up"
     },
     {
      "who": "jesus",
      "verse": 19,
-     "text": "참고 견디면 생명을 얻을 거예요."
+     "text": "참고 견디면 생명을 얻을 거예요.",
+     "at": [
+      57,
+      27
+     ],
+     "side": "up"
     }
    ],
    "extras": "",
@@ -81,7 +96,12 @@
     {
      "who": "jesus",
      "verse": 28,
-     "text": "그때 고개를 들어요. 구원이 가까워요."
+     "text": "그때 고개를 들어요. 구원이 가까워요.",
+     "at": [
+      47,
+      19
+     ],
+     "side": "right"
     }
    ],
    "extras": "",
@@ -108,12 +128,22 @@
     {
      "who": "jesus",
      "verse": 33,
-     "text": "하늘과 땅은 없어져도 내 말은 남아요."
+     "text": "하늘과 땅은 없어져도 내 말은 남아요.",
+     "at": [
+      51,
+      23
+     ],
+     "side": "up"
     },
     {
      "who": "jesus",
      "verse": 36,
-     "text": "늘 기도하며 깨어 있으세요."
+     "text": "늘 기도하며 깨어 있으세요.",
+     "at": [
+      51,
+      23
+     ],
+     "side": "up"
     }
    ],
    "extras": "a fig tree with fresh green buds",

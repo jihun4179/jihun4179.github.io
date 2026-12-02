@@ -24,12 +24,22 @@
     {
      "who": "jesus",
      "verse": 4,
-     "text": "사람은 떡으로만 사는 게 아니에요."
+     "text": "사람은 떡으로만 사는 게 아니에요.",
+     "at": [
+      27,
+      23
+     ],
+     "side": "up"
     },
     {
      "who": "jesus",
      "verse": 8,
-     "text": "오직 하나님께만 경배해야 해요."
+     "text": "오직 하나님께만 경배해야 해요.",
+     "at": [
+      27,
+      23
+     ],
+     "side": "up"
     }
    ],
    "extras": "",
@@ -55,7 +65,12 @@
     {
      "who": "jesus",
      "verse": 21,
-     "text": "이 말씀이 오늘 이루어졌어요."
+     "text": "이 말씀이 오늘 이루어졌어요.",
+     "at": [
+      47,
+      7
+     ],
+     "side": "left"
     }
    ],
    "extras": "",
@@ -81,7 +96,12 @@
     {
      "who": "jesus",
      "verse": 24,
-     "text": "선지자는 고향에서 환영받지 못해요."
+     "text": "선지자는 고향에서 환영받지 못해요.",
+     "at": [
+      59,
+      17
+     ],
+     "side": "right"
     }
    ],
    "extras": "",
@@ -107,7 +127,12 @@
     {
      "who": "crowd",
      "verse": 36,
-     "text": "말씀 한마디에 귀신이 나가네요!"
+     "text": "말씀 한마디에 귀신이 나가네요!",
+     "at": [
+      48,
+      24
+     ],
+     "side": "up"
     }
    ],
    "extras": "a freed man in a plain gray tunic, now sitting calmly on the synagogue floor",
@@ -153,7 +178,12 @@
     {
      "who": "jesus",
      "verse": 43,
-     "text": "다른 동네에도 복음을 전해야 해요."
+     "text": "다른 동네에도 복음을 전해야 해요.",
+     "at": [
+      64,
+      21
+     ],
+     "side": "right"
     }
    ],
    "extras": "",

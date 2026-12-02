@@ -25,12 +25,22 @@
     {
      "who": "jesus",
      "verse": 1,
-     "text": "바리새인의 위선을 조심하세요."
+     "text": "바리새인의 위선을 조심하세요.",
+     "at": [
+      71,
+      23
+     ],
+     "side": "up"
     },
     {
      "who": "jesus",
      "verse": 7,
-     "text": "여러분은 참새보다 귀해요."
+     "text": "여러분은 참새보다 귀해요.",
+     "at": [
+      71,
+      23
+     ],
+     "side": "up"
     }
    ],
    "extras": "a few small brown sparrows on a low stone wall",
@@ -55,7 +65,12 @@
     {
      "who": "jesus",
      "verse": 15,
-     "text": "생명은 가진 것이 많은 데 있지 않아요."
+     "text": "생명은 가진 것이 많은 데 있지 않아요.",
+     "at": [
+      29,
+      10
+     ],
+     "side": "left"
     }
    ],
    "extras": "a rich farmer in his fifties in a fine mustard-yellow robe, satisfied face",
@@ -81,12 +96,22 @@
     {
      "who": "jesus",
      "verse": 24,
-     "text": "까마귀도 하나님이 먹이세요."
+     "text": "까마귀도 하나님이 먹이세요.",
+     "at": [
+      61,
+      24
+     ],
+     "side": "up"
     },
     {
      "who": "jesus",
      "verse": 31,
-     "text": "먼저 하나님 나라를 구하세요."
+     "text": "먼저 하나님 나라를 구하세요.",
+     "at": [
+      61,
+      24
+     ],
+     "side": "up"
     }
    ],
    "extras": "",
@@ -112,12 +137,16 @@
     {
      "who": "jesus",
      "verse": 40,
-     "text": "생각지 않은 때에 인자가 와요."
+     "text": "생각지 않은 때에 인자가 와요.",
+     "at": null,
+     "side": "up"
     },
     {
      "who": "peter",
      "verse": 41,
-     "text": "이 비유는 저희에게 하시는 거예요?"
+     "text": "이 비유는 저희에게 하시는 거예요?",
+     "at": null,
+     "side": "up"
     }
    ],
    "extras": "a servant in a plain gray tunic with his belt tied, holding a lit oil lamp",
@@ -143,7 +172,12 @@
     {
      "who": "jesus",
      "verse": 56,
-     "text": "날씨는 알면서 이 시대는 왜 몰라요?"
+     "text": "날씨는 알면서 이 시대는 왜 몰라요?",
+     "at": [
+      44,
+      28
+     ],
+     "side": "up"
     }
    ],
    "extras": "",

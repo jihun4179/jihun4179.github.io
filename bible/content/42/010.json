@@ -24,12 +24,22 @@
     {
      "who": "jesus",
      "verse": 2,
-     "text": "추수할 것은 많은데 일꾼이 적어요."
+     "text": "추수할 것은 많은데 일꾼이 적어요.",
+     "at": [
+      30,
+      26
+     ],
+     "side": "up"
     },
     {
      "who": "jesus",
      "verse": 5,
-     "text": "먼저 이 집이 평안하기를 빌어요."
+     "text": "먼저 이 집이 평안하기를 빌어요.",
+     "at": [
+      30,
+      26
+     ],
+     "side": "up"
     }
    ],
    "extras": "",
@@ -55,12 +65,22 @@
     {
      "who": "disciples",
      "verse": 17,
-     "text": "주님 이름으로 귀신도 항복했어요!"
+     "text": "주님 이름으로 귀신도 항복했어요!",
+     "at": [
+      71,
+      19
+     ],
+     "side": "right"
     },
     {
      "who": "jesus",
      "verse": 20,
-     "text": "이름이 하늘에 적힌 걸 기뻐하세요."
+     "text": "이름이 하늘에 적힌 걸 기뻐하세요.",
+     "at": [
+      47,
+      11
+     ],
+     "side": "left"
     }
    ],
    "extras": "",
@@ -85,7 +105,12 @@
     {
      "who": "jesus",
      "verse": 28,
-     "text": "맞아요. 그대로 하면 살아요."
+     "text": "맞아요. 그대로 하면 살아요.",
+     "at": [
+      71,
+      22
+     ],
+     "side": "up"
     }
    ],
    "extras": "an expert in the law, a Jewish scholar in his forties in a long dark-blue robe, holding a small scroll",
@@ -110,7 +135,9 @@
     {
      "who": "jesus",
      "verse": 37,
-     "text": "가서 당신도 이렇게 하세요."
+     "text": "가서 당신도 이렇게 하세요.",
+     "at": null,
+     "side": "up"
     }
    ],
    "extras": "a Samaritan traveler in a dusty brown cloak with a donkey; a hurt traveler with a plain bandage on his arm; a priest and a Levite in pale robes walking away in the distance",
@@ -137,12 +164,22 @@
     {
      "who": "martha",
      "verse": 40,
-     "text": "동생이 저 좀 돕게 해 주세요!"
+     "text": "동생이 저 좀 돕게 해 주세요!",
+     "at": [
+      72,
+      7
+     ],
+     "side": "right"
     },
     {
      "who": "jesus",
      "verse": 42,
-     "text": "마리아는 좋은 편을 택했어요."
+     "text": "마리아는 좋은 편을 택했어요.",
+     "at": [
+      28,
+      20
+     ],
+     "side": "right"
     }
    ],
    "extras": "",

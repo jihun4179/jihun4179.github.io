@@ -24,12 +24,22 @@
     {
      "who": "pilate",
      "verse": 3,
-     "text": "당신이 유대인의 왕인가요?"
+     "text": "당신이 유대인의 왕인가요?",
+     "at": [
+      78,
+      11
+     ],
+     "side": "left"
     },
     {
      "who": "pilate",
      "verse": 4,
-     "text": "이 사람에게서 죄를 찾지 못했어요."
+     "text": "이 사람에게서 죄를 찾지 못했어요.",
+     "at": [
+      78,
+      11
+     ],
+     "side": "left"
     }
    ],
    "extras": "",
@@ -76,7 +86,12 @@
     {
      "who": "pilate",
      "verse": 22,
-     "text": "이 사람이 무슨 나쁜 일을 했나요?"
+     "text": "이 사람이 무슨 나쁜 일을 했나요?",
+     "at": [
+      41,
+      9
+     ],
+     "side": "left"
     }
    ],
    "extras": "",
@@ -101,7 +116,12 @@
     {
      "who": "jesus",
      "verse": 28,
-     "text": "나를 위해 울지 말고 자녀를 위해 우세요."
+     "text": "나를 위해 울지 말고 자녀를 위해 우세요.",
+     "at": [
+      46,
+      10
+     ],
+     "side": "right"
     }
    ],
    "extras": "Simon of Cyrene, a sturdy country man in a plain tan tunic carrying a wooden crossbeam; a group of weeping women in head coverings",
@@ -126,12 +146,22 @@
     {
      "who": "jesus",
      "verse": 34,
-     "text": "아버지, 저들을 용서해 주세요."
+     "text": "아버지, 저들을 용서해 주세요.",
+     "at": [
+      68,
+      56
+     ],
+     "side": "up"
     },
     {
      "who": "jesus",
      "verse": 43,
-     "text": "오늘 너는 나와 함께 낙원에 있을 거예요."
+     "text": "오늘 너는 나와 함께 낙원에 있을 거예요.",
+     "at": [
+      68,
+      56
+     ],
+     "side": "up"
     }
    ],
    "extras": "two criminals on crosses on either side, shown only as distant silhouettes",
@@ -158,12 +188,22 @@
     {
      "who": "jesus",
      "verse": 46,
-     "text": "아버지, 제 영혼을 맡겨요."
+     "text": "아버지, 제 영혼을 맡겨요.",
+     "at": [
+      89,
+      30
+     ],
+     "side": "up"
     },
     {
      "who": "centurion",
      "verse": 47,
-     "text": "이분은 정말 의로운 분이었어요."
+     "text": "이분은 정말 의로운 분이었어요.",
+     "at": [
+      40,
+      17
+     ],
+     "side": "right"
     }
    ],
    "extras": "women from Galilee standing far off",

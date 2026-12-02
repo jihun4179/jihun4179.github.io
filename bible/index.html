@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FFFFFF"><meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F3EEE3"><meta name="color-scheme" content="only light">
 <title>그림말씀 미리보기</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 /* 화려하지 않게: 흰 종이 · 먹색 글자 · 남색 하나 · 금색은 '핵심 한마디'에만. 그림자 · 그라데이션 거의 없음 */
-:root{--bg:#F7F6F2;--paper:#FFFFFF;--ink:#1E2124;--muted:#6E7276;--line:#E7E6E2;--accent:#2E4A6B;--accent-soft:#EEF2F7;--gold:#8C6D33;--gold-soft:#F6F1E6;--he:#3F6FA8;--she:#B4566A;--ok:#3C7A56;
+:root{color-scheme:only light;--bg:#F3EEE3;--paper:#FAF6EE;--ink:#33302B;--muted:#716B61;--line:#E3DBCB;--accent:#2E4A6B;--accent-soft:#EEF2F7;--gold:#8C6D33;--gold-soft:#F6F1E6;--he:#3F6FA8;--she:#B4566A;--ok:#3C7A56;
   --serif:'Noto Serif KR','Apple SD Gothic Neo',serif;--sans:'Noto Sans KR',system-ui,sans-serif;--fs:17px}
 @media (prefers-color-scheme:dark) and (min-width:99999px){:root{--bg:#121315;--paper:#1A1C1F;--ink:#ECEDEE;--muted:#A0A4A9;--line:#2C2F33;--accent:#9DB6D6;--accent-soft:#1F2630;--gold:#D2B57A;--gold-soft:#24211A;--he:#8FB4E3;--she:#E39AAA;--ok:#7FC39A}}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -90,6 +90,11 @@ nav a.on{color:var(--accent);font-weight:700}
 .scard{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .scard .top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 10px}
 .scard .ttl2{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.35;padding:0 16px}
+.ib{position:absolute;z-index:3;max-width:44%;background:rgba(252,249,241,.96);border:1.5px solid #3a362f;border-radius:16px;padding:4px 9px 5px;font-size:12px;line-height:1.38;color:#1E2124;box-shadow:0 2px 6px rgba(0,0,0,.12);opacity:0;transition:opacity .35s;font-weight:500;word-break:keep-all}
+.ib.on{opacity:1}
+.ib small{display:block;font-size:9.5px;font-weight:700;line-height:1.2;margin-bottom:1px}
+.ib svg{position:absolute;overflow:visible;pointer-events:none}
+.ib.cap{border-radius:10px;background:rgba(255,253,246,.95)}
 .bubbles{display:flex;flex-direction:column;gap:8px;padding:0 14px;margin-top:-22px;position:relative;z-index:2}
 .bub{align-self:flex-start;max-width:88%;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:8px 12px 9px;box-shadow:0 2px 8px rgba(30,33,36,.08);position:relative;font-size:15px;line-height:1.45}
 .bub:before{content:'';position:absolute;top:-8px;left:22px;width:14px;height:14px;background:#fff;border-left:1.5px solid var(--line);border-top:1.5px solid var(--line);transform:rotate(45deg)}
@@ -268,6 +273,33 @@ function keyVerse(x,V){   // 장면의 핵심 한 절: 말풍선 절 → 없으�
   if((x.bubbles||[]).length)return x.bubbles[0].verse;
   const words=x.summary.join(' ').split(/[\s·,()]+/).map(w=>w.replace(/(을|를|이|가|은|는|에게|에서|으로|로|와|과|의|도|함|하심|됨|심)$/,'')).filter(w=>w.length>=2);
   let best=x.verses[0],bs=-1;for(let n=x.verses[0];n<=x.verses[1];n++){const t=V[n-1]||'';const sc=words.reduce((a,w)=>a+(t.includes(w)?1:0),0);if(sc>bs){bs=sc;best=n}}return best}
+/* 그림 안 말풍선: 장면 시트 bubbles[].at = 말하는 사람 머리 위치(%) · side = up/left/right */
+function placeBubbles(wrap,x){
+  const bs=(x.bubbles||[]);if(!bs.length)return;const W=wrap.clientWidth,H=wrap.clientHeight,m=5;
+  const heads=bs.filter(q=>q.at).map(q=>[q.at[0]/100*W,q.at[1]/100*H]);
+  const els=bs.map(q=>{const el=document.createElement('div');el.className='ib'+(q.at?'':' cap');el.innerHTML=`<small class="who-${whoK(q.who)}">${esc(chName(q.who))}</small>${esc(q.text)}`;wrap.appendChild(el);return el});
+  const placed=[];let crowded=false;
+  bs.forEach((q,k)=>{const el=els[k],bw=el.offsetWidth,bh=el.offsetHeight;let best=null;
+    if(!q.at){best={L:m,T:m,hx:null}}else{
+      const hx=q.at[0]/100*W,hy=q.at[1]/100*H,g=14;
+      const cand=[['up',hx-bw/2,hy-bh-g],['up',hx-bw*0.15,hy-bh-g],['up',hx-bw*0.85,hy-bh-g],['side',hx+g,hy-bh*0.5],['side',hx-bw-g,hy-bh*0.5],['side',hx+g,hy-bh-g*0.3],['side',hx-bw-g,hy-bh-g*0.3]];
+      for(const [kind,L0,T0] of cand){const L=Math.max(m,Math.min(W-bw-m,L0)),T=Math.max(m,Math.min(H-bh-m,T0));
+        let sc=Math.abs(L-L0)+Math.abs(T-T0);                                       // 밀려난 만큼 감점
+        if(placed.some(p=>L<p.L+p.w+4&&L+bw+4>p.L&&T<p.T+p.h+4&&T+bh+4>p.T))sc+=1000;   // 다른 말풍선과 겹침
+        heads.forEach(([x0,y0])=>{if(x0>L-6&&x0<L+bw+6&&y0+H*0.07>T&&y0<T+bh)sc+=400}); // 사람 얼굴 가림
+        if(kind==='side')sc+=20;
+        if(!best||sc<best.sc)best={L,T,sc,hx,hy}}
+      if(best.sc>=1000)crowded=true}
+    placed.push({L:best.L,T:best.T,w:bw,h:bh});el.style.left=best.L+'px';el.style.top=best.T+'px';
+    if(best.hx!=null){const L=best.L,T=best.T,hx=best.hx,hy=best.hy;
+      const ax=Math.max(L+14,Math.min(L+bw-14,hx)),ay=hy>T+bh/2?T+bh-1:T+1;const dx=hx-ax,dy=(hy-4)-ay,len=Math.hypot(dx,dy)||1;
+      if(len>8){const tl=Math.min(len-3,Math.max(12,len*0.7));const px=ax-L+dx/len*tl,py=ay-T+dy/len*tl;const nx=-dy/len*5.5,ny=dx/len*5.5;const bx=ax-L,by=ay-T;
+        el.insertAdjacentHTML('beforeend',`<svg width="1" height="1" style="left:0;top:0"><path d="M${bx+nx} ${by+ny} Q${(bx+px)/2+nx*.3} ${(by+py)/2+ny*.3} ${px} ${py} Q${(bx+px)/2-nx*.3} ${(by+py)/2-ny*.3} ${bx-nx} ${by-ny}" fill="rgba(252,249,241,.96)" stroke="#3a362f" stroke-width="1.5" stroke-linejoin="round"/><path d="M${bx+nx*.75} ${by+ny*.75} L${bx-nx*.75} ${by-ny*.75}" stroke="rgba(252,249,241,1)" stroke-width="3.2"/></svg>`)}}});
+  if(!crowded){els.forEach((e,k)=>setTimeout(()=>e.classList.add('on'),250+k*500));return}
+  // 자리가 모자라면 대화처럼 한 개씩 (3.5초마다 · 그림 누르면 다음)
+  let cur=0;const show=()=>{els.forEach((e,k)=>e.classList.toggle('on',k===cur))};setTimeout(show,250);
+  const tm=setInterval(()=>{if(!document.body.contains(wrap)){clearInterval(tm);return}cur=(cur+1)%els.length;show()},3500);
+  wrap.addEventListener('click',()=>{cur=(cur+1)%els.length;show()})}
 function picScene(b,c,i){
   tab('books');Promise.all([loadPic(b,c),loadBook(b)]).then(([d,B])=>{const L=d.scenes.length;i=Math.max(0,Math.min(L-1,i));const x=d.scenes[i];const V=B.c[c-1];
     const s=st.get(seenK(b,c),[]);if(!s.includes(i)){s.push(i);st.set(seenK(b,c),s)}st.set('picLast',{b,c,i});
@@ -276,7 +308,6 @@ function picScene(b,c,i){
     let full='';for(let n=x.verses[0];n<=x.verses[1];n++)full+=`<p><sup>${n}</sup>${esc(V[n-1]||'')}</p>`;
     app.innerHTML=head(`#pic-${b}-${c}`,`${bname(b)} ${c}장`,`${i+1} / ${L}`)+`<main class="swipe" id="sw">
       <div class="scard">${picImg(b,c,i,x)}
-        ${bubs?`<div class="bubbles">${bubs}</div>`:''}
         <div class="top"><div class="no"><i>${i+1}</i>${x.verses[0]}~${x.verses[1]}절</div><span class="meta">${x.cast.map(chName).join(' · ')}</span></div>
         <div class="ttl2">${esc(x.title)}</div>
         <div class="kv"><span class="rf">${bname(b)} ${c}:${kv}</span>${esc(V[kv-1]||'')}</div>
@@ -285,6 +316,7 @@ function picScene(b,c,i){
       </div>
       <div class="row"><a class="btn sec" href="${i>0?`#pic-${b}-${c}-s-${i-1}`:`#pic-${b}-${c}`}">${i>0?'이전 장면':'장면 목록'}</a><a class="btn pri" href="${nxt}">${i<L-1?'다음 장면':'마무리'}</a></div>
       <div class="dots">${d.scenes.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div></main>`;
+    const pw=app.querySelector('.scard .picwrap'),pim=pw&&pw.querySelector('img');if(pw){const go=()=>placeBubbles(pw,x);if(pim&&!pim.complete)pim.addEventListener('load',go,{once:true});else go()}
     let x0=null;const sw=$('#sw');sw.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
     sw.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<60)return;if(dx<0)location.hash=nxt.slice(1);else if(i>0)location.hash=`pic-${b}-${c}-s-${i-1}`})})}
 function picText(b,c,i){
@@ -484,7 +516,7 @@ function route(){window.scrollTo(0,0);const h=(location.hash||'#today').slice(1)
   else ({today,books,projects,plans,journal:journalHome,memory,copyhome:copyHome,prayer,records}[h]||today)()}
 addEventListener('hashchange',route);PICREADY.then(route);
 /* 새 판 자동 반영: 폰 브라우저가 옛 화면을 10분씩 잡아 두는 것 막기 */
-const APPV='202612030655';fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==APPV){const k='gm_rl_'+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+t+location.hash)}}).catch(()=>{});
+const APPV='202612030711';fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==APPV){const k='gm_rl_'+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+t+location.hash)}}).catch(()=>{});
 </script>
 </body>
 </html>

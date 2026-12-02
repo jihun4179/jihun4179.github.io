@@ -24,12 +24,22 @@
     {
      "who": "peter",
      "verse": 8,
-     "text": "주님, 저를 떠나세요. 저는 죄인이에요."
+     "text": "주님, 저를 떠나세요. 저는 죄인이에요.",
+     "at": [
+      40,
+      28
+     ],
+     "side": "up"
     },
     {
      "who": "jesus",
      "verse": 10,
-     "text": "무서워 말아요. 이제 사람을 취할 거예요."
+     "text": "무서워 말아요. 이제 사람을 취할 거예요.",
+     "at": [
+      24,
+      8
+     ],
+     "side": "right"
     }
    ],
    "extras": "fishing partners (James and John) in a second small boat behind, hauling a net bursting with fish",
@@ -54,7 +64,12 @@
     {
      "who": "jesus",
      "verse": 13,
-     "text": "내가 원해요. 깨끗해지세요."
+     "text": "내가 원해요. 깨끗해지세요.",
+     "at": [
+      40,
+      4
+     ],
+     "side": "right"
     }
    ],
    "extras": "a man with leprosy, his arms wrapped in ragged gray cloth, kneeling on the road",
@@ -81,12 +96,22 @@
     {
      "who": "jesus",
      "verse": 20,
-     "text": "이 사람아, 죄 사함을 받았어요."
+     "text": "이 사람아, 죄 사함을 받았어요.",
+     "at": [
+      25,
+      40
+     ],
+     "side": "up"
     },
     {
      "who": "jesus",
      "verse": 24,
-     "text": "일어나 침상을 들고 집으로 가요."
+     "text": "일어나 침상을 들고 집으로 가요.",
+     "at": [
+      25,
+      40
+     ],
+     "side": "up"
     }
    ],
    "extras": "a paralyzed man on a simple mat lowered by ropes held by his friends on the roof",
@@ -113,12 +138,22 @@
     {
      "who": "jesus",
      "verse": 27,
-     "text": "나를 따라와요."
+     "text": "나를 따라와요.",
+     "at": [
+      26,
+      30
+     ],
+     "side": "up"
     },
     {
      "who": "jesus",
      "verse": 32,
-     "text": "죄인을 불러 회개시키러 왔어요."
+     "text": "죄인을 불러 회개시키러 왔어요.",
+     "at": [
+      26,
+      30
+     ],
+     "side": "up"
     }
    ],
    "extras": "tax collectors and ordinary guests sitting at a long low table",
@@ -144,7 +179,12 @@
     {
      "who": "jesus",
      "verse": 38,
-     "text": "새 포도주는 새 부대에 담아야 해요."
+     "text": "새 포도주는 새 부대에 담아야 해요.",
+     "at": [
+      83,
+      7
+     ],
+     "side": "left"
     }
    ],
    "extras": "",

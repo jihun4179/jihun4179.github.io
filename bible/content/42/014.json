@@ -24,7 +24,12 @@
     {
      "who": "jesus",
      "verse": 3,
-     "text": "안식일에 병 고치는 게 옳아요, 아니에요?"
+     "text": "안식일에 병 고치는 게 옳아요, 아니에요?",
+     "at": [
+      41,
+      10
+     ],
+     "side": "left"
     }
    ],
    "extras": "a man with swollen arms and legs, in a plain tunic, looking hopeful",
@@ -49,7 +54,12 @@
     {
      "who": "jesus",
      "verse": 11,
-     "text": "자기를 낮추는 사람이 높아져요."
+     "text": "자기를 낮추는 사람이 높아져요.",
+     "at": [
+      16,
+      8
+     ],
+     "side": "right"
     }
    ],
    "extras": "a humble guest in a plain tunic sitting at the far end of a low banquet table; the host in a fine robe beckoning him to come up",
@@ -74,7 +84,12 @@
     {
      "who": "jesus",
      "verse": 13,
-     "text": "가난하고 아픈 사람들을 초대하세요."
+     "text": "가난하고 아픈 사람들을 초대하세요.",
+     "at": [
+      52,
+      12
+     ],
+     "side": "left"
     }
    ],
    "extras": "poor, lame and blind guests in worn clothes; a host in a simple robe",
@@ -134,7 +149,12 @@
     {
      "who": "jesus",
      "verse": 27,
-     "text": "자기 십자가를 지고 나를 따라오세요."
+     "text": "자기 십자가를 지고 나를 따라오세요.",
+     "at": [
+      84,
+      30
+     ],
+     "side": "up"
     }
    ],
    "extras": "",

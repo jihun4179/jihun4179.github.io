@@ -24,7 +24,12 @@
     {
      "who": "jesus",
      "verse": 3,
-     "text": "여러분도 회개하지 않으면 망해요."
+     "text": "여러분도 회개하지 않으면 망해요.",
+     "at": [
+      29,
+      14
+     ],
+     "side": "left"
     }
    ],
    "extras": "",
@@ -67,7 +72,12 @@
     {
      "who": "jesus",
      "verse": 12,
-     "text": "여자여, 병에서 풀려났어요."
+     "text": "여자여, 병에서 풀려났어요.",
+     "at": [
+      31,
+      10
+     ],
+     "side": "left"
     }
    ],
    "extras": "a middle-aged woman in a faded gray dress, standing up straight for the first time; a synagogue leader in a dark robe frowning in the background",
@@ -110,7 +120,12 @@
     {
      "who": "jesus",
      "verse": 24,
-     "text": "좁은 문으로 들어가려고 힘쓰세요."
+     "text": "좁은 문으로 들어가려고 힘쓰세요.",
+     "at": [
+      54,
+      21
+     ],
+     "side": "right"
     }
    ],
    "extras": "",
@@ -136,12 +151,22 @@
     {
      "who": "pharisees",
      "verse": 31,
-     "text": "여길 떠나세요. 헤롯이 죽이려 해요."
+     "text": "여길 떠나세요. 헤롯이 죽이려 해요.",
+     "at": [
+      21,
+      12
+     ],
+     "side": "left"
     },
     {
      "who": "jesus",
      "verse": 34,
-     "text": "암탉이 새끼를 품듯 모으려 했어요."
+     "text": "암탉이 새끼를 품듯 모으려 했어요.",
+     "at": [
+      56,
+      6
+     ],
+     "side": "right"
     }
    ],
    "extras": "",

@@ -25,12 +25,22 @@
     {
      "who": "pharisees",
      "verse": 2,
-     "text": "왜 안식일에 안 되는 일을 해요?"
+     "text": "왜 안식일에 안 되는 일을 해요?",
+     "at": [
+      75,
+      18
+     ],
+     "side": "left"
     },
     {
      "who": "jesus",
      "verse": 5,
-     "text": "인자는 안식일의 주인이에요."
+     "text": "인자는 안식일의 주인이에요.",
+     "at": [
+      56,
+      14
+     ],
+     "side": "left"
     }
    ],
    "extras": "",
@@ -56,12 +66,22 @@
     {
      "who": "jesus",
      "verse": 9,
-     "text": "안식일에 선을 행하는 게 옳지 않나요?"
+     "text": "안식일에 선을 행하는 게 옳지 않나요?",
+     "at": [
+      18,
+      12
+     ],
+     "side": "right"
     },
     {
      "who": "jesus",
      "verse": 10,
-     "text": "손을 내밀어 보세요."
+     "text": "손을 내밀어 보세요.",
+     "at": [
+      18,
+      12
+     ],
+     "side": "right"
     }
    ],
    "extras": "a man in a plain gray tunic stretching out his healed right hand",
@@ -109,7 +129,12 @@
     {
      "who": "jesus",
      "verse": 20,
-     "text": "가난한 사람은 복이 있어요."
+     "text": "가난한 사람은 복이 있어요.",
+     "at": [
+      41,
+      18
+     ],
+     "side": "right"
     }
    ],
    "extras": "",
@@ -135,12 +160,22 @@
     {
      "who": "jesus",
      "verse": 27,
-     "text": "원수를 사랑하세요."
+     "text": "원수를 사랑하세요.",
+     "at": [
+      81,
+      10
+     ],
+     "side": "left"
     },
     {
      "who": "jesus",
      "verse": 31,
-     "text": "받고 싶은 대로 남을 대접해요."
+     "text": "받고 싶은 대로 남을 대접해요.",
+     "at": [
+      81,
+      10
+     ],
+     "side": "left"
     }
    ],
    "extras": "",
@@ -166,7 +201,12 @@
     {
      "who": "jesus",
      "verse": 42,
-     "text": "내 눈의 들보부터 빼세요."
+     "text": "내 눈의 들보부터 빼세요.",
+     "at": [
+      75,
+      21
+     ],
+     "side": "left"
     }
    ],
    "extras": "",

@@ -46,12 +46,22 @@
     {
      "who": "jesus",
      "verse": 8,
-     "text": "들을 귀 있는 사람은 들으세요!"
+     "text": "들을 귀 있는 사람은 들으세요!",
+     "at": [
+      33,
+      17
+     ],
+     "side": "right"
     },
     {
      "who": "jesus",
      "verse": 15,
-     "text": "좋은 마음으로 듣고 지키면 열매를 맺어요."
+     "text": "좋은 마음으로 듣고 지키면 열매를 맺어요.",
+     "at": [
+      33,
+      17
+     ],
+     "side": "right"
     }
    ],
    "extras": "a farmer sowing seed by hand from a cloth bag slung over his shoulder",
@@ -78,7 +88,12 @@
     {
      "who": "jesus",
      "verse": 21,
-     "text": "말씀을 듣고 행하는 사람이 내 가족이에요."
+     "text": "말씀을 듣고 행하는 사람이 내 가족이에요.",
+     "at": [
+      79,
+      29
+     ],
+     "side": "up"
     }
    ],
    "extras": "Jesus' younger brothers, two Jewish men in their twenties in plain brown tunics",
@@ -105,12 +120,22 @@
     {
      "who": "disciples",
      "verse": 24,
-     "text": "주님, 주님! 우리 죽게 생겼어요!"
+     "text": "주님, 주님! 우리 죽게 생겼어요!",
+     "at": [
+      47,
+      27
+     ],
+     "side": "up"
     },
     {
      "who": "jesus",
      "verse": 25,
-     "text": "여러분의 믿음은 어디 있나요?"
+     "text": "여러분의 믿음은 어디 있나요?",
+     "at": [
+      70,
+      9
+     ],
+     "side": "left"
     }
    ],
    "extras": "",
@@ -136,7 +161,12 @@
     {
      "who": "jesus",
      "verse": 39,
-     "text": "집에 가서 하나님이 하신 일을 전하세요."
+     "text": "집에 가서 하나님이 하신 일을 전하세요.",
+     "at": [
+      26,
+      25
+     ],
+     "side": "up"
     }
    ],
    "extras": "the man from Gerasa, a thin man in his thirties with untidy dark hair, now calm and dressed in a clean plain tunic",
@@ -163,12 +193,22 @@
     {
      "who": "peter",
      "verse": 45,
-     "text": "주님, 무리가 다 밀고 있잖아요."
+     "text": "주님, 무리가 다 밀고 있잖아요.",
+     "at": [
+      26,
+      12
+     ],
+     "side": "right"
     },
     {
      "who": "jesus",
      "verse": 48,
-     "text": "딸이여, 믿음이 당신을 구원했어요. 평안히 가요."
+     "text": "딸이여, 믿음이 당신을 구원했어요. 평안히 가요.",
+     "at": [
+      46,
+      29
+     ],
+     "side": "up"
     }
    ],
    "extras": "a frail woman in her forties in a faded gray-brown robe and head covering, kneeling; Jairus, a synagogue leader in his forties, neat dark beard, deep-green robe with a simple prayer shawl",
@@ -195,12 +235,22 @@
     {
      "who": "jesus",
      "verse": 50,
-     "text": "두려워 말고 믿기만 해요."
+     "text": "두려워 말고 믿기만 해요.",
+     "at": [
+      37,
+      23
+     ],
+     "side": "up"
     },
     {
      "who": "jesus",
      "verse": 54,
-     "text": "아이야, 일어나요."
+     "text": "아이야, 일어나요.",
+     "at": [
+      37,
+      23
+     ],
+     "side": "up"
     }
    ],
    "extras": "Jairus, a synagogue leader in his forties, neat dark beard, deep-green robe with a simple prayer shawl; his wife in a dusty-rose head covering; their twelve-year-old daughter in a simple white dress",

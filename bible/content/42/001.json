@@ -63,12 +63,22 @@
     {
      "who": "gabriel",
      "verse": 13,
-     "text": "아들을 낳을 거예요. 이름은 요한!"
+     "text": "아들을 낳을 거예요. 이름은 요한!",
+     "at": [
+      75,
+      5
+     ],
+     "side": "left"
     },
     {
      "who": "zechariah",
      "verse": 18,
-     "text": "정말 그럴까요…?"
+     "text": "정말 그럴까요…?",
+     "at": [
+      18,
+      10
+     ],
+     "side": "right"
     }
    ],
    "extras": "",
@@ -94,12 +104,22 @@
     {
      "who": "gabriel",
      "verse": 31,
-     "text": "아들을 낳을 거예요. 이름은 예수!"
+     "text": "아들을 낳을 거예요. 이름은 예수!",
+     "at": [
+      32,
+      4
+     ],
+     "side": "right"
     },
     {
      "who": "mary",
      "verse": 38,
-     "text": "말씀대로 제게 이루어지기를 원해요."
+     "text": "말씀대로 제게 이루어지기를 원해요.",
+     "at": [
+      66,
+      30
+     ],
+     "side": "up"
     }
    ],
    "extras": "",
@@ -125,7 +145,12 @@
     {
      "who": "elizabeth",
      "verse": 45,
-     "text": "믿은 당신은 복이 있어요!"
+     "text": "믿은 당신은 복이 있어요!",
+     "at": [
+      57,
+      6
+     ],
+     "side": "right"
     }
    ],
    "extras": "",
@@ -150,7 +175,12 @@
     {
      "who": "mary",
      "verse": 46,
-     "text": "내 영혼이 주님을 찬양해요."
+     "text": "내 영혼이 주님을 찬양해요.",
+     "at": [
+      50,
+      4
+     ],
+     "side": "left"
     }
    ],
    "extras": "",
@@ -177,7 +207,12 @@
     {
      "who": "zechariah",
      "verse": 63,
-     "text": "그 이름은 요한이에요."
+     "text": "그 이름은 요한이에요.",
+     "at": [
+      59,
+      6
+     ],
+     "side": "right"
     }
    ],
    "extras": "",
@@ -202,7 +237,12 @@
     {
      "who": "zechariah",
      "verse": 76,
-     "text": "아이야, 너는 주님의 길을 준비할 거란다."
+     "text": "아이야, 너는 주님의 길을 준비할 거란다.",
+     "at": [
+      39,
+      3
+     ],
+     "side": "right"
     }
    ],
    "extras": "young John, a boy about five years old with dark curly hair in a plain camel-colored tunic",

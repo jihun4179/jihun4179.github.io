@@ -45,12 +45,22 @@
     {
      "who": "angel",
      "verse": 10,
-     "text": "무서워 말아요. 큰 기쁨의 소식이에요!"
+     "text": "무서워 말아요. 큰 기쁨의 소식이에요!",
+     "at": [
+      82,
+      7
+     ],
+     "side": "left"
     },
     {
      "who": "angel",
      "verse": 11,
-     "text": "오늘 여러분을 위해 구주가 나셨어요."
+     "text": "오늘 여러분을 위해 구주가 나셨어요.",
+     "at": [
+      82,
+      7
+     ],
+     "side": "left"
     }
    ],
    "extras": "",
@@ -77,7 +87,12 @@
     {
      "who": "shepherds",
      "verse": 15,
-     "text": "베들레헴에 가서 그 일을 보자!"
+     "text": "베들레헴에 가서 그 일을 보자!",
+     "at": [
+      35,
+      24
+     ],
+     "side": "up"
     }
    ],
    "extras": "",
@@ -125,7 +140,12 @@
     {
      "who": "simeon",
      "verse": 30,
-     "text": "제 눈이 주님의 구원을 보았어요."
+     "text": "제 눈이 주님의 구원을 보았어요.",
+     "at": [
+      49,
+      3
+     ],
+     "side": "right"
     }
    ],
    "extras": "",
@@ -173,12 +193,22 @@
     {
      "who": "mary",
      "verse": 48,
-     "text": "얘야, 걱정하며 너를 찾았단다."
+     "text": "얘야, 걱정하며 너를 찾았단다.",
+     "at": [
+      34,
+      8
+     ],
+     "side": "right"
     },
     {
      "who": "jesus_boy",
      "verse": 49,
-     "text": "제가 아버지 집에 있어야 하는 줄 모르셨어요?"
+     "text": "제가 아버지 집에 있어야 하는 줄 모르셨어요?",
+     "at": [
+      55,
+      38
+     ],
+     "side": "up"
     }
    ],
    "extras": "two or three elderly teachers of the law in pale robes seated on the temple floor with scrolls",

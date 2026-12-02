@@ -24,7 +24,12 @@
     {
      "who": "jesus",
      "verse": 4,
-     "text": "일곱 번 돌아와도 용서하세요."
+     "text": "일곱 번 돌아와도 용서하세요.",
+     "at": [
+      50,
+      20
+     ],
+     "side": "right"
     }
    ],
    "extras": "",
@@ -50,12 +55,22 @@
     {
      "who": "disciples",
      "verse": 5,
-     "text": "우리 믿음을 더해 주세요."
+     "text": "우리 믿음을 더해 주세요.",
+     "at": [
+      37,
+      24
+     ],
+     "side": "up"
     },
     {
      "who": "jesus",
      "verse": 10,
-     "text": "해야 할 일을 했을 뿐이라고 하세요."
+     "text": "해야 할 일을 했을 뿐이라고 하세요.",
+     "at": [
+      72,
+      21
+     ],
+     "side": "right"
     }
    ],
    "extras": "",
@@ -81,7 +96,12 @@
     {
      "who": "jesus",
      "verse": 14,
-     "text": "제사장들에게 가서 몸을 보이세요."
+     "text": "제사장들에게 가서 몸을 보이세요.",
+     "at": [
+      41,
+      27
+     ],
+     "side": "up"
     }
    ],
    "extras": "ten men with skin disease in ragged cloaks standing at a distance",
@@ -106,12 +126,22 @@
     {
      "who": "jesus",
      "verse": 17,
-     "text": "열 명이 나았는데 아홉은 어디 있나요?"
+     "text": "열 명이 나았는데 아홉은 어디 있나요?",
+     "at": [
+      33,
+      3
+     ],
+     "side": "right"
     },
     {
      "who": "jesus",
      "verse": 19,
-     "text": "일어나 가요. 믿음이 당신을 구원했어요."
+     "text": "일어나 가요. 믿음이 당신을 구원했어요.",
+     "at": [
+      33,
+      3
+     ],
+     "side": "right"
     }
    ],
    "extras": "a healed Samaritan man in a simple patched cloak, his skin now clean",
@@ -137,7 +167,12 @@
     {
      "who": "jesus",
      "verse": 21,
-     "text": "하나님 나라는 여러분 안에 있어요."
+     "text": "하나님 나라는 여러분 안에 있어요.",
+     "at": [
+      62,
+      15
+     ],
+     "side": "right"
     }
    ],
    "extras": "",

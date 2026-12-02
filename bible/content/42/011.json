@@ -24,12 +24,22 @@
     {
      "who": "disciples",
      "verse": 1,
-     "text": "저희에게도 기도를 가르쳐 주세요."
+     "text": "저희에게도 기도를 가르쳐 주세요.",
+     "at": [
+      17,
+      16
+     ],
+     "side": "left"
     },
     {
      "who": "jesus",
      "verse": 9,
-     "text": "구하면 받고, 두드리면 열려요."
+     "text": "구하면 받고, 두드리면 열려요.",
+     "at": [
+      29,
+      14
+     ],
+     "side": "right"
     }
    ],
    "extras": "a man at night holding a small oil lamp, knocking on his friend's closed wooden door",
@@ -55,7 +65,12 @@
     {
      "who": "jesus",
      "verse": 17,
-     "text": "서로 싸우는 나라는 무너져요."
+     "text": "서로 싸우는 나라는 무너져요.",
+     "at": [
+      37,
+      15
+     ],
+     "side": "left"
     }
    ],
    "extras": "a man who had been unable to speak, in a plain tan tunic, now speaking with a joyful face",
@@ -81,7 +96,12 @@
     {
      "who": "jesus",
      "verse": 28,
-     "text": "말씀을 듣고 지키는 사람이 복 있어요."
+     "text": "말씀을 듣고 지키는 사람이 복 있어요.",
+     "at": [
+      74,
+      17
+     ],
+     "side": "right"
     }
    ],
    "extras": "a woman in the crowd in a sand-colored head covering, raising her hand",
@@ -107,7 +127,12 @@
     {
      "who": "jesus",
      "verse": 39,
-     "text": "잔 겉은 씻어도 속은 욕심이 가득해요."
+     "text": "잔 겉은 씻어도 속은 욕심이 가득해요.",
+     "at": [
+      16,
+      37
+     ],
+     "side": "up"
     }
    ],
    "extras": "an expert in the law in a long dark-blue robe",

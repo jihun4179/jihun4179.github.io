@@ -24,7 +24,12 @@
     {
      "who": "pharisees",
      "verse": 2,
-     "text": "저 사람은 죄인들과 같이 먹어요."
+     "text": "저 사람은 죄인들과 같이 먹어요.",
+     "at": [
+      76,
+      7
+     ],
+     "side": "left"
     }
    ],
    "extras": "tax collectors and ordinary sinners in plain worn clothes sitting close and listening",
@@ -47,7 +52,9 @@
     {
      "who": "jesus",
      "verse": 7,
-     "text": "죄인 하나가 돌아오면 하늘이 더 기뻐해요."
+     "text": "죄인 하나가 돌아오면 하늘이 더 기뻐해요.",
+     "at": null,
+     "side": "up"
     }
    ],
    "extras": "a shepherd in a rough wool cloak with a wooden staff",

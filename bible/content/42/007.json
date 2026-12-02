@@ -24,12 +24,22 @@
     {
      "who": "centurion",
      "verse": 7,
-     "text": "말씀만 하시면 제 종이 나을 거예요."
+     "text": "말씀만 하시면 제 종이 나을 거예요.",
+     "at": [
+      89,
+      10
+     ],
+     "side": "left"
     },
     {
      "who": "jesus",
      "verse": 9,
-     "text": "이스라엘에서도 이런 믿음은 못 봤어요."
+     "text": "이스라엘에서도 이런 믿음은 못 봤어요.",
+     "at": [
+      18,
+      11
+     ],
+     "side": "right"
     }
    ],
    "extras": "two of the centurion's friends, Jewish men in simple robes, bowing respectfully on the road",
@@ -55,12 +65,22 @@
     {
      "who": "jesus",
      "verse": 13,
-     "text": "울지 마세요."
+     "text": "울지 마세요.",
+     "at": [
+      40,
+      19
+     ],
+     "side": "right"
     },
     {
      "who": "jesus",
      "verse": 14,
-     "text": "청년아, 일어나요."
+     "text": "청년아, 일어나요.",
+     "at": [
+      40,
+      19
+     ],
+     "side": "right"
     }
    ],
    "extras": "a grieving widow in a dark gray head covering, and a young man sitting up on an open wooden bier held by bearers",
@@ -86,7 +106,12 @@
     {
      "who": "jesus",
      "verse": 22,
-     "text": "보고 들은 것을 요한에게 전해 주세요."
+     "text": "보고 들은 것을 요한에게 전해 주세요.",
+     "at": [
+      46,
+      18
+     ],
+     "side": "left"
     }
    ],
    "extras": "two of John's disciples, men in plain rough brown robes; a blind man whose eyes are opening",
@@ -112,7 +137,12 @@
     {
      "who": "jesus",
      "verse": 28,
-     "text": "요한보다 큰 사람은 없어요."
+     "text": "요한보다 큰 사람은 없어요.",
+     "at": [
+      28,
+      21
+     ],
+     "side": "right"
     }
    ],
    "extras": "a few children sitting in a marketplace, one holding a small wooden flute",
@@ -156,12 +186,22 @@
     {
      "who": "jesus",
      "verse": 48,
-     "text": "당신의 죄가 용서받았어요."
+     "text": "당신의 죄가 용서받았어요.",
+     "at": [
+      39,
+      16
+     ],
+     "side": "left"
     },
     {
      "who": "jesus",
      "verse": 50,
-     "text": "믿음이 당신을 구원했어요. 평안히 가세요."
+     "text": "믿음이 당신을 구원했어요. 평안히 가세요.",
+     "at": [
+      39,
+      16
+     ],
+     "side": "left"
     }
    ],
    "extras": "the same woman in a plain dark-brown dress kneeling; Simon the Pharisee, the host, in a fine pale robe with a blue-fringed shawl",

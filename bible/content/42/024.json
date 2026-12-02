@@ -24,12 +24,22 @@
     {
      "who": "angel",
      "verse": 5,
-     "text": "왜 살아 계신 분을 무덤에서 찾나요?"
+     "text": "왜 살아 계신 분을 무덤에서 찾나요?",
+     "at": [
+      48,
+      18
+     ],
+     "side": "left"
     },
     {
      "who": "angel",
      "verse": 6,
-     "text": "여기 안 계세요. 살아나셨어요!"
+     "text": "여기 안 계세요. 살아나셨어요!",
+     "at": [
+      67,
+      18
+     ],
+     "side": "right"
     }
    ],
    "extras": "two men in shining white robes (angels); Joanna and Mary the mother of James carrying jars of spices",
@@ -54,7 +64,12 @@
     {
      "who": "jesus",
      "verse": 17,
-     "text": "길에서 무슨 이야기를 하고 있나요?"
+     "text": "길에서 무슨 이야기를 하고 있나요?",
+     "at": [
+      48,
+      10
+     ],
+     "side": "right"
     }
    ],
    "extras": "Cleopas, a middle-aged man in a dusty brown cloak, and his companion, a younger traveler in a gray mantle",
@@ -100,12 +115,22 @@
     {
      "who": "jesus",
      "verse": 36,
-     "text": "너희에게 평화가 있기를!"
+     "text": "너희에게 평화가 있기를!",
+     "at": [
+      41,
+      15
+     ],
+     "side": "right"
     },
     {
      "who": "jesus",
      "verse": 39,
-     "text": "나를 만져 보세요. 나예요."
+     "text": "나를 만져 보세요. 나예요.",
+     "at": [
+      41,
+      15
+     ],
+     "side": "right"
     }
    ],
    "extras": "",
@@ -131,7 +156,12 @@
     {
      "who": "jesus",
      "verse": 48,
-     "text": "너희는 이 모든 일의 증인이에요."
+     "text": "너희는 이 모든 일의 증인이에요.",
+     "at": [
+      50,
+      27
+     ],
+     "side": "up"
     }
    ],
    "extras": "",

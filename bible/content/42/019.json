@@ -25,12 +25,22 @@
     {
      "who": "jesus",
      "verse": 5,
-     "text": "삭개오야, 얼른 내려와요. 오늘 네 집에 묵을게요."
+     "text": "삭개오야, 얼른 내려와요. 오늘 네 집에 묵을게요.",
+     "at": [
+      31,
+      35
+     ],
+     "side": "up"
     },
     {
      "who": "jesus",
      "verse": 10,
-     "text": "잃어버린 사람을 찾아 구원하러 왔어요."
+     "text": "잃어버린 사람을 찾아 구원하러 왔어요.",
+     "at": [
+      31,
+      35
+     ],
+     "side": "up"
     }
    ],
    "extras": "",
@@ -77,12 +87,22 @@
     {
      "who": "disciples",
      "verse": 38,
-     "text": "주님 이름으로 오시는 왕, 찬송해요!"
+     "text": "주님 이름으로 오시는 왕, 찬송해요!",
+     "at": [
+      58,
+      24
+     ],
+     "side": "up"
     },
     {
      "who": "jesus",
      "verse": 40,
-     "text": "이 사람들이 잠잠하면 돌들이 소리칠 거예요."
+     "text": "이 사람들이 잠잠하면 돌들이 소리칠 거예요.",
+     "at": [
+      39,
+      13
+     ],
+     "side": "right"
     }
    ],
    "extras": "a young donkey colt",
@@ -107,7 +127,12 @@
     {
      "who": "jesus",
      "verse": 42,
-     "text": "평화의 길을 알았더라면 좋았을 텐데요."
+     "text": "평화의 길을 알았더라면 좋았을 텐데요.",
+     "at": [
+      35,
+      6
+     ],
+     "side": "right"
     }
    ],
    "extras": "",
@@ -134,7 +159,12 @@
     {
      "who": "jesus",
      "verse": 46,
-     "text": "내 집은 기도하는 집이에요!"
+     "text": "내 집은 기도하는 집이에요!",
+     "at": [
+      38,
+      23
+     ],
+     "side": "up"
     }
    ],
    "extras": "a few merchants hurrying out with cages of doves and overturned tables",

@@ -24,7 +24,12 @@
     {
      "who": "jesus",
      "verse": 3,
-     "text": "길 떠날 때 아무것도 챙기지 마세요."
+     "text": "길 떠날 때 아무것도 챙기지 마세요.",
+     "at": [
+      36,
+      26
+     ],
+     "side": "up"
     }
    ],
    "extras": "",
@@ -49,7 +54,12 @@
     {
      "who": "herod_antipas",
      "verse": 9,
-     "text": "이 사람은 대체 누구지요?"
+     "text": "이 사람은 대체 누구지요?",
+     "at": [
+      54,
+      11
+     ],
+     "side": "right"
     }
    ],
    "extras": "",
@@ -76,12 +86,22 @@
     {
      "who": "jesus",
      "verse": 13,
-     "text": "여러분이 먹을 것을 주세요."
+     "text": "여러분이 먹을 것을 주세요.",
+     "at": [
+      48,
+      20
+     ],
+     "side": "right"
     },
     {
      "who": "disciples",
      "verse": 13,
-     "text": "떡 다섯 개, 물고기 두 마리뿐이에요."
+     "text": "떡 다섯 개, 물고기 두 마리뿐이에요.",
+     "at": [
+      28,
+      28
+     ],
+     "side": "up"
     }
    ],
    "extras": "",
@@ -108,12 +128,22 @@
     {
      "who": "jesus",
      "verse": 20,
-     "text": "여러분은 나를 누구라고 해요?"
+     "text": "여러분은 나를 누구라고 해요?",
+     "at": [
+      75,
+      21
+     ],
+     "side": "right"
     },
     {
      "who": "peter",
      "verse": 20,
-     "text": "하나님의 그리스도세요!"
+     "text": "하나님의 그리스도세요!",
+     "at": [
+      44,
+      22
+     ],
+     "side": "up"
     }
    ],
    "extras": "",
@@ -139,7 +169,12 @@
     {
      "who": "peter",
      "verse": 33,
-     "text": "여기 초막 셋을 지을게요!"
+     "text": "여기 초막 셋을 지을게요!",
+     "at": [
+      39,
+      45
+     ],
+     "side": "up"
     }
    ],
    "extras": "Moses, an elderly man with a long white beard in a gray-brown robe holding a staff; Elijah, a lean older prophet in a rough dark hair cloak; James and John, two young disciples kneeling beside Peter",
@@ -165,12 +200,22 @@
     {
      "who": "jesus",
      "verse": 41,
-     "text": "아들을 이리 데려오세요."
+     "text": "아들을 이리 데려오세요.",
+     "at": [
+      39,
+      10
+     ],
+     "side": "right"
     },
     {
      "who": "jesus",
      "verse": 44,
-     "text": "인자는 사람들 손에 넘겨질 거예요."
+     "text": "인자는 사람들 손에 넘겨질 거예요.",
+     "at": [
+      39,
+      10
+     ],
+     "side": "right"
     }
    ],
    "extras": "a worried father in his forties in a worn brown robe; his only son, a boy about ten, now calm and smiling",
@@ -197,12 +242,22 @@
     {
      "who": "jesus",
      "verse": 48,
-     "text": "가장 작은 사람이 큰 사람이에요."
+     "text": "가장 작은 사람이 큰 사람이에요.",
+     "at": [
+      51,
+      12
+     ],
+     "side": "left"
     },
     {
      "who": "john_apostle",
      "verse": 49,
-     "text": "우리와 함께 안 다녀서 막았어요."
+     "text": "우리와 함께 안 다녀서 막았어요.",
+     "at": [
+      87,
+      16
+     ],
+     "side": "left"
     }
    ],
    "extras": "a small child about four years old in a plain undyed tunic",
@@ -229,12 +284,22 @@
     {
      "who": "james_zebedee",
      "verse": 54,
-     "text": "하늘에서 불을 내려 버릴까요?"
+     "text": "하늘에서 불을 내려 버릴까요?",
+     "at": [
+      52,
+      13
+     ],
+     "side": "left"
     },
     {
      "who": "jesus",
      "verse": 62,
-     "text": "쟁기를 잡고 뒤를 돌아보면 안 돼요."
+     "text": "쟁기를 잡고 뒤를 돌아보면 안 돼요.",
+     "at": [
+      75,
+      7
+     ],
+     "side": "right"
     }
    ],
    "extras": "",

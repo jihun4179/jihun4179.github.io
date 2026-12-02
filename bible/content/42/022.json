@@ -64,7 +64,12 @@
     {
      "who": "jesus",
      "verse": 19,
-     "text": "나를 기억하며 이것을 행하세요."
+     "text": "나를 기억하며 이것을 행하세요.",
+     "at": [
+      50,
+      24
+     ],
+     "side": "up"
     }
    ],
    "extras": "",
@@ -91,12 +96,22 @@
     {
      "who": "jesus",
      "verse": 27,
-     "text": "나는 섬기는 사람으로 여기 있어요."
+     "text": "나는 섬기는 사람으로 여기 있어요.",
+     "at": [
+      66,
+      26
+     ],
+     "side": "up"
     },
     {
      "who": "peter",
      "verse": 33,
-     "text": "주님과 함께라면 죽는 데도 갈게요!"
+     "text": "주님과 함께라면 죽는 데도 갈게요!",
+     "at": [
+      41,
+      29
+     ],
+     "side": "up"
     }
    ],
    "extras": "",
@@ -123,7 +138,12 @@
     {
      "who": "jesus",
      "verse": 42,
-     "text": "내 뜻 말고 아버지 뜻대로 되기를 원해요."
+     "text": "내 뜻 말고 아버지 뜻대로 되기를 원해요.",
+     "at": [
+      56,
+      35
+     ],
+     "side": "up"
     }
    ],
    "extras": "",
@@ -149,12 +169,22 @@
     {
      "who": "jesus",
      "verse": 48,
-     "text": "유다야, 입맞춤으로 나를 넘기나요?"
+     "text": "유다야, 입맞춤으로 나를 넘기나요?",
+     "at": [
+      41,
+      5
+     ],
+     "side": "left"
     },
     {
      "who": "jesus",
      "verse": 51,
-     "text": "그만하세요."
+     "text": "그만하세요.",
+     "at": [
+      41,
+      5
+     ],
+     "side": "left"
     }
    ],
    "extras": "a crowd of temple guards with torches and clubs shown only as silhouettes behind",
@@ -180,7 +210,12 @@
     {
      "who": "peter",
      "verse": 57,
-     "text": "나는 그 사람을 몰라요."
+     "text": "나는 그 사람을 몰라요.",
+     "at": [
+      16,
+      12
+     ],
+     "side": "right"
     }
    ],
    "extras": "a young servant girl pointing at Peter by a courtyard fire",
@@ -206,12 +241,22 @@
     {
      "who": "high_priest",
      "verse": 70,
-     "text": "그럼 당신이 하나님의 아들인가요?"
+     "text": "그럼 당신이 하나님의 아들인가요?",
+     "at": [
+      76,
+      11
+     ],
+     "side": "left"
     },
     {
      "who": "jesus",
      "verse": 70,
-     "text": "여러분 말대로 내가 그예요."
+     "text": "여러분 말대로 내가 그예요.",
+     "at": [
+      22,
+      12
+     ],
+     "side": "right"
     }
    ],
    "extras": "council elders and scribes seated in a semicircle",

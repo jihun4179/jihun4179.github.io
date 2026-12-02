@@ -24,12 +24,22 @@
     {
      "who": "high_priest",
      "verse": 2,
-     "text": "무슨 권세로 이런 일을 하나요?"
+     "text": "무슨 권세로 이런 일을 하나요?",
+     "at": [
+      33,
+      7
+     ],
+     "side": "right"
     },
     {
      "who": "jesus",
      "verse": 4,
-     "text": "요한의 세례는 하늘에서 왔나요, 사람에게서 왔나요?"
+     "text": "요한의 세례는 하늘에서 왔나요, 사람에게서 왔나요?",
+     "at": [
+      77,
+      10
+     ],
+     "side": "right"
     }
    ],
    "extras": "two scribes in long robes holding scrolls beside the high priest",
@@ -55,7 +65,12 @@
     {
      "who": "jesus",
      "verse": 17,
-     "text": "건축자가 버린 돌이 머릿돌이 되었어요."
+     "text": "건축자가 버린 돌이 머릿돌이 되었어요.",
+     "at": [
+      26,
+      21
+     ],
+     "side": "right"
     }
    ],
    "extras": "tenant farmers in rough work tunics in a vineyard; a servant walking away with empty hands",
@@ -80,12 +95,22 @@
     {
      "who": "jesus",
      "verse": 24,
-     "text": "이 동전에 누구 얼굴이 있나요?"
+     "text": "이 동전에 누구 얼굴이 있나요?",
+     "at": [
+      28,
+      4
+     ],
+     "side": "left"
     },
     {
      "who": "jesus",
      "verse": 25,
-     "text": "하나님의 것은 하나님께 드리세요."
+     "text": "하나님의 것은 하나님께 드리세요.",
+     "at": [
+      28,
+      4
+     ],
+     "side": "left"
     }
    ],
    "extras": "two spies posing as sincere men, one holding up a small silver denarius coin",
@@ -110,7 +135,12 @@
     {
      "who": "jesus",
      "verse": 38,
-     "text": "하나님은 산 사람의 하나님이세요."
+     "text": "하나님은 산 사람의 하나님이세요.",
+     "at": [
+      25,
+      7
+     ],
+     "side": "left"
     }
    ],
    "extras": "two Sadducees, wealthy priestly men in fine pale robes, one counting on his fingers",
@@ -136,7 +166,12 @@
     {
      "who": "jesus",
      "verse": 46,
-     "text": "높은 자리를 좋아하는 서기관들을 조심하세요."
+     "text": "높은 자리를 좋아하는 서기관들을 조심하세요.",
+     "at": [
+      56,
+      17
+     ],
+     "side": "right"
     }
    ],
    "extras": "a scribe in a long flowing robe being greeted in the marketplace in the background",
