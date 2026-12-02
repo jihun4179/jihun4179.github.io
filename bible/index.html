@@ -157,7 +157,7 @@ const c3=c=>String(c).padStart(3,'0');
 function loadPic(b,c){const k=b+'-'+c;if(PICC[k])return Promise.resolve(PICC[k]);return fetch(`content/${String(b).padStart(2,'0')}/${c3(c)}.json`).then(r=>r.json()).then(j=>PICC[k]=j)}
 const chName=id=>(PIC.chars[id]||{}).ko||id;
 const whoK=id=>ANG.has(id)?'angel':FEM.has(id)?'she':'he';
-const TMP=(b,c)=>b===42&&c===1;   // 누가복음 1장 = 임시 그림(사용자 정리 그림 잘라 낸 것)
+const TMP=(b,c)=>false;   // 2026-12-03 누가복음 새 그림 147장 들어옴 → 임시 그림 안 씀   // 누가복음 1장 = 임시 그림(사용자 정리 그림 잘라 낸 것)
 function picImg(b,c,i,x,thumb){const src=TMP(b,c)?`img/s${i+1}.webp`:`scenes/${String(b).padStart(2,'0')}/${c3(c)}-${String(i+1).padStart(2,'0')}.webp`;
   return `<div class="picwrap ${thumb?'thumb':''} ${TMP(b,c)?'tmp':''}"><img src="${src}" alt="${esc(x.title)}" onerror="this.parentNode.classList.add('ph');this.remove()"><div class="phx"><b>${esc(x.title)}</b><span>${x.verses[0]}~${x.verses[1]}절 · 그림 준비 중</span></div></div>`}
 const seenK=(b,c)=>'seen_'+b+'_'+c;
