@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FAFAF8">
+<title>그림말씀 미리보기</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 화려하지 않게: 흰 종이 · 먹색 글자 · 남색 하나 · 금색은 '핵심 한마디'에만. 그림자 · 그라데이션 거의 없음 */
+:root{--bg:#FAFAF8;--paper:#FFFFFF;--ink:#1E2124;--muted:#6E7276;--line:#E7E6E2;--accent:#2E4A6B;--accent-soft:#EEF2F7;--gold:#8C6D33;--gold-soft:#F6F1E6;--he:#3F6FA8;--she:#B4566A;
+  --serif:'Noto Serif KR','Apple SD Gothic Neo',serif;--sans:'Noto Sans KR',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#121315;--paper:#1A1C1F;--ink:#ECEDEE;--muted:#A0A4A9;--line:#2C2F33;--accent:#9DB6D6;--accent-soft:#1F2630;--gold:#D2B57A;--gold-soft:#24211A;--he:#8FB4E3;--she:#E39AAA}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7}
+#app{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) 0 calc(64px + env(safe-area-inset-bottom,0))}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 8px}
+header .back{font-size:15px;color:var(--muted);text-decoration:none;min-width:60px}
+header .ttl{font-family:var(--serif);font-weight:700;font-size:17px}
+header .side{font-size:13px;color:var(--muted);min-width:60px;text-align:right}
+main{flex:1;padding:4px 20px 24px;display:flex;flex-direction:column;gap:18px}
+a{color:inherit}
+.date{font-size:13px;color:var(--muted);letter-spacing:.02em}
+h1{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.35}
+h2{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.4}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sheet .in{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.pic{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+.theme{font-family:var(--serif);font-size:15px;color:var(--ink);border-left:2px solid var(--she);padding-left:10px}
+.meta{font-size:13px;color:var(--muted)}
+.bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.btn{display:block;width:100%;text-align:center;padding:13px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:0;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--accent);color:var(--paper)}
+.btn.sec{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.list{display:flex;flex-direction:column}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.item:last-child{border-bottom:0}
+.item img{width:64px;height:48px;object-fit:cover;border-radius:8px;background:var(--line)}
+.item b{display:block;font-weight:700;font-size:15px}
+.item span{font-size:13px;color:var(--muted)}
+.item em{font-style:normal;font-size:12px;color:var(--muted)}
+.item.done b{color:var(--muted)}
+.item.now b{color:var(--accent)}
+.no{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--accent);font-weight:700;letter-spacing:.02em}
+.no i{font-style:normal;width:20px;height:20px;border-radius:50%;border:1px solid var(--accent);display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+ul.pts{list-style:none;display:flex;flex-direction:column;gap:6px}
+ul.pts li{position:relative;padding-left:14px;font-size:15.5px}
+ul.pts li:before{content:'';position:absolute;left:0;top:.75em;width:5px;height:5px;border-radius:50%;background:var(--muted)}
+.dots{display:flex;gap:6px;justify-content:center}.dots i{width:6px;height:6px;border-radius:3px;background:var(--line)}.dots i.on{width:18px;background:var(--accent)}
+.verse{font-family:var(--serif);font-size:17px;line-height:1.95}
+.verse p{margin:0 0 6px}
+.verse sup{font-family:var(--sans);font-size:11px;color:var(--muted);margin-right:6px;vertical-align:.35em}
+.quote{border-radius:12px;padding:10px 12px;margin:4px 0 12px;background:var(--accent-soft);font-size:14.5px}
+.quote small{display:block;font-size:12px;font-weight:700;margin-bottom:2px}
+.who-he{color:var(--he)}.who-she{color:var(--she)}.who-angel{color:var(--gold)}
+.key{background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:14px;padding:18px;font-family:var(--serif);font-size:18px;line-height:1.7}
+.label{font-size:12.5px;color:var(--muted);letter-spacing:.06em}
+textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:15px;background:var(--paper);color:var(--ink);resize:vertical}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:99px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+nav .in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;font-size:11.5px;color:var(--muted);text-decoration:none}
+nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6}
+nav a.on{color:var(--accent);font-weight:700}
+.books h3{font-size:12.5px;color:var(--muted);letter-spacing:.06em;margin:6px 0 2px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px;color:var(--muted);background:var(--paper);text-decoration:none}
+.chip.on{color:var(--accent);border-color:var(--accent);font-weight:700}
+.foot{font-size:12px;color:var(--muted);line-height:1.6}
+.swipe{touch-action:pan-y}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav><div class="in">
+  <a href="#today" data-tab="today"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg>오늘</a>
+  <a href="#books" data-tab="books"><svg viewBox="0 0 24 24"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/></svg>성경</a>
+  <a href="#notes" data-tab="notes"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg>내 묵상</a>
+</div></nav>
+<div class="toast" id="toast"></div>
+<script>
+/* 그림말씀 미리보기 (2026-12-02) — 누가복음 1장 한 장만 동작. 본문은 개역한글판(1961, 저작재산권 보호기간 만료). 그림은 사용자가 만든 정리 그림에서 잘라 낸 임시 그림 */
+const CH={book:'누가복음',ch:1,range:'1~80절',theme:'하나님은 약속을 기억하시고, 때가 되어 이루신다',
+ key:'하나님은 요한과 예수님의 탄생을 통해, 오래전 약속하신 구원의 계획을 이루기 시작하셨다.',
+ q:'사가랴는 의심했고 마리아는 "말씀대로 이루어지이다" 했어요. 나는 오늘 어떤 약속을 기다리고 있나요?',
+ scenes:[
+  {v:[1,4],t:'기록의 목적',cast:'누가',p:['누가가 예수님에 관한 일을 처음부터 자세히 살핌','데오빌로에게 차례대로 써 보냄','배운 것이 확실하다는 것을 알게 하려고'],b:[]},
+  {v:[5,10],t:'의로운 부부',cast:'사가랴 · 엘리사벳',p:['하나님 앞에 흠 없이 사는 제사장 부부','나이가 많은데 자녀가 없음','사가랴가 성소에서 분향함'],b:[]},
+  {v:[11,25],t:'요한의 탄생 예고와 의심',cast:'가브리엘 · 사가랴',p:['천사가 사가랴에게 아들(요한)을 약속','사가랴가 의심해 아이가 태어날 때까지 말을 못 함','이후 엘리사벳이 임신함'],b:[{at:13,who:'가브리엘',k:'angel',x:'아들을 낳을 거예요. 이름은 요한!'},{at:18,who:'사가랴',k:'he',x:'정말 그럴까요…?'}]},
+  {v:[26,38],t:'예수님의 탄생 예고와 순종',cast:'가브리엘 · 마리아',p:['천사가 마리아에게 예수님의 탄생을 알림','그는 영원히 다스릴 왕','마리아가 하나님의 말씀에 순종함'],b:[{at:31,who:'가브리엘',k:'angel',x:'아들을 낳을 거예요. 이름은 예수!'},{at:38,who:'마리아',k:'she',x:'말씀대로 제게 이루어지기를 원해요.'}]},
+  {v:[39,45],t:'믿음의 만남',cast:'마리아 · 엘리사벳',p:['마리아가 엘리사벳을 찾아감','엘리사벳의 배 속 아이가 기뻐 뜀','엘리사벳이 마리아의 믿음을 축복함'],b:[{at:45,who:'엘리사벳',k:'she',x:'믿은 당신은 복이 있어요!'}]},
+  {v:[46,56],t:'마리아의 찬양',cast:'마리아',p:['하나님은 낮은 사람을 높이시고','교만한 사람을 흩으시며','오랜 약속을 기억하신다'],b:[{at:46,who:'마리아',k:'she',x:'내 영혼이 주님을 찬양해요.'}]},
+  {v:[57,66],t:'요한의 탄생과 사가랴의 변화',cast:'엘리사벳 · 사가랴',p:['엘리사벳이 아들을 낳음','부부가 아이 이름을 요한이라 함','사가랴의 입이 열려 하나님을 찬송함'],b:[{at:63,who:'사가랴',k:'he',x:'그 이름은 요한이라.'}]},
+  {v:[67,80],t:'하나님의 구원과 요한의 사명',cast:'사가랴 · 요한',p:['사가랴가 하나님의 구원을 노래함','요한은 주님의 길을 준비할 사람','아이가 자라며 심령이 강해짐'],b:[{at:76,who:'사가랴',k:'he',x:'아이야, 너는 주님 앞에 가서 길을 예비하리라.'}]}]};
+let V={};fetch('luke1_krv.json').then(r=>r.json()).then(j=>{V=j;route()}).catch(()=>route());
+const $=s=>document.querySelector(s),app=$('#app');
+const st={get(k,d){try{const v=localStorage.getItem('gm_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('gm_'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const N=CH.scenes.length;
+function seen(){return st.get('seen',[])}
+function mark(i){const s=seen();if(!s.includes(i)){s.push(i);st.set('seen',s)}st.set('last',i)}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1600)}
+function head(back,title,side){return `<header><a class="back" href="${back||'#today'}">${back?'‹ 뒤로':''}</a><div class="ttl">${title||''}</div><div class="side">${side||''}</div></header>`}
+function tab(k){document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.tab===k))}
+const img=i=>`img/s${i+1}.webp`;
+
+function today(){
+  tab('today');const last=st.get('last',-1),s=seen(),done=s.length,next=Math.min(N-1,last+1);
+  const d=new Date();const ds=`${d.getMonth()+1}월 ${d.getDate()}일`;
+  app.innerHTML=head('', '그림말씀', '')+`<main>
+    <div><div class="date">${ds} · 대림절 묵상</div><h1>오늘의 말씀</h1></div>
+    <div class="sheet"><img class="pic" src="${img(Math.max(0,next))}" alt="">
+      <div class="in"><div class="row" style="align-items:baseline;justify-content:space-between"><h2 style="flex:none">${CH.book} ${CH.ch}장</h2><span class="meta" style="flex:none">${CH.range} · ${N}장면 · 약 5분</span></div>
+      <div class="theme">${CH.theme}</div>
+      <div class="bar"><i style="width:${done/N*100}%"></i></div>
+      <div class="meta">${done?done+' / '+N+' 장면 봤어요':'아직 시작 전이에요'}</div>
+      <a class="btn pri" href="#scene-${done>=N?0:next<0?0:next}">${done?'이어 보기':'그림으로 시작'}</a>
+      <a class="btn sec" href="#flow">장 흐름 한눈에</a></div></div>
+    <div class="foot">미리보기에서는 누가복음 1장만 열려 있어요.</div></main>`}
+
+function flow(){
+  tab('books');const s=seen(),last=st.get('last',-1);
+  app.innerHTML=head('#today',`${CH.book} ${CH.ch}장`,CH.range)+`<main>
+    <div class="theme">${CH.theme}</div>
+    <div class="list">${CH.scenes.map((x,i)=>`<a class="item ${s.includes(i)?'done':''} ${i===last+1||(last<0&&i===0)?'now':''}" href="#scene-${i}"><img src="${img(i)}" alt=""><div><div class="no"><i>${i+1}</i>${x.v[0]}~${x.v[1]}절</div><b>${x.t}</b><span>${x.cast}</span></div><em>${s.includes(i)?'봤어요':''}</em></a>`).join('')}</div>
+    <a class="btn sec" href="#end">핵심 한마디 · 묵상</a></main>`}
+
+function scene(i){
+  tab('books');const x=CH.scenes[i];mark(i);
+  app.innerHTML=head('#flow',`${CH.book} ${CH.ch}장`,`${i+1} / ${N}`)+`<main class="swipe" id="sw">
+    <div class="sheet"><img class="pic" src="${img(i)}" alt="${esc(x.t)}">
+      <div class="in"><div class="no"><i>${i+1}</i>${x.v[0]}~${x.v[1]}절 · ${x.cast}</div><h2>${x.t}</h2>
+      <ul class="pts">${x.p.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></div>
+    <div class="row"><a class="btn sec" href="#text-${i}">본문 읽기</a><a class="btn pri" href="${i<N-1?'#scene-'+(i+1):'#end'}">${i<N-1?'다음 장면':'마무리'}</a></div>
+    <div class="dots">${CH.scenes.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div></main>`;
+  let x0=null;const sw=$('#sw');sw.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  sw.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(dx<-60)location.hash=i<N-1?'scene-'+(i+1):'end';else if(dx>60&&i>0)location.hash='scene-'+(i-1)})}
+
+function text(i){
+  tab('books');const x=CH.scenes[i];let h='';
+  for(let n=x.v[0];n<=x.v[1];n++){h+=`<p><sup>${n}</sup>${esc(V[n]||'')}</p>`;for(const b of x.b.filter(b=>b.at===n))h+=`<div class="quote"><small class="who-${b.k}">${b.who}</small>${esc(b.x)}</div>`}
+  app.innerHTML=head('#scene-'+i,`${CH.book} ${CH.ch}:${x.v[0]}~${x.v[1]}`,'')+`<main>
+    <div class="no"><i>${i+1}</i>${x.t}</div>
+    <div class="verse">${V[x.v[0]]?h:'<p class="meta">본문을 불러오는 중…</p>'}</div>
+    <div class="foot">본문: 개역한글판(1961). 말풍선은 그림말씀이 쉽게 풀어 쓴 말이에요.</div>
+    <a class="btn pri" href="${i<N-1?'#scene-'+(i+1):'#end'}">${i<N-1?'다음 장면':'마무리'}</a></main>`}
+
+function end(){
+  tab('books');const memo=st.get('memo_luke1','');
+  app.innerHTML=head('#flow',`${CH.book} ${CH.ch}장 마무리`,'')+`<main>
+    <div class="label">핵심 한마디</div><div class="key">${CH.key}</div>
+    <div class="label">오늘의 질문</div><p style="font-size:15.5px">${esc(CH.q)}</p>
+    <textarea id="memo" placeholder="한 줄 적어 보세요">${esc(memo)}</textarea>
+    <div class="row"><button class="btn pri" id="save">저장</button><button class="btn sec" id="copy">말씀 카드 복사</button></div>
+    <div class="foot">저장한 묵상은 이 폰에만 남아요.</div></main>`;
+  $('#save').onclick=()=>{const v=$('#memo').value.trim();st.set('memo_luke1',v);const L=st.get('notes',[]);if(v){const k=new Date().toISOString().slice(0,10);const i=L.findIndex(n=>n.ref==='누가복음 1장'&&n.d===k);const n={d:k,ref:'누가복음 1장',t:v};if(i>=0)L[i]=n;else L.unshift(n);st.set('notes',L)}toast('저장했어요')};
+  $('#copy').onclick=()=>{const t=`${CH.key}\n— ${CH.book} ${CH.ch}장 · 그림말씀`;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('복사했어요')).catch(()=>toast('복사가 안 되는 화면이에요'))}}
+
+function books(){
+  tab('books');const NT=['마태복음','마가복음','누가복음','요한복음','사도행전'],OT=['창세기','출애굽기','시편','이사야'];
+  app.innerHTML=head('','성경','')+`<main class="books">
+    <h3>신약</h3><div class="chips">${NT.map(b=>`<a class="chip ${b==='누가복음'?'on':''}" href="${b==='누가복음'?'#chapters':'javascript:void 0'}" ${b==='누가복음'?'':'onclick="toast(\'준비 중이에요\')"'}>${b}</a>`).join('')}</div>
+    <h3>구약</h3><div class="chips">${OT.map(b=>`<a class="chip" href="javascript:void 0" onclick="toast('준비 중이에요')">${b}</a>`).join('')}</div>
+    <div class="foot">미리보기에는 누가복음 1장만 들어 있어요.</div></main>`}
+function chapters(){
+  tab('books');app.innerHTML=head('#books','누가복음','24장')+`<main><div class="chips">${Array.from({length:24},(_,k)=>`<a class="chip ${k===0?'on':''}" href="${k===0?'#flow':'javascript:void 0'}" ${k?'onclick="toast(\'준비 중이에요\')"':''}>${k+1}장</a>`).join('')}</div></main>`}
+function notes(){
+  tab('notes');const L=st.get('notes',[]);
+  app.innerHTML=head('','내 묵상','')+`<main>${L.length?`<div class="list">${L.map(n=>`<div class="item" style="grid-template-columns:1fr"><div><span>${n.d} · ${n.ref}</span><b style="font-weight:500;font-family:var(--serif)">${esc(n.t)}</b></div></div>`).join('')}</div>`:`<p class="meta">아직 남긴 묵상이 없어요. 한 장을 다 보고 마무리 화면에서 한 줄 적어 보세요.</p><a class="btn sec" href="#today">오늘의 말씀으로</a>`}</main>`}
+window.toast=toast;
+function route(){const h=(location.hash||'#today').slice(1);let m;
+  if(m=h.match(/^scene-(\d+)$/))scene(Math.min(N-1,+m[1]));else if(m=h.match(/^text-(\d+)$/))text(Math.min(N-1,+m[1]));
+  else ({today,flow,end,books,chapters,notes}[h]||today)();window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
