@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FAFAF8">
+<meta name="theme-color" content="#FFFFFF"><meta name="color-scheme" content="light">
 <title>그림말씀 미리보기</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 /* 화려하지 않게: 흰 종이 · 먹색 글자 · 남색 하나 · 금색은 '핵심 한마디'에만. 그림자 · 그라데이션 거의 없음 */
-:root{--bg:#FAFAF8;--paper:#FFFFFF;--ink:#1E2124;--muted:#6E7276;--line:#E7E6E2;--accent:#2E4A6B;--accent-soft:#EEF2F7;--gold:#8C6D33;--gold-soft:#F6F1E6;--he:#3F6FA8;--she:#B4566A;--ok:#3C7A56;
+:root{--bg:#F7F6F2;--paper:#FFFFFF;--ink:#1E2124;--muted:#6E7276;--line:#E7E6E2;--accent:#2E4A6B;--accent-soft:#EEF2F7;--gold:#8C6D33;--gold-soft:#F6F1E6;--he:#3F6FA8;--she:#B4566A;--ok:#3C7A56;
   --serif:'Noto Serif KR','Apple SD Gothic Neo',serif;--sans:'Noto Sans KR',system-ui,sans-serif;--fs:17px}
-@media (prefers-color-scheme:dark){:root{--bg:#121315;--paper:#1A1C1F;--ink:#ECEDEE;--muted:#A0A4A9;--line:#2C2F33;--accent:#9DB6D6;--accent-soft:#1F2630;--gold:#D2B57A;--gold-soft:#24211A;--he:#8FB4E3;--she:#E39AAA;--ok:#7FC39A}}
+@media (prefers-color-scheme:dark) and (min-width:99999px){:root{--bg:#121315;--paper:#1A1C1F;--ink:#ECEDEE;--muted:#A0A4A9;--line:#2C2F33;--accent:#9DB6D6;--accent-soft:#1F2630;--gold:#D2B57A;--gold-soft:#24211A;--he:#8FB4E3;--she:#E39AAA;--ok:#7FC39A}}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7}
@@ -87,6 +87,22 @@ nav a.on{color:var(--accent);font-weight:700}
 .grid5 a.pic{border-color:var(--accent);color:var(--accent);font-weight:700}
 .foot{font-size:12px;color:var(--muted);line-height:1.6}
 .swipe{touch-action:pan-y}
+.scard{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.scard .top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 10px}
+.scard .ttl2{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.35;padding:0 16px}
+.bubbles{display:flex;flex-direction:column;gap:8px;padding:0 14px;margin-top:-22px;position:relative;z-index:2}
+.bub{align-self:flex-start;max-width:88%;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:8px 12px 9px;box-shadow:0 2px 8px rgba(30,33,36,.08);position:relative;font-size:15px;line-height:1.45}
+.bub:before{content:'';position:absolute;top:-8px;left:22px;width:14px;height:14px;background:#fff;border-left:1.5px solid var(--line);border-top:1.5px solid var(--line);transform:rotate(45deg)}
+.bub.r{align-self:flex-end}.bub.r:before{left:auto;right:22px}
+.bub small{display:block;font-size:11.5px;font-weight:700;margin-bottom:1px}
+.kv{margin:14px 16px 0;padding:14px 16px;border-radius:14px;background:var(--gold-soft);font-family:var(--serif);font-size:17px;line-height:1.75}
+.kv .rf{display:block;font-family:var(--sans);font-size:12px;color:var(--gold);font-weight:700;margin-bottom:4px;letter-spacing:.02em}
+.scard ul.pts{padding:14px 18px 4px}
+.more{margin:10px 16px 16px;border-top:1px solid var(--line);padding-top:10px}
+.more summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:14.5px;list-style:none;display:flex;justify-content:space-between}
+.more summary::-webkit-details-marker{display:none}
+.more[open] summary .ar{transform:rotate(180deg)}
+.more .verse{margin-top:10px;font-size:16px}
 .picwrap{position:relative;aspect-ratio:4/3;background:var(--accent-soft);overflow:hidden}
 .picwrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .picwrap.tmp img{object-fit:contain;background:#fff}
@@ -248,17 +264,29 @@ function picFlow(b,c){
     <div class="theme">${esc(d.theme)}</div>
     <div class="list">${d.scenes.map((x,i)=>`<a class="item ${s.includes(i)?'done':''} ${i===nx?'now':''}" href="#pic-${b}-${c}-s-${i}">${picImg(b,c,i,x,1)}<div><div class="no"><i>${i+1}</i>${x.verses[0]}~${x.verses[1]}절</div><b>${esc(x.title)}</b><span>${x.cast.map(chName).join(' · ')}</span></div><em>${s.includes(i)?'봤어요':''}</em></a>`).join('')}</div>
     <div class="row"><a class="btn sec" href="#read-${b}-${c}">본문 전체</a><a class="btn sec" href="#pic-${b}-${c}-end">핵심 한마디</a></div></main>`})}
+function keyVerse(x,V){   // 장면의 핵심 한 절: 말풍선 절 → 없으면 요약 낱말과 가장 많이 겹치는 절
+  if((x.bubbles||[]).length)return x.bubbles[0].verse;
+  const words=x.summary.join(' ').split(/[\s·,()]+/).map(w=>w.replace(/(을|를|이|가|은|는|에게|에서|으로|로|와|과|의|도|함|하심|됨|심)$/,'')).filter(w=>w.length>=2);
+  let best=x.verses[0],bs=-1;for(let n=x.verses[0];n<=x.verses[1];n++){const t=V[n-1]||'';const sc=words.reduce((a,w)=>a+(t.includes(w)?1:0),0);if(sc>bs){bs=sc;best=n}}return best}
 function picScene(b,c,i){
-  tab('books');loadPic(b,c).then(d=>{const L=d.scenes.length;i=Math.max(0,Math.min(L-1,i));const x=d.scenes[i];
+  tab('books');Promise.all([loadPic(b,c),loadBook(b)]).then(([d,B])=>{const L=d.scenes.length;i=Math.max(0,Math.min(L-1,i));const x=d.scenes[i];const V=B.c[c-1];
     const s=st.get(seenK(b,c),[]);if(!s.includes(i)){s.push(i);st.set(seenK(b,c),s)}st.set('picLast',{b,c,i});
-    const nxt=i<L-1?`#pic-${b}-${c}-s-${i+1}`:`#pic-${b}-${c}-end`;
+    const nxt=i<L-1?`#pic-${b}-${c}-s-${i+1}`:`#pic-${b}-${c}-end`;const kv=keyVerse(x,V);
+    const bubs=(x.bubbles||[]).map((q,k)=>`<div class="bub ${k%2?'r':''}"><small class="who-${whoK(q.who)}">${esc(chName(q.who))}</small>${esc(q.text)}</div>`).join('');
+    let full='';for(let n=x.verses[0];n<=x.verses[1];n++)full+=`<p><sup>${n}</sup>${esc(V[n-1]||'')}</p>`;
     app.innerHTML=head(`#pic-${b}-${c}`,`${bname(b)} ${c}장`,`${i+1} / ${L}`)+`<main class="swipe" id="sw">
-      <div class="sheet">${picImg(b,c,i,x)}<div class="in"><div class="no"><i>${i+1}</i>${x.verses[0]}~${x.verses[1]}절 · ${x.cast.map(chName).join(' · ')}</div><h2>${esc(x.title)}</h2>
-        <ul class="pts">${x.summary.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></div>
-      <div class="row"><a class="btn sec" href="#pic-${b}-${c}-t-${i}">본문 읽기</a><a class="btn pri" href="${nxt}">${i<L-1?'다음 장면':'마무리'}</a></div>
+      <div class="scard">${picImg(b,c,i,x)}
+        ${bubs?`<div class="bubbles">${bubs}</div>`:''}
+        <div class="top"><div class="no"><i>${i+1}</i>${x.verses[0]}~${x.verses[1]}절</div><span class="meta">${x.cast.map(chName).join(' · ')}</span></div>
+        <div class="ttl2">${esc(x.title)}</div>
+        <div class="kv"><span class="rf">${bname(b)} ${c}:${kv}</span>${esc(V[kv-1]||'')}</div>
+        <ul class="pts">${x.summary.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+        <details class="more"><summary>이 장면 본문 ${x.verses[1]-x.verses[0]+1}절 펼치기 <span class="ar">▾</span></summary><div class="verse">${full}</div></details>
+      </div>
+      <div class="row"><a class="btn sec" href="${i>0?`#pic-${b}-${c}-s-${i-1}`:`#pic-${b}-${c}`}">${i>0?'이전 장면':'장면 목록'}</a><a class="btn pri" href="${nxt}">${i<L-1?'다음 장면':'마무리'}</a></div>
       <div class="dots">${d.scenes.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div></main>`;
     let x0=null;const sw=$('#sw');sw.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
-    sw.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(dx<-60)location.hash=nxt.slice(1);else if(dx>60&&i>0)location.hash=`pic-${b}-${c}-s-${i-1}`})})}
+    sw.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<60)return;if(dx<0)location.hash=nxt.slice(1);else if(i>0)location.hash=`pic-${b}-${c}-s-${i-1}`})})}
 function picText(b,c,i){
   tab('books');Promise.all([loadPic(b,c),loadBook(b)]).then(([d,B])=>{const L=d.scenes.length;const x=d.scenes[i];const V=B.c[c-1];let h='';
     for(let n=x.verses[0];n<=x.verses[1];n++){h+=`<p><sup>${n}</sup>${esc(V[n-1])}</p>`;for(const q of (x.bubbles||[]).filter(q=>q.verse===n))h+=`<div class="quote"><small class="who-${whoK(q.who)}">${esc(chName(q.who))}</small>${esc(q.text)}</div>`}
