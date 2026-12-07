@@ -60,6 +60,21 @@ ul.pts li:before{content:'';position:absolute;left:0;top:.75em;width:5px;height:
 .dots{display:flex;gap:6px;justify-content:center}.dots i{width:6px;height:6px;border-radius:3px;background:var(--line)}.dots i.on{width:18px;background:var(--accent)}
 .verse{font-family:var(--serif);font-size:var(--fs);line-height:1.95}
 .verse p{margin:0 0 6px}
+/* 2026-12-07 쉬운말씀 · 해석 · 말씀 색 (content/easy/SPEC-EASY.md) */
+.rvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{font:600 14px var(--sans);padding:7px 14px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.tg{font:600 13px var(--sans);padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.tg.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font:12.5px var(--sans);color:var(--muted);margin:2px 0 8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.sp-jesus{color:#B23A2E}.sp-god{color:#946200}.sp-spirit{color:#2F64A8}.sp-angel{color:#18788A}.sp-devil{color:#6E5E86}
+.nocolor .sp{color:inherit!important}
+.verse .vv{position:relative;cursor:pointer;border-radius:6px}
+.verse .vv.open{background:var(--gold-soft)}
+.vnote{font:14.5px/1.7 var(--sans);color:var(--ink);background:var(--gold-soft);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:8px 12px;margin:-2px 0 10px}
+.vnote b{color:var(--gold);font-weight:700;margin-right:6px}
 .verse sup{font-family:var(--sans);font-size:11px;color:var(--muted);margin-right:6px;vertical-align:.35em}
 .quote{border-radius:12px;padding:10px 12px;margin:4px 0 12px;background:var(--accent-soft);font-size:14.5px}
 .quote small{display:block;font-size:12px;font-weight:700;margin-bottom:2px}
@@ -206,6 +221,9 @@ function streak(){const a=st.get('act',{});let n=0;const d=new Date();if(!a[ymd(
 
 /* ---------- 본문 불러오기 ---------- */
 const BOOKC={};
+const EASYC={};function loadEasy(b,c){const k=b+'-'+c;if(k in EASYC)return Promise.resolve(EASYC[k]);return fetch(`data/easy/${pad(b)}/${String(c).padStart(3,'0')}.json`).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>EASYC[k]=j)}
+const SPK={jesus:'예수님',god:'하나님',spirit:'성령',angel:'천사',devil:'마귀 · 귀신'},SPC={jesus:'#B23A2E',god:'#946200',spirit:'#2F64A8',angel:'#18788A',devil:'#6E5E86'};
+function paint(t,spans){if(!spans||!spans.length)return esc(t);const cut=[];for(const [w,q] of spans){const i=t.indexOf(q);if(i>=0)cut.push([i,i+q.length,w])}cut.sort((a,b)=>a[0]-b[0]);let h='',p=0;for(const [a,z,w] of cut){if(a<p)continue;h+=esc(t.slice(p,a))+`<span class="sp sp-${w}">${esc(t.slice(a,z))}</span>`;p=z}return h+esc(t.slice(p))}
 function loadBook(b){if(BOOKC[b])return Promise.resolve(BOOKC[b]);return fetch(`data/${pad(b)}.json`).then(r=>r.json()).then(j=>BOOKC[b]=j)}
 const refTxt=r=>`${BK[r.b-1][0]} ${r.c}${BK[r.b-1][0]==='시편'?'편':'장'}${r.v?(r.v[0]===r.v[1]?` ${r.v[0]}절`:` ${r.v[0]}~${r.v[1]}절`):''}`;
 
@@ -354,7 +372,7 @@ function book(b){
     ${PIC.idx.some(x=>x[0]===b)?'<div class="foot">남색 테두리 = 그림 장면이 있는 장 (누르면 그림으로 열려요)</div>':''}</main>`}
 function read(b,c,plan,day){
   tab('books');const [name,n]=BK[b-1];app.innerHTML=head(plan?'#plan-'+plan:'#book-'+b,`${name} ${c}${name==='시편'?'편':'장'}`,'')+`<main><p class="meta">불러오는 중…</p></main>`;
-  loadBook(b).then(B=>{const V=B.c[c-1]||[];const rd=st.get('readch',{});rd[b+'-'+c]=1;st.set('readch',rd);
+  Promise.all([loadBook(b),loadEasy(b,c)]).then(([B,E])=>{const V=B.c[c-1]||[];const rd=st.get('readch',{});const ez=E&&E.v&&E.v.length===V.length?E.v:null;const mode=ez&&st.get('rvmode','krv')==='easy'?'easy':'krv',allN=st.get('rvnotes',0),col=st.get('rvcolor',1);rd[b+'-'+c]=1;st.set('readch',rd);
     let nextHref='',nextLbl='';
     if(plan){const L=planById(plan).days()[day];const k=L.findIndex(r=>r.b===b&&r.c===c);const nx=L[k+1];if(nx){nextHref=`#read-${nx.b}-${nx.c}-${plan}-${day}`;nextLbl='다음: '+refTxt(nx)}}
     else if(c<n){nextHref=`#read-${b}-${c+1}`;nextLbl=`다음 ${c+1}${name==='시편'?'편':'장'}`}
@@ -362,11 +380,16 @@ function read(b,c,plan,day){
     const fs=st.get('fs',17);document.documentElement.style.setProperty('--fs',fs+'px');
     app.innerHTML=head(plan?'#plan-'+plan:'#book-'+b,`${name} ${c}${name==='시편'?'편':'장'}`,`<a href="javascript:void 0" id="fsm" style="text-decoration:none">가-</a> · <a href="javascript:void 0" id="fsp" style="text-decoration:none">가+</a>`)+`<main>
       ${hasPic(b,c)?'<a class="li" href="#pic-'+b+'-'+c+'">'+ico('pic')+'<div class="tx"><b>그림 장면으로 보기</b><span>장면별 그림과 세 줄 요약</span></div><span class="chev">›</span></a>':''}
-      <div class="verse">${V.map((t,i)=>`<p><sup>${i+1}</sup>${esc(t)}</p>`).join('')}</div>
-      <div class="foot">개역한글판 · 대한성서공회</div>
+      ${ez?`<div class="rvbar"><span class="seg"><button data-m="krv" class="${mode==='krv'?'on':''}">개역한글</button><button data-m="easy" class="${mode==='easy'?'on':''}">쉬운말씀</button></span><button class="tg ${allN?'on':''}" id="rvn">해석 모두 보기</button><button class="tg ${col?'on':''}" id="rvc">말씀 색</button></div>
+      ${col?`<div class="legend">${Object.keys(SPK).filter(w=>ez.some(x=>(x.s||[]).some(q=>q[0]===w))).map(w=>`<span><i style="background:${SPC[w]}"></i>${SPK[w]}</span>`).join('')}<span>· 절을 누르면 해석</span></div>`:'<div class="legend"><span>절을 누르면 해석</span></div>'}`:''}
+      <div class="verse ${col?'':'nocolor'}">${V.map((t,i)=>{const x=ez&&ez[i];const body=x?(mode==='easy'?paint(x.e,x.es):paint(t,x.s)):esc(t);return `<p class="vv ${x&&allN?'open':''}" data-i="${i}"><sup>${i+1}</sup>${body}</p>${x?`<div class="vnote" ${allN?'':'hidden'}><b>해석</b>${esc(x.n)}</div>`:''}`}).join('')}</div>
+      <div class="foot">${mode==='easy'?'쉬운말씀 · 그림말씀이 개역한글을 쉬운 말로 풀어 쓴 글이에요 (공식 번역 아님)':'개역한글판 · 대한성서공회'}</div>
       ${plan?`<button class="btn ${myPlans()[plan]&&(myPlans()[plan].done||[]).includes(day)?'okd':'pri'}" id="pdone">${nextHref?'다음 읽기 전에 표시만':'오늘 분량 다 읽음'}</button>`:''}
       <div class="row">${nextHref?`<a class="btn ${plan?'sec':'pri'}" href="${nextHref}">${nextLbl}</a>`:''}<a class="btn sec" href="#journal-${TODAY()}-${b}-${c}">묵상 기록</a><a class="btn sec" href="#copy-${b}-${c}">필사</a></div></main>`;
-    $('#fsm').onclick=()=>{st.set('fs',Math.max(14,fs-1));read(b,c,plan,day)};$('#fsp').onclick=()=>{st.set('fs',Math.min(24,fs+1));read(b,c,plan,day)};
+    $('#fsm').onclick=()=>{st.set('fs',Math.max(14,fs-1));read(b,c,plan,day)};
+    app.querySelectorAll('.seg button').forEach(x=>x.onclick=()=>{st.set('rvmode',x.dataset.m);read(b,c,plan,day)});
+    const rn=$('#rvn');if(rn)rn.onclick=()=>{st.set('rvnotes',allN?0:1);read(b,c,plan,day)};const rc=$('#rvc');if(rc)rc.onclick=()=>{st.set('rvcolor',col?0:1);read(b,c,plan,day)};
+    if(ez)app.querySelectorAll('.verse .vv').forEach(p=>p.onclick=()=>{const n=p.nextElementSibling;if(!n||!n.classList.contains('vnote'))return;n.hidden=!n.hidden;p.classList.toggle('open',!n.hidden)});$('#fsp').onclick=()=>{st.set('fs',Math.min(24,fs+1));read(b,c,plan,day)};
     const pd=$('#pdone');if(pd)pd.onclick=()=>{const s=myPlans()[plan];if(!s)return;if(!(s.done||[]).includes(day))togglePlanDay(plan,day);pd.className='btn okd';pd.textContent='읽었어요 ✓'}})}
 
 /* ----- 프로젝트 ----- */
@@ -521,7 +544,7 @@ function route(){window.scrollTo(0,0);const h=(location.hash||'#today').slice(1)
   else ({today,books,projects,plans,journal:journalHome,memory,copyhome:copyHome,prayer,records}[h]||today)()}
 addEventListener('hashchange',route);PICREADY.then(route);
 /* 새 판 자동 반영: 폰 브라우저가 옛 화면을 10분씩 잡아 두는 것 막기 */
-const APPV='202612030720';fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==APPV){const k='gm_rl_'+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+t+location.hash)}}).catch(()=>{});
+const APPV='202612071900';fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==APPV){const k='gm_rl_'+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+t+location.hash)}}).catch(()=>{});
 </script>
 </body>
 </html>
