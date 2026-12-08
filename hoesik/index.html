@@ -190,10 +190,14 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.par
 
 /* ---------------- 소리 (WebAudio 합성, 파일 없음) ---------------- */
 let AC=null;
-function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();loadSnd()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+/* 2026-12-08 사용자 "효과음 · 배경음 허접 → 고퀄리티": CC0 실제 녹음 (tools/make_sfx.py → assets/sfx, 출처 assets/sfx/CREDITS.md) */
+const SND={},SND_NAMES=['tick','pop','go','ding','buzz','perfect','drum','fanfare','cheers','yeong','cha','whoosh'];
+function loadSnd(){if(!AC||loadSnd.done)return;loadSnd.done=1;SND_NAMES.forEach(n=>fetch('assets/sfx/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>{SND[n]=buf}).catch(()=>{}))}
+function playSnd(n,vol=1){if(!AC||!SND[n])return false;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=SND[n];g.gain.value=vol;s.connect(g).connect(AC.destination);s.start();return true}
 function tone(f,d=.15,type='square',v=.12,when=0){const a=audio();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;const t=a.currentTime+when;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}
 function noise(d=.4,v=.2,when=0){const a=audio();if(!a)return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length);const s=a.createBufferSource(),g=a.createGain();s.buffer=b;g.gain.value=v;s.connect(g).connect(a.destination);s.start(a.currentTime+when)}
-const SFX={
+const SYN={
   tick:()=>tone(1200,.04,'square',.06),
   pop:()=>tone(660,.08,'triangle',.15),
   go:()=>{tone(523,.12);tone(659,.12,'square',.12,.12);tone(784,.3,'square',.14,.24)},
@@ -201,8 +205,10 @@ const SFX={
   buzz:()=>tone(110,.4,'sawtooth',.15),
   drum:(n=14)=>{for(let i=0;i<n;i++)noise(.06,.18,i*.07)},
   fanfare:()=>{[523,659,784,1046,784,1046].forEach((f,i)=>tone(f,i==5?.7:.16,'square',.13,i*.15));noise(1.2,.12,.8)},
-  cheers:()=>{noise(1.4,.25);[784,988,1175,1568].forEach((f,i)=>tone(f,.35,'triangle',.14,i*.08))}
+  cheers:()=>{noise(1.4,.25);[784,988,1175,1568].forEach((f,i)=>tone(f,.35,'triangle',.14,i*.08))},
+  perfect:()=>tone(1568,.15,'sine',.15),yeong:()=>tone(110,.18,'sine',.3),cha:()=>noise(.08,.3),whoosh:()=>noise(.25,.12)
 };
+const SFX={};SND_NAMES.forEach(n=>{SFX[n]=(...a)=>{if(!audio())return;if(!playSnd(n))SYN[n]&&SYN[n](...a)}});
 
 /* ---------------- 폭죽 ---------------- */
 const fx=$('#fx'),fc=fx.getContext('2d');let parts=[];
@@ -231,7 +237,7 @@ function joinRoom(room,pkey,handlers,client,host){
 }
 
 /* ---------------- 게임 이름 ---------------- */
-const VER='2026-12-08b';   // 빔 화면 · 폰 · MC 가 같은 판인지 확인 (다르면 MC 에 새로고침 안내)
+const VER='2026-12-08c';   // 빔 화면 · 폰 · MC 가 같은 판인지 확인 (다르면 MC 에 새로고침 안내)
 const TITLE='K5 물류파트 송년회';
 const LOGO='assets/amkor_logo_white.png';   // 2026-12-01 사용자가 준 회사 로고 (흰색판 — 어두운 화면용)
 const TAGS=['파레트는 내려놓고 잔은 들고','건배사는 짧게, 박수는 길게','오늘 마신 술은 연봉에 반영되지 않습니다','1차는 필수, 2차는 자율, 3차는 전설','노래방 마이크는 한 사람당 한 곡만','내일 아침 숙취는 각자의 몫','오늘만큼은 잔 비우기가 업무입니다','고기는 막내 말고 다 같이 굽기'];
@@ -253,12 +259,14 @@ const OX_QS=[['문어의 심장은 3개다','O','아가미 심장 2개 + 몸 심
  ['지구에서 태양까지 빛이 닿는 데 약 8분 걸린다','O','약 8분 20초'],['카멜레온은 온도나 기분에 따라서도 색이 바뀐다','O','숨을 때만 바꾸는 게 아니에요'],['사람은 뇌의 10%만 쓴다','X','뇌 대부분을 골고루 써요']];
 const OX_SEC=10;
 /* 2026-12-08 사용자 "1259 추가": 달리기 경주 · 줄다리기 · 초성 퀴즈 · 가위바위보 토너먼트 */
-const RACE_N=8,RACE_TAPS=70,RACE_MAX=30000,TUG_MAX=25000,RPS_SEC=5,CHO_SEC=20;
+const RACE_N=8,RACE_TAPS=70,RACE_MAX=30000,TUG_MAX=25000,TUG_BEAT=1500,TUG_BEATS=24,TUG_K=.11,RPS_SEC=5,CHO_SEC=20;
 const RPS=['✌️','✊','✋'],RPSN=['가위','바위','보'];
 const CHO_QS=[['숙성회','오늘 회식 메뉴'],['건배사','잔 들기 전에 하는 말'],['물류파트','우리 팀'],['송년회','오늘 모임'],['상품권','오늘의 상품'],['파레트','물류의 기본 받침'],['지게차','창고의 자동차'],['택배','문 앞에 두고 가요'],
  ['노래방','2차 단골'],['삼겹살','회식 단골 메뉴'],['소맥','소주 + 맥주'],['야근','퇴근 시간이 지나도…'],['월급날','한 달에 한 번 기다리는 날'],['연차','쉬고 싶을 때 쓰는 것'],['점심시간','하루 중 제일 맛있는 시간'],['퇴근','제일 기다리는 순간'],
  ['크리스마스','12월 25일'],['눈사람','겨울에 만드는 것'],['붕어빵','겨울 길거리 간식'],['떡국','설날 아침에 먹는 것'],['해돋이','새해 첫날 아침'],['아이스아메리카노','얼어 죽어도'],['치킨','1인 1닭'],['반도체','우리 회사가 만드는 것'],
  ['바코드','스캐너로 찍는 것'],['재고조사','창고 숫자 맞추기'],['안전모','현장 필수 모자'],['출근','아침마다 하는 것'],['라면','야식 1위'],['회전초밥','접시가 돌아가요']];
+/* 영 = go + k·1500ms, 차 = 영 + 750ms. 차에 가까울수록 점수: ±90ms 3 · ±180ms 2 · ±300ms 1 */
+function tugJudge(ts,go){const k=Math.round((ts-go-TUG_BEAT/2)/TUG_BEAT),d=ts-(go+TUG_BEAT/2+k*TUG_BEAT),a=Math.abs(d);return {k,d,q:a<=90?3:a<=180?2:a<=300?1:0,yeong:a>TUG_BEAT/4}}
 function chosung(w){const C='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';return [...w].map(ch=>{const c=ch.charCodeAt(0)-0xAC00;return c>=0&&c<11172?C[Math.floor(c/588)]:ch}).join('')}
 const choNorm=t=>String(t||'').replace(/\s+/g,'').toLowerCase();
 const choHash=t=>{let h=5381;for(const ch of choNorm(t))h=((h*33)^ch.charCodeAt(0))>>>0;return h.toString(36)};
@@ -456,7 +464,7 @@ function SCREEN(){
     ready:()=>{bcast();setInterval(bcast,5000)}
   },null,true);
   function pub(){ // 폰 · MC 에 보내는 상태 (작게)
-    const g=S[S.phase]||{};const o={ver:VER,seq:++S.seq,room,phase:S.phase,names:S.names,winners:S.winners.map(w=>w.pid),online:Object.keys(online).length,total:Object.keys(S.names).length,excl:S.excl,gift:S.gift};if(wantF.size)o.wf=[...wantF].slice(0,8);
+    const g=S[S.phase]||{};const o={ver:VER,seq:++S.seq,room,phase:S.phase,names:S.names,winners:S.winners.map(w=>w.pid),online:Object.keys(online).length,total:Object.keys(S.names).length,excl:S.excl,gift:S.gift,bgm:S.bgm!==false,now:Date.now()};if(wantF.size)o.wf=[...wantF].slice(0,8);
     if(S.phase==='cheers')o.g={total:S.cheers.total,target:S.cheers.target,done:S.cheers.done,rid:S.cheers.rid};
     if(S.phase==='aging')o.g={sub:S.aging.sub,rid:S.aging.rid,round:S.aging.round,n:Object.keys(S.aging.res).length,res:S.aging.sub==='result'?rankOf(S.aging.res,v=>Math.abs(v-7000)):null};
     if(S.phase==='sushi')o.g={sub:S.sushi.sub,rid:S.sushi.rid,round:S.sushi.round,seed:S.sushi.seed,speed:S.sushi.speed,n:Object.keys(S.sushi.res).length,res:S.sushi.sub==='result'?rankOf(S.sushi.res,v=>v==null?1e9:Math.abs(v)):null};
@@ -468,7 +476,7 @@ function SCREEN(){
     if(S.phase==='bid'){const g=S.bid;o.g={sub:g.sub,rid:g.rid,max:g.max,n:Object.keys(g.bids).length,res:g.sub==='reveal'?g.res:null}}
     if(S.phase==='price'){const g=S.price;const rolling=!!g.rollAt&&Date.now()-g.rollAt<ROLL_MS;o.g={sub:g.sub,rid:g.rid,rolling,item:rolling?-1:g.item,it:rolling?null:(ITEMS[g.item]||ITEMS[0]),n:Object.keys(g.res).length,set:g.price!=null,price:g.sub==='result'?g.price:null,base:g.sub==='result'?g.base:null,adj:g.sub==='result'?g.adj:null,res:g.sub==='result'?priceRank():null}}
     if(S.phase==='race'){const g=S.race;o.g={sub:g.sub,rid:g.rid,cur:g.cur,i:g.hi,hn:g.heats.length,run:raceRunners(),heats:g.heats,order:g.sub==='done'?raceOrder():null}}
-    if(S.phase==='tug'){const g=S.tug;o.g={sub:g.sub,rid:g.rid,team:g.team,win:g.win}}
+    if(S.phase==='tug'){const g=S.tug;o.g={sub:g.sub,rid:g.rid,team:g.team,win:g.win,go:g.go||0,beat:TUG_BEAT,n:TUG_BEATS}}
     if(S.phase==='rps'){const g=S.rps;o.g={sub:g.sub,rid:g.rid,alive:Object.keys(g.alive),hand:g.sub==='reveal'||g.sub==='end'?g.hand:null,round:g.round,revived:!!g.revived,outN:(g.out||[]).length,n:Object.keys(g.pick).length,left:g.sub==='pick'?Math.max(0,RPS_SEC*1000-(Date.now()-g.at)):0}}
     if(S.phase==='cho'){const g=S.cho,q=g.i>=0?g.qs[g.order[g.i]]:null;o.g={sub:g.sub,rid:g.rid,i:g.i,total:g.order.length||g.qs.length,cho:q?chosung(q[0]):'',hint:q?q[1]:'',h:g.sub==='q'&&q?choHash(q[0]):null,ans:g.sub!=='q'&&q?q[0]:null,n:Object.keys(g.ok).length,score:g.sub==='final'?rankOf(g.score,v=>-v).slice(0,60):null,left:g.sub==='q'?Math.max(0,CHO_SEC*1000-(Date.now()-g.at)):0}}
     if(S.last)o.last=S.last;
@@ -491,7 +499,9 @@ function SCREEN(){
     if(p.k==='price'&&S.phase==='price'&&S.price.sub==='guess'&&p.rid===S.price.rid){const v=Math.max(0,Math.min(1e11,Math.round(+p.v||0)));const first=!S.price.res[p.pid];S.price.res[p.pid]={v,t:Date.now()};if(first)SFX.pop();drawLive();throttleB()}
     if(p.k==='run'&&S.phase==='race'&&S.race.sub==='run'&&p.rid===S.race.rid){const g=S.race;if(!raceRunners().includes(p.pid)||g.fin.includes(p.pid))return;g.pos[p.pid]=Math.min(RACE_TAPS,(g.pos[p.pid]||0)+Math.min(20,p.n|0));
       if(g.pos[p.pid]>=RACE_TAPS){g.fin.push(p.pid);g.ft[p.pid]=Date.now()-g.go;SFX.pop()}if(g.fin.length>=raceRunners().length){raceEnd();return}if(crowd&&crowd.mounted)crowd.relayout();throttleB()}
-    if(p.k==='pull'&&S.phase==='tug'&&S.tug.sub==='pull'&&p.rid===S.tug.rid){const g=S.tug;if(g.team[p.pid]==null){const n=[0,0];Object.values(g.team).forEach(t=>n[t]++);g.team[p.pid]=n[0]<=n[1]?0:1}const n=Math.min(30,p.n|0);g.w[g.team[p.pid]]+=n;g.tap[p.pid]=(g.tap[p.pid]||0)+n;return}
+    if(p.k==='pull'&&S.phase==='tug'&&S.tug.sub==='pull'&&p.rid===S.tug.rid){const g=S.tug;if(g.team[p.pid]==null){const n=[0,0];Object.values(g.team).forEach(t=>n[t]++);g.team[p.pid]=n[0]<=n[1]?0:1}
+      const b=p.b|0,q=Math.max(0,Math.min(3,p.q|0));if(b<=g.ev||b>g.ev+3||b>=TUG_BEATS)return;const got=g.got[b]=g.got[b]||{};if(got[p.pid])return;got[p.pid]=1;
+      const bq=g.bq[b]=g.bq[b]||[0,0];bq[g.team[p.pid]]+=q;g.tap[p.pid]=(g.tap[p.pid]||0)+q;return}
     if(p.k==='rps'&&S.phase==='rps'&&S.rps.sub==='pick'&&p.rid===S.rps.rid&&S.rps.alive[p.pid]){const c=p.c|0;if(c>=0&&c<=2){if(S.rps.pick[p.pid]==null)SFX.pop();S.rps.pick[p.pid]=c;drawLive();throttleB()}}
     if(p.k==='cho'&&S.phase==='cho'&&S.cho.sub==='q'&&p.rid===S.cho.rid&&S.cho.ok[p.pid]==null){const g=S.cho,q=g.qs[g.order[g.i]];const ms=Date.now()-g.at;if(q&&ms<=CHO_SEC*1000+600&&choNorm(p.t)===choNorm(q[0])){g.ok[p.pid]=ms;SFX.pop();drawLive();throttleB()}}
     if(p.k==='ttl'&&S.phase==='ttl'&&S.ttl.sub==='q'&&p.rid===S.ttl.rid&&!S.ttl.ans[p.pid]){const ms=Date.now()-S.ttl.at;if(ms>15500)return;S.ttl.ans[p.pid]={c:p.c|0,ms};SFX.pop();drawLive();throttleB()}
@@ -532,7 +542,7 @@ function SCREEN(){
       if(c==='next'&&g.cur==='heat'&&g.sub!=='count'&&g.sub!=='run'){if(g.hi<g.heats.length-1)g.hi++;else{const f=[];g.heats.forEach((h,i)=>{const o=g.res[i]||h;if(o[0])f.push(o[0])});if(f.length<4)g.heats.forEach((h,i)=>{const o=g.res[i]||h;if(o[1]&&f.length<RACE_N)f.push(o[1])});g.final=f.slice(0,RACE_N);g.cur='final'}g.sub='ready';g.pos={};g.fin=[]}}
     if(S.phase==='tug'){const g=S.tug;
       if(c==='start'&&g.sub!=='count'&&g.sub!=='pull'){Object.assign(g,{sub:'count',pos:0,tap:{},w:[0,0],r:[0,0],win:null,rid:rid(5),at:Date.now()});const r=g.rid;SFX.ding();
-        setTimeout(()=>{const G=S.tug;if(S.phase!=='tug'||G.rid!==r||G.sub!=='count')return;G.sub='pull';G.go=Date.now();SFX.go();clearInterval(tugT);tugT=setInterval(tugTick,200);save();draw();bcast()},3000)}
+        setTimeout(()=>{const G=S.tug;if(S.phase!=='tug'||G.rid!==r||G.sub!=='count')return;G.sub='pull';G.go=Date.now();G.ev=-1;G.bq={};G.got={};G.last=null;clearInterval(tugT);tugT=setInterval(tugTick,100);save();draw();bcast()},3000)}
       if(c==='shuffle'&&g.sub!=='count'&&g.sub!=='pull'){g.team=tugTeams();g.sub='ready';g.win=null;g.pos=0}}
     if(S.phase==='rps'){const g=S.rps;
       if(c==='start'&&g.sub!=='pick'&&g.sub!=='end'){g.sub='pick';g.pick={};g.rid=rid(5);g.at=Date.now();g.round++;g.out=[];g.hand=null;const r=g.rid;SFX.go();setTimeout(()=>{if(S.phase==='rps'&&S.rps.rid===r)rpsReveal()},RPS_SEC*1000+300)}
@@ -572,6 +582,7 @@ function SCREEN(){
     if(c==='rename'&&a&&a.pid){S.names[a.pid]=uniqueName(a.pid,a.name)}
     if(c==='reset'){localStorage.removeItem(KEY);location.reload();return}
     if(c==='sound'){SFX.fanfare()}
+    if(c==='bgm'){S.bgm=!!a}
     save();draw();bcast()}
   /* ---- 달리기 경주 ---- */
   function raceNew(){let ps=Object.keys(S.names).filter(p=>online[p]);if(!ps.length)ps=Object.keys(S.names);ps=shuf(ps);const k=Math.max(1,Math.ceil(ps.length/RACE_N));const heats=Array.from({length:k},()=>[]);ps.forEach((p,i)=>heats[i%k].push(p));
@@ -583,10 +594,12 @@ function SCREEN(){
   function tugTeams(){const ps=shuf(Object.keys(S.names));const t={};[...ps.filter(p=>online[p]),...ps.filter(p=>!online[p])].forEach((p,i)=>t[p]=i%2);return t}
   let tugT=null,ropeG=null;
   function tugTick(){const g=S.tug;if(S.phase!=='tug'||g.sub!=='pull'){clearInterval(tugT);tugT=null;return}
-    const n=[0,0];for(const [p,t] of Object.entries(g.team))if(online[p]&&S.names[p])n[t]++;
-    for(const t of [0,1]){g.r[t]=g.r[t]*.7+(g.w[t]/Math.max(1,n[t]))*.3;g.w[t]=0}
-    g.pos=Math.max(-1,Math.min(1,g.pos+(g.r[1]-g.r[0])*.07));
-    if(Math.abs(g.pos)>=1||Date.now()-g.go>TUG_MAX){g.sub='done';g.win=g.pos>0?1:g.pos<0?0:(Math.random()<.5?0:1);clearInterval(tugT);tugT=null;SFX.fanfare();confetti(300);save();draw();bcast();return}
+    const n=[0,0];for(const [p,t] of Object.entries(g.team))if((online[p]||!Object.keys(online).length)&&S.names[p])n[t]++;
+    const due=Math.floor((Date.now()-g.go-TUG_BEAT/2-650)/TUG_BEAT);   // 차 뒤 0.65초가 지난 박자는 채점
+    while(g.ev<due&&g.ev<TUG_BEATS-1){g.ev++;const b=g.bq[g.ev]||[0,0];const avg=[b[0]/Math.max(1,n[0]),b[1]/Math.max(1,n[1])];
+      g.pos=Math.max(-1,Math.min(1,g.pos+(avg[1]-avg[0])*TUG_K));g.last={b:g.ev,sync:[Math.round(avg[0]/3*100),Math.round(avg[1]/3*100)]};delete g.bq[g.ev];delete g.got[g.ev];
+      const e=$('#tugsync');if(e)e.innerHTML=`<b style="color:#7dbbff">청팀 싱크 ${g.last.sync[0]}%</b> &nbsp;·&nbsp; <b style="color:#ff9a9a">홍팀 싱크 ${g.last.sync[1]}%</b> &nbsp;<span style="color:#999">${g.ev+1}/${TUG_BEATS}</span>`}
+    if(Math.abs(g.pos)>=1||g.ev>=TUG_BEATS-1){g.sub='done';g.win=g.pos>0?1:g.pos<0?0:(Math.random()<.5?0:1);clearInterval(tugT);tugT=null;SFX.fanfare();confetti(300);save();draw();bcast();return}
     if(crowd&&crowd.mounted)crowd.relayout();const b=$('#tugbar');if(b)b.style.left=(50+g.pos*50)+'%'}
   /* ---- 가위바위보 ---- */
   function rpsReveal(){const g=S.rps;if(g.sub!=='pick')return;g.hand=Math.random()*3|0;const al=Object.keys(g.alive);const win=al.filter(p=>g.pick[p]!=null&&(g.pick[p]-g.hand+3)%3===1);
@@ -640,9 +653,17 @@ function SCREEN(){
     return {list:crowdList}}
   function crowdFor(){if(!CROWD_PH[S.phase])return;getCrowd().then(c=>{const b=$('#crowdbox');if(!c||!b||!CROWD_PH[S.phase])return;b.classList.add('c3d');b.querySelectorAll('.nm').forEach(e=>e.remove());
     ropeG=null;const L=sceneFor(S.phase);c.mount(b);c.props(L.props||null);c.setLayout(L.layout||null);c.onFrame(L.frame||null);c.sync(L.list())})}
+  function tugCue(){const el=$('#tugcue');let lastHalf=-1;const loop=()=>{if(!el||!el.isConnected||S.phase!=='tug'||S.tug.sub!=='pull'){if(el)el.style.opacity=0;return}
+      const t=Date.now()-S.tug.go,half=Math.floor(t/(TUG_BEAT/2)),ph=(t%(TUG_BEAT/2))/(TUG_BEAT/2),cha=half%2===1;
+      if(half!==lastHalf&&half<TUG_BEATS*2){lastHalf=half;el.textContent=cha?'차!':'영!';el.style.color=cha?'#ffd23f':'#ffffff';SFX[cha?'cha':'yeong']();if(cha&&crowd&&crowd.mounted)crowd.relayout()}
+      el.style.opacity=half<TUG_BEATS*2?String(Math.max(.15,1-ph*.9)):'0';el.style.transform=`scale(${cha?1.25-ph*.35:1-ph*.15})`;anim2=requestAnimationFrame(loop)};loop()}
   function cdAnim(at,word){const el=$('#cd');if(!el)return;const loop=()=>{if(!el.isConnected)return;const t=Date.now()-at;el.textContent=t<3000?String(3-Math.floor(t/1000)):t<3900?word:'';el.style.transform=`scale(${1+((t%1000)/1000)*.25})`;if(t<3900)anim=requestAnimationFrame(loop)};loop()}
   function barAnim(id,at,ms){const el=$('#'+id);const loop=()=>{const left=Math.max(0,ms-(Date.now()-at));if(el)el.style.width=(left/ms*100)+'%';if(left>0&&el&&el.isConnected)anim=requestAnimationFrame(loop)};loop()}
   let anim2=null;
+  /* 배경음: CC0 'Funky House' (Of Far Different Nature) — 대기실 · 추첨에서만, MC 가 끄고 켤 수 있음 */
+  const BGM=new Audio('assets/bgm/lobby.mp3');BGM.loop=true;BGM.volume=0;let bgmFade=null;
+  function bgmUpdate(){const want=sound&&S.bgm!==false&&(S.phase==='lobby'||S.phase==='slot');const target=want?.32:0;
+    if(want&&BGM.paused)BGM.play().catch(()=>{});clearInterval(bgmFade);bgmFade=setInterval(()=>{const v=BGM.volume+(target>BGM.volume?.02:-.02);if(Math.abs(target-BGM.volume)<=.021){BGM.volume=target;clearInterval(bgmFade);if(!target)BGM.pause()}else BGM.volume=Math.max(0,Math.min(1,v))},60)}
   function rpsSpin(){const el=$('#rpshand');let i=0;const loop=()=>{if(!el||!el.isConnected||S.rps.sub!=='pick')return;el.textContent=RPS[(i++/5|0)%3];anim2=requestAnimationFrame(loop)};loop()}
 
   function hud(){return `<div class="hud">접속 <b>${Object.keys(online).length}</b> / ${Object.keys(S.names).length}명</div>`}
@@ -743,8 +764,8 @@ function SCREEN(){
       h+=`<div class="tag bh">💪 줄다리기</div>
       <div class="bh" style="position:absolute;left:3vw;top:13vh;font-size:6vh;color:#7dbbff">🔵 청팀 ${n[0]}명</div><div class="bh" style="position:absolute;right:3vw;top:13vh;font-size:6vh;color:#ff9a9a">홍팀 ${n[1]}명 🔴</div>
       <div style="position:absolute;left:32vw;right:32vw;top:15vh;height:3vh;border-radius:2vh;background:linear-gradient(90deg,#2f80ed 50%,#e5484d 50%)"><div id="tugbar" style="position:absolute;top:-1.2vh;width:1.2vh;height:5.4vh;background:#ffd23f;border-radius:1vh;left:${50+(g.pos||0)*50}%;transform:translateX(-50%);transition:left .2s;box-shadow:0 0 2vh #ffd23f"></div></div>
-      <div class="sub" style="position:absolute;left:0;right:0;top:20vh;text-align:center;font-size:4.6vh">${g.sub==='done'?`<b class="bh" style="font-size:6.5vh;color:${g.win?'#ff9a9a':'#7dbbff'}">${g.win?'🔴 홍팀':'🔵 청팀'} 승리! 🎉</b>`:g.sub==='pull'?'폰의 <b style="color:#fff">당겨!</b>를 마구 누르세요 — 노란 깃발을 우리 쪽 선까지!':'MC가 시작을 누르면 3초 뒤 시작 · 인원이 달라도 1인당 힘으로 계산해요'}</div>
-      <div class="names" id="crowdbox" style="left:1vw;right:1vw;top:28vh;bottom:1vh"></div><div class="center bh" id="cd" style="font-size:28vh;color:var(--gold);pointer-events:none;text-shadow:0 1vh 4vh #000"></div>${hud()}`}
+      <div class="sub" style="position:absolute;left:0;right:0;top:20vh;text-align:center;font-size:4.6vh">${g.sub==='done'?`<b class="bh" style="font-size:6.5vh;color:${g.win?'#ff9a9a':'#7dbbff'}">${g.win?'🔴 홍팀':'🔵 청팀'} 승리! 🎉</b>`:g.sub==='pull'?'<span id="tugsync">큰 화면에 <b style="color:#fff">차!</b>가 뜨는 순간 다 같이 폰을 누르세요 — 정확하게 함께 누를수록 세게 당겨요</span>':'MC가 시작하면 「영!」 「차!」가 번갈아 나와요 · <b style="color:#fff">차!</b>에 맞춰 팀이 다 같이 누르기 · 인원이 달라도 공평하게 계산'}</div>
+      <div class="names" id="crowdbox" style="left:1vw;right:1vw;top:28vh;bottom:1vh"></div><div class="center bh" id="tugcue" style="top:-8vh;font-size:15vh;pointer-events:none;text-shadow:0 1vh 4vh #000,0 0 6vh rgba(0,0,0,.6);opacity:0"></div><div class="center bh" id="cd" style="font-size:28vh;color:var(--gold);pointer-events:none;text-shadow:0 1vh 4vh #000"></div>${hud()}`}
     else if(ph==='rps'){const g=S.rps,al=Object.keys(g.alive),shown=g.hand!=null&&(g.sub==='reveal'||g.sub==='end');
       h+=`<div class="tag bh">✊ 가위바위보 ${g.round?`<span class="sub" style="font-size:4vh">${g.round}판째</span>`:''}</div>${g.sub==='pick'?'<div class="timer" id="rpstimer" style="width:100%"></div>':''}
       <div style="position:absolute;left:2vw;top:14vh;width:50vh;bottom:3vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
@@ -769,7 +790,8 @@ function SCREEN(){
     h+='</div>';
     if(!sound&&ph!=='setup')h+=`<div class="overlay" id="snd"><div class="bh" style="font-size:12vh">화면을 한 번 눌러 주세요</div><div class="sub" style="margin-top:2vh">효과음을 켜요</div></div>`;
     app.innerHTML=h;
-    const sn=$('#snd');if(sn)sn.onclick=()=>{sound=true;audio();SFX.ding();sn.remove()};
+    const sn=$('#snd');if(sn)sn.onclick=()=>{sound=true;audio();SFX.ding();sn.remove();bgmUpdate()};
+    bgmUpdate();
     if(ph==='aging'&&S.aging.sub==='play')ageAnim();
     if(ph==='sushi'&&S.sushi.sub==='play')sushiAnim();
     if(ph==='slot')slotDraw();
@@ -780,7 +802,8 @@ function SCREEN(){
     if(ph==='price'&&S.price.rollAt&&Date.now()-S.price.rollAt<ROLL_MS)priceRoll();
     if(anim2){cancelAnimationFrame(anim2);anim2=null}
     if(ph==='race'&&(S.race.sub==='count'||S.race.sub==='run'&&Date.now()-S.race.go<900))cdAnim(S.race.at,'출발!');
-    if(ph==='tug'&&(S.tug.sub==='count'||S.tug.sub==='pull'&&Date.now()-S.tug.go<900))cdAnim(S.tug.at,'당겨!');
+    if(ph==='tug'&&S.tug.sub==='count')cdAnim(S.tug.at,'');
+    if(ph==='tug'&&S.tug.sub==='pull')tugCue();
     if(ph==='rps'&&S.rps.sub==='pick'){barAnim('rpstimer',S.rps.at,RPS_SEC*1000);rpsSpin()}
     if(ph==='cho'&&S.cho.sub==='q')barAnim('chotimer',S.cho.at,CHO_SEC*1000);
     crowdFor();
@@ -864,7 +887,7 @@ function PLAYER(){
   let name=ls.get('hs_name_'+room,'');let st=null,joined=!!name;let local={};
   let myFace=ls.get('hs_face_'+room,null);   // 'p0'~'p4' 또는 사진(160px) — 이 폰에만
   function sendFace(){if(myFace){R.send('face',{pid,f:myFace});local.fs=Date.now()}}
-  const R=joinRoom(room,pid,{bc:{st:p=>{if(st&&p.seq<st.seq&&p.seq>3)return;const prev=st;st=p;onState(prev)}},ready:()=>{if(joined){hello();sendFace()}R.send('need',{})}});
+  const R=joinRoom(room,pid,{bc:{st:p=>{if(p.now){(local.offs=local.offs||[]).push(p.now-Date.now());if(local.offs.length>15)local.offs.shift();local.off=Math.max(...local.offs)}if(st&&p.seq<st.seq&&p.seq>3)return;const prev=st;st=p;onState(prev)}},ready:()=>{if(joined){hello();sendFace()}R.send('need',{})}});
   function hello(){R.send('hello',{pid,name})}
   setInterval(()=>{if(joined&&!document.hidden)R.send('hb',{pid,name,fh:myFace?1:0})},15000);
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
@@ -924,10 +947,18 @@ function PLAYER(){
       if(!me){app.innerHTML=`<div class="ph">${top()}<h1 class="bh">🏃 달리기 경주</h1><p>${g.cur==='final'?'지금은 결승전! 큰 화면으로 응원해요':`지금 ${g.i+1}조가 달려요`}${g.cur==='heat'&&mh>=0?`<br>내 조: <b style="color:var(--gold)">${mh+1}조</b>${mh<g.i?' (끝났어요)':''}`:''}</p></div>`;return}
       if(g.sub!=='run'){app.innerHTML=`<div class="ph">${top()}<h1 class="bh">🏃 내 차례!</h1><p>${g.sub==='count'?'곧 출발! 준비…':'MC가 출발을 누르면 3초 뒤 시작'}<br>시작하면 <b style="color:#fff">달려!</b> 버튼을 마구 누르세요</p></div>`;return}
       const take=tapBtn('달려!<small>🏃💨</small>','마구 눌러서 달려요!');clearInterval(local.ri);local.ri=setInterval(()=>{const k=take();if(k>0&&st.phase==='race')R.send('act',{pid,k:'run',n:Math.min(20,k),rid:g.rid})},250);return}
+    if(ph!=='tug'){cancelAnimationFrame(local.tr);clearInterval(local.ti)}
     if(ph==='tug'){const t=(g.team||{})[pid],tn=t===1?'🔴 홍팀':t===0?'🔵 청팀':'',tc=t===1?'#e5484d':'#2f80ed';
       if(g.sub==='done'){const w=g.win===t;app.innerHTML=`<div class="ph">${top()}<h1 class="bh">${t==null?'줄다리기 끝':w?'🎉 승리!':'아쉽게 패배'}</h1><p>${tn} · 승리 ${g.win?'🔴 홍팀':'🔵 청팀'}</p></div>`;if(w){SFX.fanfare();confetti(200)}return}
       if(g.sub!=='pull'){app.innerHTML=`<div class="ph" style="background:linear-gradient(180deg,${tc}55,#0c0c0e)">${top()}<h1 class="bh" style="color:#fff">${tn?'나는 '+tn+'!':'💪 줄다리기'}</h1><p>${g.sub==='count'?'곧 시작! 준비…':'MC가 시작하면 <b style="color:#fff">당겨!</b>를 마구 눌러요'}<br>큰 화면 노란 깃발을 우리 쪽 선까지!</p></div>`;return}
-      const take=tapBtn('당겨!<small>'+(tn||'💪')+'</small>','마구 눌러서 당겨요!',tc);clearInterval(local.ti);local.ti=setInterval(()=>{const k=take();if(k>0&&st.phase==='tug')R.send('act',{pid,k:'pull',n:Math.min(30,k),rid:g.rid})},1000);return}
+      app.innerHTML=`<div class="ph" style="background:linear-gradient(180deg,${tc}55,#0c0c0e)">${top()}<div class="bh" id="pcue" style="font-size:22vw;height:26vw;line-height:26vw;color:#fff">영!</div><button class="huge bh" id="tap" style="margin-top:4vw">차!<small>${tn}</small></button><p id="pfb" class="bh" style="font-size:7vw;min-height:9vw;color:#fff"></p><p style="font-size:3.6vw">「차!」 순간에 한 번만 · 영에는 참기</p></div>`;
+      const B=$('#tap'),cue=$('#pcue'),fb=$('#pfb'),best={},sent={},go=g.go,rid0=g.rid;const sn=()=>Date.now()+(local.off||0);
+      const hit=e=>{e.preventDefault();const j=tugJudge(sn(),go);if(j.k<0||j.k>=(g.n||24))return;B.classList.add('hold');setTimeout(()=>B.classList.remove('hold'),70);
+        if(best[j.k]!=null)return;best[j.k]=j.yeong?0:j.q;
+        fb.textContent=j.yeong?'영에는 참기! 😅':['아쉽!','좋아!','굿!','퍼펙트!! 🔥'][j.q]+(j.q<3&&!j.yeong?(j.d<0?' (빨라요)':' (늦어요)'):'');fb.style.color=j.q===3?'#ffd23f':j.q?'#fff':'#ff9a9a';navigator.vibrate&&navigator.vibrate(j.q===3?[30,30,60]:20)};
+      B.addEventListener('pointerdown',hit);
+      const loop=()=>{if(st.phase!=='tug'||!st.g||st.g.rid!==rid0)return;const t=sn()-go,cha=Math.floor(t/(TUG_BEAT/2))%2===1;cue.textContent=t<0?'…':cha?'차!':'영!';cue.style.color=cha?'#ffd23f':'#fff';local.tr=requestAnimationFrame(loop)};cancelAnimationFrame(local.tr);loop();
+      clearInterval(local.ti);local.ti=setInterval(()=>{const now=sn();for(const k of Object.keys(best)){if(!sent[k]&&now>go+TUG_BEAT/2+k*TUG_BEAT+320){sent[k]=1;R.send('act',{pid,k:'pull',b:+k,q:best[k],rid:rid0})}}},150);return}
     if(ph==='rps'){const alive=(g.alive||[]).includes(pid),mine=local.rRid===g.rid?local.rC:null;
       if(g.sub==='end'){app.innerHTML=`<div class="ph">${top()}<h1 class="bh">${alive?'🏆 최후의 승자!':'가위바위보 끝'}</h1><p>${alive?'끝까지 이겼어요!':'다음엔 꼭 이겨요 😆'}</p></div>`;if(alive){SFX.fanfare();confetti(200)}return}
       if(!alive){app.innerHTML=`<div class="ph">${top()}<h1 class="bh">😢 탈락</h1><p>${g.hand!=null?'큰 화면: '+RPS[g.hand]+' '+RPSN[g.hand]+'<br>':''}이제 구경 모드예요. 큰 화면으로 응원해 주세요!</p></div>`;return}
@@ -1065,7 +1096,7 @@ function MC(){
     if(ph==='cho')h+=`<h2>초성 문제 · 정답 | 힌트</h2><textarea id="cq" oninput="localStorage.setItem('hs_cq_${room}',JSON.stringify(this.value))" placeholder="${esc(CHO_QS.slice(0,4).map(x=>x.join(' | ')).join('\n'))}">${esc(ls.get('hs_cq_'+room,''))}</textarea><button class="wide" onclick="__cmd('choqs',document.getElementById('cq').value);alert('보냈어요 · 처음 문제부터 다시 시작해요')">문제 바꾸기</button>`;
     h+=`<h2>신입 문장 · 이름 | 문장1 | 문장2 | 문장3 | 거짓번호</h2><textarea id="nb" oninput="localStorage.setItem('hs_nb_${room}',JSON.stringify(this.value))" placeholder="${esc(SAMPLE_NEWBIES)}">${esc(ls.get('hs_nb_'+room,''))}</textarea><button class="wide" onclick="localStorage.setItem('hs_nb_${room}',JSON.stringify(document.getElementById('nb').value));__cmd('newbies',document.getElementById('nb').value);alert('보냈어요')">신입 문장 보내기</button>`;
     h+=`<h2>참가자 · 눌러서 내보내기</h2><div class="st" style="font-size:3.6vw">${Object.entries(st.names).map(([p,n])=>`<span onclick="if(confirm('${esc(n)} 내보내기?'))__cmd('kick','${p}')" style="display:inline-block;margin:1vw;padding:1vw 2vw;background:#1b5b8a;border-radius:2vw">${esc(n)}</span>`).join('')}</div>`;
-    h+=`<h2>기타</h2><div class="grid"><button onclick="__cmd('sound')">🔊 소리 시험</button><button class="warn" onclick="if(confirm('전부 처음부터? 이름 · 상품권 기록이 지워져요'))__cmd('reset')">전체 초기화</button></div><p class="st" style="margin-top:3vw;font-size:3.4vw">빔 화면 주소: ${esc(BASE)}?r=screen&room=${esc(room)}<br>빔 화면을 새로 고쳐도 진행 상태는 그대로예요</p><div style="height:20vw"></div></div>`;
+    h+=`<h2>기타</h2><div class="grid"><button onclick="__cmd('sound')">🔊 소리 시험</button><button onclick="__cmd('bgm',${st.bgm===false?1:0})">${st.bgm===false?'🎵 배경음 켜기':'🔇 배경음 끄기'}</button><button class="warn" onclick="if(confirm('전부 처음부터? 이름 · 상품권 기록이 지워져요'))__cmd('reset')">전체 초기화</button></div><p class="st" style="margin-top:3vw;font-size:3.4vw">빔 화면 주소: ${esc(BASE)}?r=screen&room=${esc(room)}<br>빔 화면을 새로 고쳐도 진행 상태는 그대로예요</p><div style="height:20vw"></div></div>`;
     const y=$('.mc')?$('.mc').scrollTop:0;app.innerHTML=h;$('.mc').scrollTop=y;if(window.__pcalc)__pcalc()}
   draw();
 }
@@ -1087,7 +1118,8 @@ function BOTS(){
     let cur=null;
     const R=joinRoom(room,pid,{bc:{st:st=>{const g=st.g||{};cur=st;
       if(st.phase==='race'&&g.sub==='run'&&(g.run||[]).includes(pid)&&!done[g.rid]){done[g.rid]=1;const r=g.rid,sp=.6+Math.random()*.8;const iv=setInterval(()=>{if(!cur||cur.phase!=='race'||!cur.g||cur.g.rid!==r||cur.g.sub!=='run'){clearInterval(iv);return}R.send('act',{pid,k:'run',n:Math.max(1,Math.round((1+Math.random()*2.5)*sp)),rid:r})},300)}
-      if(st.phase==='tug'&&g.sub==='pull'&&!done[g.rid]){done[g.rid]=1;const r=g.rid;const iv=setInterval(()=>{if(!cur||cur.phase!=='tug'||!cur.g||cur.g.rid!==r||cur.g.sub!=='pull'){clearInterval(iv);return}R.send('act',{pid,k:'pull',n:3+(Math.random()*7|0),rid:r})},1000)}
+      if(st.phase==='tug'&&g.sub==='pull'&&!done[g.rid]){done[g.rid]=1;const r=g.rid,skill=Math.random(),off=(st.now||Date.now())-Date.now();let b=0;const iv=setInterval(()=>{if(!cur||cur.phase!=='tug'||!cur.g||cur.g.rid!==r||cur.g.sub!=='pull'){clearInterval(iv);return}
+        const t=Date.now()+off-g.go;while(b<(g.n||24)&&t>TUG_BEAT/2+b*TUG_BEAT+400){if(Math.random()<.9)R.send('act',{pid,k:'pull',b,q:Math.min(3,Math.floor(skill*3+Math.random()*1.6)),rid:r});b++}},300)}
       if(st.phase==='rps'&&g.sub==='pick'&&!done[g.rid]&&(g.alive||[]).includes(pid)){done[g.rid]=1;setTimeout(()=>R.send('act',{pid,k:'rps',c:Math.random()*3|0,rid:g.rid}),400+Math.random()*3500)}
       if(st.phase==='cho'&&g.sub==='q'&&g.h&&!done[g.rid]){done[g.rid]=1;const a=CHO_QS.find(q=>choHash(q[0])===g.h);if(a&&Math.random()<.6)setTimeout(()=>R.send('act',{pid,k:'cho',t:a[0],rid:g.rid}),2000+Math.random()*14000)}
       if(st.phase==='cheers'&&!g.done&&Math.random()<.8)R.send('act',{pid,k:'tap',n:3+(Math.random()*6|0),rid:g.rid});
