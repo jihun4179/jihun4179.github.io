@@ -237,7 +237,7 @@ function joinRoom(room,pkey,handlers,client,host){
 }
 
 /* ---------------- 게임 이름 ---------------- */
-const VER='2026-12-08e';   // 빔 화면 · 폰 · MC 가 같은 판인지 확인 (다르면 MC 에 새로고침 안내)
+const VER='2026-12-08f';   // 빔 화면 · 폰 · MC 가 같은 판인지 확인 (다르면 MC 에 새로고침 안내)
 const TITLE='K5 물류파트 송년회';
 const LOGO='assets/amkor_logo_white.png';   // 2026-12-01 사용자가 준 회사 로고 (흰색판 — 어두운 화면용)
 const TAGS=['파레트는 내려놓고 잔은 들고','건배사는 짧게, 박수는 길게','오늘 마신 술은 연봉에 반영되지 않습니다','1차는 필수, 2차는 자율, 3차는 전설','노래방 마이크는 한 사람당 한 곡만','내일 아침 숙취는 각자의 몫','오늘만큼은 잔 비우기가 업무입니다','고기는 막내 말고 다 같이 굽기'];
@@ -300,9 +300,9 @@ function wonKo(n){n=Math.round(n||0);if(n<=0)return '0원';const u=[[1e8,'억'],
 const MC_PIN='2222';
 const TB_COL=['#e53935','#fb8c00','#e6a100','#7cb342','#2e7d32','#00897b','#039be5','#3949ab','#8e24aa','#d81b60','#795548','#546e7a'];
 const tbColor=n=>TB_COL[(n|0)-1]||'';
-const TB_POS={1:[1,1],2:[2,1],3:[3,1],4:[4,1],5:[5,2],6:[6,2],7:[1,3],8:[2,3],9:[3,3],10:[4,3],11:[5,3],12:[6,3]};
+const TB_POS={1:[1,1],2:[2,1],3:[1,2],4:[2,2],5:[1,3],6:[2,3],7:[3,3],8:[4,3],9:[5,3]};   // 2026-12-08 다시: 1 2 / 3 4 / 5 6 7 8 9
 /* 가게 자리 배치 그대로 그린 작은 지도: sel = 고른 번호, cnt = 번호별 인원, u = 칸 크기 단위(vw · vh) */
-function tbMap(sel,cnt,u,cls){u=u||'vw';const w=cls==='big'?6:11,h=cls==='big'?4.2:8,f=cls==='big'?2.4:4.6;return `<div style="display:grid;grid-template-columns:repeat(6,${w}${u});grid-auto-rows:${h}${u};gap:${w*.12}${u}">${Object.entries(TB_POS).map(([n,[c,r]])=>`<div data-tb="${n}" style="grid-column:${c};grid-row:${r};background:${tbColor(n)};border-radius:${w*.15}${u};display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-weight:900;font-size:${f}${u};line-height:1;cursor:pointer;opacity:${sel&&+sel!==+n?.35:1};${+sel===+n?'outline:'+(w*.06)+u+' solid #fff;':''}box-shadow:0 .3${u} .8${u} rgba(0,0,0,.4)">${n}${cnt&&cnt[n]?`<small style="font-size:${f*.55}${u};opacity:.9;margin-top:${f*.1}${u}">${cnt[n]}명</small>`:''}</div>`).join('')}</div>`}   // MC 리모컨 비밀번호 (2026-12-01 사용자)
+function tbMap(sel,cnt,u,cls){u=u||'vw';const w=cls==='big'?6:11,h=cls==='big'?4.2:8,f=cls==='big'?2.4:4.6;return `<div style="display:grid;grid-template-columns:repeat(5,${w}${u});grid-auto-rows:${h}${u};gap:${w*.12}${u}">${Object.entries(TB_POS).map(([n,[c,r]])=>`<div data-tb="${n}" style="grid-column:${c};grid-row:${r};background:${tbColor(n)};border-radius:${w*.15}${u};display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-weight:900;font-size:${f}${u};line-height:1;cursor:pointer;opacity:${sel&&+sel!==+n?.35:1};${+sel===+n?'outline:'+(w*.06)+u+' solid #fff;':''}box-shadow:0 .3${u} .8${u} rgba(0,0,0,.4)">${n}${cnt&&cnt[n]?`<small style="font-size:${f*.55}${u};opacity:.9;margin-top:${f*.1}${u}">${cnt[n]}명</small>`:''}</div>`).join('')}</div>`}   // MC 리모컨 비밀번호 (2026-12-01 사용자)
 const PMASK=k=>{let h=7;for(const c of k)h=(h*31+c.charCodeAt(0))%1000003;return h};
 const SAMPLE_NEWBIES=`김신입 | 고향이 제주도다 | 군대에서 취사병이었다 | 회를 못 먹는다 | 3
 이막내 | MBTI가 ENFP다 | 마라톤 풀코스를 뛰었다 | 쌍둥이 형이 있다 | 2
@@ -459,9 +459,9 @@ function SCREEN(){
   function uniqueName(pid,want){want=(want||'손님').slice(0,10);if(S.names[pid]&&S.names[pid].startsWith(want))return S.names[pid];let n=want,k=2;const taken=new Set(Object.entries(S.names).filter(([p])=>p!==pid).map(([,v])=>v));while(taken.has(n))n=want+(k++);return n}
   const R=joinRoom(room,'screen',{
     bc:{
-      hello:p=>{if(!p.pid||(S.kicked||[]).includes(p.pid))return;const isNew=!S.names[p.pid];if(p.tb>=1&&p.tb<=12){const ch=(S.tables||(S.tables={}))[p.pid]!==(p.tb|0);S.tables[p.pid]=p.tb|0;if(ch&&!isNew&&crowd&&crowd.mounted&&S.phase==='lobby'){crowd.sync(crowdList());drawLegend()}}S.names[p.pid]=uniqueName(p.pid,p.name);touch(p.pid);online[p.pid]=1;save();throttleB();if(S.phase==='lobby'||S.phase==='setup'){if(isNew)lobbyAdd(p.pid);else draw()}},
+      hello:p=>{if(!p.pid||(S.kicked||[]).includes(p.pid))return;const isNew=!S.names[p.pid];if(p.tb>=1&&p.tb<=9){const ch=(S.tables||(S.tables={}))[p.pid]!==(p.tb|0);S.tables[p.pid]=p.tb|0;if(ch&&!isNew&&crowd&&crowd.mounted&&S.phase==='lobby'){crowd.sync(crowdList());drawLegend()}}S.names[p.pid]=uniqueName(p.pid,p.name);touch(p.pid);online[p.pid]=1;save();throttleB();if(S.phase==='lobby'||S.phase==='setup'){if(isNew)lobbyAdd(p.pid);else draw()}},
       face:p=>{if(!p||!p.pid||!okFace(p.f))return;faces[p.pid]=p.f;wantF.delete(p.pid);try{sessionStorage.setItem(FK,JSON.stringify(faces))}catch(e){}if(crowd)crowd.face(p.pid,p.f)},
-      hb:p=>{if(p&&p.pid&&p.fh&&!faces[p.pid])wantF.add(p.pid);if(p&&p.pid&&p.tb>=1&&p.tb<=12&&!(S.tables||{})[p.pid])(S.tables=S.tables||{})[p.pid]=p.tb|0;if(p&&p.pid&&S.names[p.pid]){const was=online[p.pid];touch(p.pid);online[p.pid]=1;if(!was&&(S.phase==='lobby'))draw()}else if(p&&p.pid&&p.name&&!(S.kicked||[]).includes(p.pid)){S.names[p.pid]=uniqueName(p.pid,p.name);touch(p.pid);online[p.pid]=1;save()}},
+      hb:p=>{if(p&&p.pid&&p.fh&&!faces[p.pid])wantF.add(p.pid);if(p&&p.pid&&p.tb>=1&&p.tb<=9&&!(S.tables||{})[p.pid])(S.tables=S.tables||{})[p.pid]=p.tb|0;if(p&&p.pid&&S.names[p.pid]){const was=online[p.pid];touch(p.pid);online[p.pid]=1;if(!was&&(S.phase==='lobby'))draw()}else if(p&&p.pid&&p.name&&!(S.kicked||[]).includes(p.pid)){S.names[p.pid]=uniqueName(p.pid,p.name);touch(p.pid);online[p.pid]=1;save()}},
       act:p=>{if(p&&p.pid)touch(p.pid);onAct(p)},
       cmd:p=>{if(p.k!==S.mk&&p.k!==MC_PIN)return;onCmd(p.c,p.a,p.k)},
       need:()=>throttleB()
@@ -891,7 +891,7 @@ function PLAYER(){
   const room=(Q.get('room')||'').toUpperCase();
   if(!room){app.innerHTML=`<div class="ph"><h1 class="bh">방 코드가 없어요</h1><p>빔 화면의 QR을 다시 찍어 주세요</p></div>`;return}
   const PK='hs_pid'+(Q.get('p')||'');const pid=ls.get(PK,null)||rid(8);ls.set(PK,pid);
-  let name=ls.get('hs_name_'+room,'');let tb=ls.get('hs_tb_'+room,0);let st=null,joined=!!name;let local={};
+  let name=ls.get('hs_name_'+room,'');let tb=ls.get('hs_tb_'+room,0);if(tb>9)tb=0;let st=null,joined=!!name;let local={};
   let myFace=ls.get('hs_face_'+room,null);   // 'p0'~'p4' 또는 사진(160px) — 이 폰에만
   function sendFace(){if(myFace){R.send('face',{pid,f:myFace});local.fs=Date.now()}}
   const R=joinRoom(room,pid,{bc:{st:p=>{if(p.now){(local.offs=local.offs||[]).push(p.now-Date.now());if(local.offs.length>15)local.offs.shift();local.off=Math.max(...local.offs)}if(st&&p.seq<st.seq&&p.seq>3)return;const prev=st;st=p;onState(prev)}},ready:()=>{if(joined){hello();sendFace()}R.send('need',{})}});
@@ -1140,7 +1140,7 @@ function BOTS(){
       if(st.phase==='bid'&&g.sub==='open'&&!done[g.rid]){done[g.rid]=1;setTimeout(()=>R.send('act',{pid,k:'bid',n:1+Math.floor(Math.pow(Math.random(),2)*25),rid:g.rid}),500+Math.random()*6000)}
       if(st.phase==='price'&&g.sub==='guess'&&!done[g.rid]){done[g.rid]=1;setTimeout(()=>R.send('act',{pid,k:'price',v:Math.round(Math.pow(10,3+Math.random()*3.5)/100)*100,rid:g.rid}),1000+Math.random()*8000)}
       if(st.phase==='ttl'&&g.sub==='q'&&!done[g.rid]){done[g.rid]=1;setTimeout(()=>R.send('act',{pid,k:'ttl',c:Math.random()*3|0,rid:g.rid}),1500+Math.random()*9000)}
-    }},ready:()=>{R.send('hello',{pid,name,tb:i%12+1});R.send('face',{pid,f:i%3===0?botPhoto(i):'p'+(i%5)});ok++;$('#log').textContent=ok+'명 입장';setInterval(()=>R.send('hb',{pid,name}),15000)}},cl);
+    }},ready:()=>{R.send('hello',{pid,name,tb:i%9+1});R.send('face',{pid,f:i%3===0?botPhoto(i):'p'+(i%5)});ok++;$('#log').textContent=ok+'명 입장';setInterval(()=>R.send('hb',{pid,name}),15000)}},cl);
   }
 }
 /* 2026-12-08 사용자: "빔이라 F11 전체화면 하면 위아래로 더 커져서 안 맞는다"
