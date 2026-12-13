@@ -162,8 +162,11 @@ canvas.crowd3d{position:absolute;inset:-4vh 0 0 0;width:100%;height:calc(100% + 
 .myf{width:34vw;height:34vw;border-radius:50%;border:1vw solid var(--gold);object-fit:cover;margin-top:5vw}
 
 /* 크리스마스판 (2026-12-13): 눈 내리기 · 빨강 초록 금 */
-body::after{content:'';position:fixed;inset:-10vh 0 0;pointer-events:none;z-index:9999;background-image:radial-gradient(1.2vmin 1.2vmin at 10% 20%,#fff 50%,transparent 52%),radial-gradient(.8vmin .8vmin at 30% 60%,#fff 50%,transparent 52%),radial-gradient(1vmin 1vmin at 55% 30%,#fff 50%,transparent 52%),radial-gradient(.7vmin .7vmin at 75% 80%,#fff 50%,transparent 52%),radial-gradient(1.1vmin 1.1vmin at 90% 45%,#fff 50%,transparent 52%),radial-gradient(.6vmin .6vmin at 45% 90%,#fff 50%,transparent 52%);background-size:40vmin 40vmin;opacity:.55;animation:xsnow 14s linear infinite}
-@keyframes xsnow{from{background-position:0 0,0 0,0 0,0 0,0 0,0 0}to{background-position:4vmin 40vmin,-3vmin 40vmin,2vmin 40vmin,-2vmin 40vmin,3vmin 40vmin,-4vmin 40vmin}}
+body::after{content:'';position:fixed;left:0;right:0;top:-40vmin;height:calc(100vh + 80vmin);pointer-events:none;z-index:9999;background-image:radial-gradient(1.2vmin 1.2vmin at 10% 20%,#fff 50%,transparent 52%),radial-gradient(.8vmin .8vmin at 30% 60%,#fff 50%,transparent 52%),radial-gradient(1vmin 1vmin at 55% 30%,#fff 50%,transparent 52%),radial-gradient(.7vmin .7vmin at 75% 80%,#fff 50%,transparent 52%),radial-gradient(1.1vmin 1.1vmin at 90% 45%,#fff 50%,transparent 52%),radial-gradient(.6vmin .6vmin at 45% 90%,#fff 50%,transparent 52%);background-size:40vmin 40vmin;opacity:.55;will-change:transform;animation:xsnow 16s linear infinite}
+@keyframes xsnow{from{transform:translateY(0)}to{transform:translateY(40vmin)}}
+html.lite body::after{opacity:.4;animation-duration:24s}
+html.lite *{text-shadow:none!important}
+html.lite .tplate,html.lite img{filter:none!important}
 @media (prefers-reduced-motion:reduce){body::after{animation:none}}
 </style>
 </head>
@@ -183,6 +186,10 @@ body::after{content:'';position:fixed;inset:-10vh 0 0;pointer-events:none;z-inde
 const SB_URL='https://jrvdytphqwouzlqjsccx.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpydmR5dHBocXdvdXpscWpzY2N4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI5MTMzNzcsImV4cCI6MjEwODQ4OTM3N30.qV3Ly2ZoNaUTFFCUv1U9bKWpfj8FDvMWrKpIZsYEEZg';
 const Q=new URLSearchParams(location.search);
+/* 2026-12-13 85인치 TV 자체 브라우저에서 렉 → 가벼운 모드: 3D 캐릭터 대신 이름표 · 꽃가루 적게 · 캔버스 해상도 1배 · 눈은 가볍게 */
+const LITE=Q.get('lite')==='1'||(Q.get('lite')!=='0'&&/Tizen|SMART-TV|SmartTV|Web0S|webOS|NetCast|BRAVIA|HbbTV|CrKey|AFT/i.test(navigator.userAgent));
+if(LITE)document.documentElement.classList.add('lite');
+const DPR=LITE?1:Math.min(2,devicePixelRatio||1);
 const ROLE=Q.get('r')||'play';
 const $=s=>document.querySelector(s);
 const app=$('#app');
@@ -195,6 +202,8 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.par
 
 /* ---------------- 소리 (WebAudio 합성, 파일 없음) ---------------- */
 let AC=null;
+/* 전체 화면 (2026-12-13 크리스마스판: 85인치 TV 에서 주소창 없이) — 틀(iframe) 안에서 눌러도 바깥 틀을 전체 화면으로 */
+function goFull(){try{const d=(window.top&&window.top!==window?window.top.document:document).documentElement;if(!(window.top.document.fullscreenElement||document.fullscreenElement))(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d)}catch(e){}}
 function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();loadSnd()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
 /* 2026-12-08 사용자 "효과음 · 배경음 허접 → 고퀄리티": CC0 실제 녹음 (tools/make_sfx.py → assets/sfx, 출처 assets/sfx/CREDITS.md) */
 const SND={},SND_NAMES=['tick','pop','go','ding','buzz','perfect','drum','fanfare','cheers','yeong','cha','whoosh'];
@@ -217,9 +226,9 @@ const SFX={};SND_NAMES.forEach(n=>{SFX[n]=(...a)=>{if(!audio())return;if(!playSn
 
 /* ---------------- 폭죽 ---------------- */
 const fx=$('#fx'),fc=fx.getContext('2d');let parts=[];
-function sizeFx(){fx.width=innerWidth*devicePixelRatio;fx.height=innerHeight*devicePixelRatio}
+function sizeFx(){fx.width=innerWidth*DPR;fx.height=innerHeight*DPR}
 addEventListener('resize',sizeFx);sizeFx();
-function confetti(n=220,x=.5,y=.3){const W=fx.width,H=fx.height,cols=['#ffd23f','#ff7a59','#3ee6c1','#ffffff','#ff4d6d','#7ab8ff'];for(let i=0;i<n;i++)parts.push({x:W*x+(Math.random()-.5)*W*.3,y:H*y,vx:(Math.random()-.5)*W*.012,vy:-Math.random()*H*.03-H*.008,s:(6+Math.random()*10)*devicePixelRatio,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.3,life:1});if(parts.length===n)requestAnimationFrame(fxLoop)}
+function confetti(n=220,x=.5,y=.3){if(LITE)n=Math.round(n*.25);const W=fx.width,H=fx.height,cols=['#ffd23f','#ff7a59','#3ee6c1','#ffffff','#ff4d6d','#7ab8ff'];for(let i=0;i<n;i++)parts.push({x:W*x+(Math.random()-.5)*W*.3,y:H*y,vx:(Math.random()-.5)*W*.012,vy:-Math.random()*H*.03-H*.008,s:(6+Math.random()*10)*DPR,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.3,life:1});if(parts.length===n)requestAnimationFrame(fxLoop)}
 function fxLoop(){fc.clearRect(0,0,fx.width,fx.height);const H=fx.height;parts=parts.filter(p=>p.y<H*1.1&&p.life>0);for(const p of parts){p.vy+=H*.0009;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life-=.004;fc.save();fc.translate(p.x,p.y);fc.rotate(p.r);fc.fillStyle=p.c;fc.globalAlpha=Math.max(0,p.life);fc.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);fc.restore()}if(parts.length)requestAnimationFrame(fxLoop);else fc.clearRect(0,0,fx.width,fx.height)}
 
 /* ---------------- 실시간 채널 ---------------- */
@@ -450,7 +459,7 @@ function SCREEN(){
   let online={};           // 지금 연결된 폰 pid → 1 (45초 안에 신호가 온 폰)
   const FK='hsf_'+room;let faces={};try{faces=JSON.parse(sessionStorage.getItem(FK)||'{}')}catch(e){}   // 얼굴 = 이 탭에만 (탭 닫으면 사라짐)
   const wantF=new Set();let crowd=null,crowdP=null;
-  function getCrowd(){if(!crowdP)crowdP=import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').then(T=>(crowd=makeCrowd(T))).catch(e=>{console.warn('3D 실패 → 이름표로',e);return null});return crowdP}
+  function getCrowd(){if(LITE)return Promise.resolve(null);if(!crowdP)crowdP=import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').then(T=>(crowd=makeCrowd(T))).catch(e=>{console.warn('3D 실패 → 이름표로',e);return null});return crowdP}
   const okFace=f=>typeof f==='string'&&(/^p[0-4]$/.test(f)||(f.startsWith('data:image/jpeg;base64,')&&f.length<60000));
   const crowdList=()=>Object.entries(S.names).map(([p,n])=>({pid:p,name:n,on:!!online[p],win:isWin(p),f:faces[p]||'p0',lc:tbColor((S.tables||{})[p])}));
   const seen={};const touch=pid=>{seen[pid]=Date.now()};
@@ -801,7 +810,7 @@ function SCREEN(){
     h+='</div>';
     if(!sound&&ph!=='setup')h+=`<div class="overlay" id="snd"><div class="bh" style="font-size:12vh">화면을 한 번 눌러 주세요</div><div class="sub" style="margin-top:2vh">효과음을 켜요</div></div>`;
     app.innerHTML=h;
-    const sn=$('#snd');if(sn)sn.onclick=()=>{sound=true;audio();SFX.ding();sn.remove();bgmUpdate()};
+    const sn=$('#snd');if(sn)sn.onclick=()=>{sound=true;audio();SFX.ding();sn.remove();bgmUpdate();goFull()};
     bgmUpdate();
     if(ph==='aging'&&S.aging.sub==='play')ageAnim();
     if(ph==='sushi'&&S.sushi.sub==='play')sushiAnim();
@@ -1153,19 +1162,26 @@ function BOTS(){
 function FITWRAP(){
   let room=(Q.get('room')||'').toUpperCase();if(!room){room=rid(4);history.replaceState(null,'',BASE+'?r=screen&room='+room)}
   document.body.style.background='#000';
-  app.innerHTML=`<iframe id="stage" src="${BASE}?r=screen&room=${room}&inner=1" allow="autoplay; fullscreen" style="position:absolute;left:0;width:100vw;border:0;background:#000"></iframe>
+  app.innerHTML=`<iframe id="stage" src="${BASE}?r=screen&room=${room}&inner=1${Q.get('lite')?'&lite='+Q.get('lite'):''}" allow="autoplay; fullscreen" style="position:absolute;left:0;width:100vw;border:0;background:#000"></iframe>
   <div id="fitp" style="display:none;position:fixed;right:2vw;z-index:99;background:rgba(20,22,28,.94);color:#fff;border-radius:14px;padding:14px 16px;font:600 15px/1.5 sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.6)">
-    <div style="font-weight:900;margin-bottom:8px">빔 화면 맞추기</div>
+    <div style="font-weight:900;margin-bottom:8px">화면 맞추기</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px"><button data-k="tv">📺 TV 16:9 맞춤</button><button data-k="full">⛶ 전체 화면</button></div>
     <div id="fitinfo" style="margin-bottom:10px;color:#ffd23f"></div>
     <div style="display:grid;grid-template-columns:repeat(3,auto);gap:6px">
       <button data-k="[">높이 −</button><button data-k="ArrowUp">위로 ▲</button><button data-k="]">높이 ＋</button>
       <button data-k="0">처음대로</button><button data-k="ArrowDown">아래로 ▼</button><button data-k="panel">닫기</button></div>
-    <div style="margin-top:8px;font-size:12px;color:#aaa">키보드: [ ] 높이 · ↑ ↓ 위치 · 0 처음대로 · H 열기/닫기</div></div>`;
+    <div style="margin-top:8px;font-size:12px;color:#aaa">키보드: T TV 맞춤 · F 전체 화면 · [ ] 높이 · ↑ ↓ 위치 · 0 처음대로 · H 열기/닫기</div></div>
+  <div id="decoT" style="position:fixed;left:0;right:0;top:0;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:space-around;font-size:5vh;background:linear-gradient(#0c2418,#06140d)"></div>
+  <div id="decoB" style="position:fixed;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:3vw;color:#ffd23f;font:900 4.2vh sans-serif;background:linear-gradient(#06140d,#0c2418)"></div>
+  <button id="fsbtn" style="position:fixed;right:1.2vw;bottom:1.2vw;z-index:98;font:700 15px sans-serif;padding:10px 14px;border-radius:10px;border:0;background:rgba(40,46,58,.85);color:#fff;cursor:pointer">⛶ 전체 화면 · 화면 맞추기(H)</button>`;
   document.querySelectorAll('#fitp button').forEach(b=>{b.style.cssText='font:700 15px sans-serif;padding:10px 12px;border-radius:9px;border:0;background:#2d3340;color:#fff;cursor:pointer';b.onclick=()=>fitKey(b.dataset.k)});
-  let f=ls.get('hs_fit',{h:1,y:0});const st=$('#stage'),pn=$('#fitp'),info=$('#fitinfo');
-  const apply=()=>{f.h=Math.max(.15,Math.min(1,f.h));const lim=(1-f.h)/2;f.y=Math.max(-lim,Math.min(lim,f.y));st.style.height=(f.h*100)+'vh';st.style.top=((1-f.h)/2+f.y)*100+'vh';pn.style.top=Math.max(0,((1-f.h)/2+f.y)*innerHeight+8)+'px';info.textContent=`높이 ${Math.round(f.h*100)}% · 위치 ${f.y>0?'+':''}${Math.round(f.y*100)}%`;ls.set('hs_fit',f)};
+  let f=ls.get('hs_fit_x',null)||{h:Math.min(1,(innerWidth/2.4)/innerHeight),y:0};const st=$('#stage'),pn=$('#fitp'),info=$('#fitinfo'),dT=$('#decoT'),dB=$('#decoB'),fb=$('#fsbtn');
+  // TV(16:9)에서는 게임 화면을 2.4:1 로 그려 꽉 채우고, 위아래 남는 띠는 크리스마스 장식
+  dT.innerHTML='🎄 ⭐ 🎁 🔔 ❄️ 🦌 🎅 ❄️ 🔔 🎁 ⭐ 🎄';dB.innerHTML='<span>MERRY CHRISTMAS</span><span>⛄</span><span>메리 크리스마스</span>';
+  const full=()=>{const d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen&&document.exitFullscreen();else (d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d)};
+  fb.onclick=()=>{full();pn.style.display='block'};document.addEventListener('fullscreenchange',()=>{fb.style.display=document.fullscreenElement?'none':'block';apply()});addEventListener('resize',()=>apply());
+  const apply=()=>{f.h=Math.max(.15,Math.min(1,f.h));const lim=(1-f.h)/2;f.y=Math.max(-lim,Math.min(lim,f.y));st.style.height=(f.h*100)+'vh';st.style.top=((1-f.h)/2+f.y)*100+'vh';const topPx=((1-f.h)/2+f.y)*innerHeight,botPx=innerHeight-topPx-f.h*innerHeight;dT.style.height=Math.max(0,topPx)+'px';dB.style.height=Math.max(0,botPx)+'px';dT.style.display=topPx>20?'flex':'none';dB.style.display=botPx>20?'flex':'none';pn.style.top=Math.max(0,((1-f.h)/2+f.y)*innerHeight+8)+'px';info.textContent=`높이 ${Math.round(f.h*100)}% · 위치 ${f.y>0?'+':''}${Math.round(f.y*100)}%`;ls.set('hs_fit_x',f)};
   window.fitKey=k=>{const step=.01;let used=true;
-    if(k==='['||k==='-')f.h-=step;else if(k===']'||k==='='||k==='+')f.h+=step;else if(k==='ArrowUp')f.y-=step;else if(k==='ArrowDown')f.y+=step;else if(k==='0')f={h:1,y:0};
+    if(k==='['||k==='-')f.h-=step;else if(k===']'||k==='='||k==='+')f.h+=step;else if(k==='ArrowUp')f.y-=step;else if(k==='ArrowDown')f.y+=step;else if(k==='0')f={h:1,y:0};else if(k==='tv'||k==='t'||k==='T'||k==='ㅅ')f={h:Math.min(1,(innerWidth/2.4)/innerHeight),y:0};else if(k==='full'||k==='f'||k==='F'||k==='ㄹ'){full();return true}
     else if(k==='h'||k==='H'||k==='ㅗ'||k==='panel'){pn.style.display=pn.style.display==='none'?'block':'none';return true}else used=false;
     if(used){apply();pn.style.display='block';clearTimeout(window.__fitT);window.__fitT=setTimeout(()=>{pn.style.display='none'},6000)}return used};
   addEventListener('keydown',e=>{if(fitKey(e.key))e.preventDefault()});
