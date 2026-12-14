@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>원고 33 · 전월세 전환율 계산</title>
+<style>
+body{margin:0;background:#fafafa;color:#1b1d21;font:16px/1.75 "Noto Sans KR",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:20px;margin:28px 0 8px;padding-top:12px;border-top:1px solid #ddd}h3{font-size:17px;margin:22px 0 6px}
+.meta{color:#777;font-size:14px}
+.box{background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:16px 18px;margin:12px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left}th{background:#f1f3f4}
+.photo{color:#0b5d63;font-weight:700}
+button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #0b5d63;background:#0b5d63;color:#fff;cursor:pointer;margin:6px 0}
+a{color:#0b5d63}
+</style></head><body><main>
+<p class="meta"><a href="./">← 원고함</a> · 2026-12-15 작성 · 2026년 12월 기준</p>
+<h1>원고 33 · 전월세 전환율 계산</h1>
+
+<h2>제목 후보</h2>
+<ol>
+<li>전월세 전환율 계산법: 보증금 1억 원을 월세로 바꾸면 얼마? (2026년 12월 5.25%)</li>
+<li>기준금리 3.25% 시대, 법정 전월세 전환율 상한과 계산 공식 한 번에</li>
+<li>집주인이 반전세로 바꾸자고 할 때, 월세가 적정한지 직접 계산하는 법</li>
+</ol>
+
+<h2>본문 <button onclick="cp('body')">본문 복사</button></h2>
+<div class="box" id="body">
+<p>"보증금 일부를 월세로 돌리자"는 이야기를 들으면 가장 먼저 궁금한 게 '그럼 월세는 얼마가 맞지?'예요. 이때 쓰는 기준이 전월세 전환율이에요. 보증금 1억 원이 1년에 월세 몇 원과 같은지를 비율로 나타낸 거예요.</p>
+<p>오늘은 전환율 계산 공식, 법으로 정한 상한, 그리고 상한이 적용되는 경우와 아닌 경우를 정리해 볼게요.</p>
+<p><b>3줄 요약</b></p>
+<ul>
+<li>전환율 = (월세 × 12) ÷ (줄어든 보증금) × 100이에요.</li>
+<li>주택은 '연 10%'와 '한국은행 기준금리 + 연 2%' 중 낮은 비율을 넘을 수 없어요.</li>
+<li>2026년 11월 26일 기준금리가 3.25%가 되면서 지금 상한은 연 5.25%예요.</li>
+</ul>
+<p class="photo">[사진: 한국은행 기준금리 추이 화면]</p>
+
+<h3>계산 공식 두 가지</h3>
+<ul>
+<li><b>월세 구하기:</b> 월세 = 월세로 바꾸는 보증금 × 전환율 ÷ 12</li>
+<li><b>전환율 구하기:</b> 전환율 = (월세 × 12) ÷ (원래 보증금 − 바뀐 보증금) × 100</li>
+</ul>
+
+<h3>법으로 정한 상한</h3>
+<p>주택임대차보호법 제7조의2와 시행령 제9조는 보증금의 전부나 일부를 월세로 바꿀 때, 바뀐 금액에 아래 두 비율 중 <b>낮은 것</b>을 곱한 월세를 넘지 못하게 정하고 있어요.</p>
+<ul>
+<li>연 10%</li>
+<li>한국은행 기준금리 + 연 2%</li>
+</ul>
+<p>기준금리가 10%에 가까워질 일은 드물어서, 실제로는 '기준금리 + 2%'가 상한이 되는 경우가 대부분이에요. 그래서 기준금리가 바뀔 때마다 상한도 같이 움직여요.</p>
+<table><tr><th>한국은행 기준금리</th><th>적용 기간</th><th>전환율 상한</th></tr>
+<tr><td>2.50%</td><td>2025. 5. 29. ~ 2026. 7. 15.</td><td>4.50%</td></tr>
+<tr><td>2.75%</td><td>2026. 7. 16. ~ 8. 26.</td><td>4.75%</td></tr>
+<tr><td>3.00%</td><td>2026. 8. 27. ~ 11. 25.</td><td>5.00%</td></tr>
+<tr><td>3.25%</td><td>2026. 11. 26. ~</td><td>5.25%</td></tr></table>
+
+<h3>계산 예시</h3>
+<p><b>예시 ①</b> 전세 3억 원을 보증금 2억 원 + 월세로 바꾸는 경우 (2026년 12월 상한 5.25%)</p>
+<ul>
+<li>월세로 바꾸는 금액: 3억 − 2억 = 1억 원</li>
+<li>1억 원 × 5.25% = 연 525만 원 → ÷ 12 = <b>월 437,500원</b>이 상한이에요.</li>
+</ul>
+<p><b>예시 ②</b> 집주인이 보증금 1억 원 + 월세 90만 원을 제안한 경우</p>
+<ul>
+<li>90만 원 × 12 = 1,080만 원</li>
+<li>1,080만 원 ÷ 2억 원(줄어든 보증금) × 100 = <b>5.4%</b> → 지금 상한 5.25%보다 높아요.</li>
+<li>상한에 맞추면 2억 원 × 5.25% ÷ 12 = 월 875,000원이에요.</li>
+</ul>
+<p class="photo">[사진: 계산 예시를 정리한 메모 이미지]</p>
+
+<h3>상한이 적용되는 경우 · 아닌 경우</h3>
+<ul>
+<li><b>적용:</b> 이미 살고 있는 집에서 계약 기간 중이나 갱신할 때 보증금을 월세로 바꾸는 경우예요.</li>
+<li><b>보통 적용 안 됨:</b> 처음 맺는 새 계약은 당사자끼리 보증금 · 월세를 정해요. 이때는 아래 시장 전환율과 비교해 보세요.</li>
+<li><b>상가는 기준이 달라요:</b> 상가건물 임대차보호법 대상 상가는 '연 12%'와 '기준금리 × 4.5배' 중 낮은 비율이에요. 지금 기준금리면 12%가 상한이에요.</li>
+</ul>
+<p>갱신 때 보증금 · 월세를 올리는 폭(5% 상한)은 전환율과 다른 규정이에요. 자세한 건 22번 글을 참고하세요.</p>
+
+<h3>시장 전환율과 비교하기</h3>
+<p>한국부동산원 부동산통계정보(R-ONE)에서는 지역 · 주택 유형별 전월세전환율 통계를 볼 수 있어요. 새 계약 조건이 우리 동네 평균보다 지나치게 높은지 가늠할 때 참고하기 좋아요.</p>
+
+<h3>놓치기 쉬운 주의점</h3>
+<ul>
+<li><b>계산 기준일:</b> 전환하는 시점의 기준금리로 계산해요. 계약서 쓰기 직전 한국은행 기준금리를 다시 확인하세요.</li>
+<li><b>반대 방향은 별개:</b> 이 상한은 '보증금 → 월세'로 바꿀 때의 규정이에요.</li>
+<li><b>관리비는 따로:</b> 월세에 관리비를 섞어 표시하면 비교가 흐려지니 나눠서 계산하세요.</li>
+</ul>
+
+<h3>체크리스트</h3>
+<ul>
+<li>새 계약인지, 계약 중 · 갱신 때 전환인지</li>
+<li>월세로 바뀌는 보증금 금액</li>
+<li>오늘 기준 한국은행 기준금리 + 2%와 10% 중 낮은 값</li>
+<li>제안받은 월세로 역산한 전환율</li>
+<li>R-ONE 지역 평균 전환율과 비교</li>
+<li>바뀐 조건을 계약서에 적고 확정일자 다시 받기</li>
+</ul>
+
+<h3>마무리</h3>
+<p>전월세 전환율은 '보증금 1억 원의 1년 값'을 보는 숫자예요. 공식 두 개와 지금 상한 5.25%만 알고 있어도, 반전세 제안을 받았을 때 그 자리에서 적정한지 가늠할 수 있어요.</p>
+<p>※ 2026년 12월 기준의 일반적인 설명이에요. 기준금리가 바뀌면 상한도 바뀌니 계약 전에 최신 금리를 확인하고, 분쟁이 생기면 주택임대차분쟁조정위원회 등에 상담하세요.</p>
+<p><b>출처</b><br>국가법령정보센터 (law.go.kr) — 주택임대차보호법 제7조의2, 같은 법 시행령 제9조<br>찾기쉬운 생활법령정보 (easylaw.go.kr) — 주택임대차: 차임 또는 보증금의 증감청구 / 상가건물 임대차: 보증금의 월세 전환<br>한국은행 (bok.or.kr) — 한국은행 기준금리 변동 추이<br>한국부동산원 R-ONE (reb.or.kr/r-one)</p>
+</div>
+
+<h2>해시태그 <button onclick="cp('tags')">해시태그 복사</button></h2>
+<div class="box" id="tags">#전월세전환율 #전월세전환율계산 #반전세 #월세계산 #주택임대차보호법 #기준금리 #전세월세전환 #월세상한 #임대차 #부동산공부</div>
+
+<h2>출처 (원문 링크)</h2>
+<ul>
+<li><a href="https://www.law.go.kr/법령/주택임대차보호법시행령">국가법령정보센터 — 주택임대차보호법 시행령 (제9조, 2026. 7. 1. 시행본)</a></li>
+<li><a href="https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&amp;csmSeq=629&amp;ccfNo=4&amp;cciNo=1&amp;cnpClsNo=2">찾기쉬운 생활법령정보 — 주택임대차: 차임 또는 보증금의 증감청구</a></li>
+<li><a href="https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&amp;csmSeq=627&amp;ccfNo=3&amp;cciNo=1&amp;cnpClsNo=3">찾기쉬운 생활법령정보 — 상가건물 임대차: 보증금의 월세 전환</a></li>
+<li><a href="https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&amp;menuNo=200643">한국은행 — 한국은행 기준금리 변동 추이</a></li>
+<li><a href="https://www.reb.or.kr/r-one/portal/theme/lookStatPage.do">한국부동산원 R-ONE</a></li>
+</ul>
+
+<h2>검수 메모 (올리기 전 확인)</h2>
+<ul>
+<li>기준금리 표(2025. 5. 29. 2.50 → 2026. 7. 16. 2.75 → 8. 27. 3.00 → 11. 26. 3.25)는 한국은행 페이지로 확인. 올리기 전 새 금통위 결정이 있었는지 다시 확인하고, 바뀌었으면 상한 · 예시 숫자 모두 고치기</li>
+<li>시행령 제9조(연 1할 · 연 2퍼센트)는 법령센터 검색 결과 · 생활법령 요약으로 확인, 조문 페이지 본문은 직접 열리지 않음 — 법령센터에서 한 번 확인 (22번 검수 메모와 같은 건)</li>
+<li>'새 계약에는 보통 적용 안 됨'은 법 조문 구조(계약 중 전환)와 일반적인 해석에 따른 설명 — 공식 문구로 확인 못 함, 확인 필요</li>
+<li>상가 '연 12% · 기준금리 4.5배'는 생활법령 · 개정이유로 확인. 생활법령 일부 페이지에 예전 15%가 남아 있다는 검색 결과가 있어 법령센터 상가건물 임대차보호법 시행령 제5조로 확인 필요</li>
+<li>R-ONE 전월세전환율 통계의 정확한 메뉴 위치 · 최신 수치는 확인 못 해 숫자 안 넣음 — 캡처할 때 메뉴 이름 확인</li>
+<li>예시 ①② 계산은 직접 검산함(1억×5.25%÷12=437,500 / 1,080만÷2억=5.4% / 2억×5.25%÷12=875,000)</li>
+<li>[사진] 2곳</li>
+</ul>
+<script>function cp(id){const t=document.getElementById(id).innerText;navigator.clipboard.writeText(t).then(()=>alert('복사했어요'),()=>alert('복사가 막혀 있어요. 길게 눌러 직접 복사해 주세요.'))}</script>
+</main></body></html>
