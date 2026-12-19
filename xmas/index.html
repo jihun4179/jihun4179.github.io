@@ -284,13 +284,13 @@ function joinRoom(room,pkey,handlers,client,host){
 }
 
 /* ---------------- 게임 이름 ---------------- */
-const VER='2026-12-19i';   // 빔 화면 · 폰 · MC 가 같은 판인지 확인 (다르면 MC 에 새로고침 안내)
+const VER='2026-12-19k';   // 빔 화면 · 폰 · MC 가 같은 판인지 확인 (다르면 MC 에 새로고침 안내)
 const TITLE='크리스마스 파티';
 const LOGO="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'><polygon points='100,8 104,20 117,20 107,28 111,40 100,32 89,40 93,28 83,20 96,20' fill='%23ffd23f'/><polygon points='100,30 70,64 84,64 58,92 80,92 52,116 148,116 120,92 142,92 116,64 130,64' fill='%2324a148'/><circle cx='86' cy='76' r='4' fill='%23ff4d6d'/><circle cx='114' cy='86' r='4' fill='%23ffd23f'/><circle cx='96' cy='104' r='4' fill='%23ffffff'/><circle cx='124' cy='106' r='4' fill='%23ff4d6d'/><circle cx='104' cy='58' r='3.5' fill='%23ffffff'/></svg>";   // 2026-12-01 사용자가 준 회사 로고 (흰색판 — 어두운 화면용)
 const TAGS=['산타는 오늘 밤 야근 중','선물은 크게, 리액션은 더 크게','케이크 마지막 조각은 가위바위보로','드레스코드: 빨강 아니면 초록','오늘만큼은 캐롤 무한 반복','솔로든 커플이든 오늘은 다 같이','루돌프 코 빨개질 때까지 놀기','메리 크리스마스 & 해피 뉴 이어'];
 const GAME_EMO={lobby:'🚪',bracket:'🏆',slot:'🎁',wheel:'🎡',race:'🏃',tug:'💪',relay:'🎽',snow:'⛄',bomb:'💣',chairs:'🪑',cheers:'🍻',ox:'⭕',cho:'🔤',faceq:'🙂',liar:'🕵️',ttl:'🤥',vote:'⚖️',rps:'✌️',nunchi:'👀',bid:'💰',boxes:'📦',price:'🏷️',aging:'⏱️',sushi:'🎠'};
-const GAME_GROUPS=[['🎬 시작 · 선물',['lobby','slot']],['👤 개인전',['br1','race','bomb','chairs','rps','ox','cho','faceq','nunchi','boxes','liar','ttl','bid','price','aging','sushi']],['👥 팀전',['br0','tug','relay','snow']],['🙌 다 같이',['cheers','vote']]];   /* 2026-12-19 사용자: 개인전 · 팀전으로 나누고, 토너먼트도 개인 · 팀 따로 */
-const GOOD8=['br1','br0','race','tug','bomb','chairs','ox','cho','faceq','liar','rps','nunchi','boxes','slot'];
+const GAME_GROUPS=[['🎬 시작 · 선물',['lobby','slot']],['👤 개인전',['br1','race','bomb','chairs','rps','ox','cho','faceq','nunchi','boxes','liar','ttl','bid','price','aging','sushi']],['👥 팀전',['br0','tug','relay','snow']],['🙌 다 같이',['love','vote','cheers']]];   /* 2026-12-19 사용자: 개인전 · 팀전으로 나누고, 토너먼트도 개인 · 팀 따로 */
+const GOOD8=['love','br1','br0','race','tug','bomb','chairs','ox','cho','faceq','liar','rps','nunchi','boxes','slot'];
 /* 알바 디펜스 알바생 16명 (2026-12-19 사용자: 3D 로 통일 · 16명 · 직접 고르기) — assets/alba/r_*.png */
 const ALBA_K=['r_conv','r_cook','r_barista','r_pcbang','r_pizza','r_lifeguard','r_cargo','r_grill','r_cinema','r_themepark','r_burger','r_cosmetic','r_gym','r_bakery','r_salon','r_clothes'];
 const ALBA_N=['편의점','급식 조리사','바리스타','PC방','피자 배달','워터파크','택배','고깃집','영화관','놀이공원','햄버거집','화장품 가게','헬스장','빵집','미용실','옷가게'];
@@ -299,6 +299,8 @@ const PEN_DEF=['🍶 소주 한 잔','🎤 노래 한 소절','💃 막춤 10초
 const BRN={br1:'개인 토너먼트',br0:'팀 토너먼트'};
 const GAMES={nunchi:'눈치 숫자',boxes:'복불복 상자',faceq:'얼굴 맞히기',liar:'라이어 게임',relay:'팀 계주',snow:'눈싸움',wheel:'상품 룰렛',bracket:'토너먼트',bomb:'폭탄 돌리기',chairs:'의자 뺏기',lobby:'입장',cheers:'건배 게이지',aging:'7초 맞히기',sushi:'회전 선물',price:'얼마에 팔래?',vote:'밸런스 투표',ox:'OX 서바이벌',bid:'눈치 경매',ttl:'진실 or 거짓',slot:'선물 추첨',race:'달리기 경주',tug:'줄다리기',cho:'초성 퀴즈',rps:'가위바위보'};
 /* 2026-12-02 사용자: 밸런스 투표 · OX 상식 서바이벌(30문제 이상) · 1등 하면 손해 경매 */
+/* 연애 밸런스 30문 (2026-12-19 사용자: 남녀 연애 사이 밸런스, 유튜브 '십이층' 영업중 스타일 — 구체적인 상황 + '이건 바람이냐' 논쟁형, 질문은 새로 씀) */
+const LOVE_QS=[["애인이 내 친구 앞접시에 붙은 깻잎을 떼 줬다", "괜찮아, 매너지", "이건 선 넘었다"], ["애인이 전 애인한테 받은 패딩을 아직 입는다 (따뜻해서)", "실용주의 인정", "당장 버려"], ["새벽 2시, 애인 폰에 이성 친구의 \"자니?\" 문자", "그냥 친구겠지", "무조건 아웃"], ["애인이 이성 동료랑 매일 단둘이 점심", "일이니까 OK", "바람의 시작"], ["애인 SNS 팔로잉에 아직 전 애인이 있다", "그냥 둔 거겠지", "지금 바로 언팔해"], ["애인이 이성 친구 고민 상담을 밤새 전화로 들어 줬다", "착해서 그런 거지", "그건 선 넘음"], ["애인 폰에 내 이름이 하트 없이 이름 석 자로 저장", "상관없음", "서운함 폭발"], ["애인이 나 빼고 내 친구랑 둘이 영화를 봤다", "친해서 좋네", "배신감 든다"], ["애인 사진첩에 전 애인과 찍은 사진이 딱 1장 남아 있다", "추억이니까", "지금 지워"], ["애인이 단톡방 이성 사진에 \"귀엽다\" 댓글", "예의상 한 말", "선 넘음"], ["애인이 내가 준 선물을 중고거래에 올렸다", "필요 없었나 보지", "이별 사유"], ["애인이 이성 친구한테 받은 생일 선물이 내 선물보다 비싸다", "우정이 깊네", "지금 비교되는 중"], ["애인이 전 애인과 헤어진 이유: \"너무 잘해 줘서\"", "나도 더 잘해야지", "불안해진다"], ["길에서 애인이 지나가는 이성을 3초 쳐다봤다", "사람이니까", "이미 늦었다"], ["애인이 연예인한테 \"내 이상형\"이라고 공개 고백", "팬심 인정", "내 앞에서 왜?"], ["애인의 이성 절친이 나보다 애인을 더 잘 안다", "든든하다", "질투 난다"], ["데이트 비용은?", "1원까지 칼 반반", "버는 사람이 쏘기"], ["둘 중 하나만 고른다면?", "통장 잔고 0원인 애인", "데이트 때 쿠폰만 쓰는 애인"], ["연락 스타일", "하루 종일 실시간 보고", "저녁에 한 번 몰아서"], ["싸우고 난 뒤", "그날 밤 무조건 풀기", "각자 하루 쉬고 풀기"], ["둘 중 하나만 고른다면?", "애인이 내 카톡을 몰래 봤다", "내가 애인 카톡을 몰래 보다 걸렸다"], ["사내 연애를 한다면", "바로 공개", "결혼 발표 때까지 비밀"], ["애인이 술에 취하면", "애교 폭발", "그냥 잠만 잠"], ["이별 통보 받을 거면", "카톡 한 줄", "만나서 2시간 눈물 대화"], ["내 요리를 먹은 애인", "대놓고 \"짜다\"고 말함", "참다가 친구한테 뒷담"], ["기념일 스타일", "100일 단위로 다 챙기는 애인", "내 생일도 까먹는 애인"], ["크리스마스 고백", "사람들 앞 서프라이즈 공개 고백", "둘만 아는 조용한 고백"], ["애인 부모님 첫 인사 자리에서 소주를 권하신다", "원샷", "정중히 거절"], ["애인이 연애 중인 걸 SNS에 이모지 하나로 애매하게", "센스 있다", "왜 숨겨?"], ["애인이 전 애인 결혼식에 간다고 한다", "쿨하게 보내 준다", "절대 못 보낸다"]];
 const VOTE_QS=[['중국집 국룰은?','짜장면','짬뽕'],['오늘 2차는?','간다!','집에 간다'],['탕수육은?','부먹','찍먹'],['월급 2배 + 주 6일 출근','한다','안 한다'],['연말 보너스는?','현금 100만 원','휴가 5일'],
  ['크리스마스 저녁은?','치킨','케이크'],['크리스마스엔?','집에서 영화','밖에서 파티'],['캐롤은?','11월부터 튼다','24일에만 튼다'],['케이크는?','생크림','초코'],['선물은?','받는 게 좋다','주는 게 좋다'],['평생 하나만 끊어야 한다면?','라면','치킨'],['나는?','아침형 인간','저녁형 인간'],['노래방에서 나는?','마이크 잡는다','탬버린 담당'],['여름휴가는?','바다','산'],
  ['퇴근 후 연락','바로 답장','내일 답장'],['점심시간 1시간 더 vs 퇴근 1시간 빨리','점심 1시간 더','퇴근 1시간 빨리']];
@@ -581,7 +583,7 @@ function SCREEN(){
     if(S.phase==='sushi')o.g={sub:S.sushi.sub,rid:S.sushi.rid,round:S.sushi.round,seed:S.sushi.seed,speed:S.sushi.speed,n:Object.keys(S.sushi.res).length,res:S.sushi.sub==='result'?rankOf(S.sushi.res,v=>v==null?1e9:Math.abs(v)):null};
     if(S.phase==='ttl'){const nb=S.newbies[S.ttl.i];o.g={sub:S.ttl.sub,rid:S.ttl.rid,i:S.ttl.i,cnt:S.newbies.length,nb:nb?{name:nb.name,s:nb.s,lie:S.ttl.sub==='reveal'?nb.lie:null}:null,n:Object.keys(S.ttl.ans).length,score:S.ttl.sub!=='q'?rankOf(S.ttl.score,v=>-v):null,left:S.ttl.sub==='q'?Math.max(0,15000-(Date.now()-S.ttl.at)):0}}
     if(S.phase==='slot')o.g={sub:S.slot.sub,win:S.slot.win};
-    if(S.phase==='vote'){const g=S.vote,c=[0,0];Object.values(g.ans).forEach(v=>c[v]++);o.g={sub:g.sub,rid:g.rid,i:g.i,cnt:g.qs.length,q:g.qs[g.i],c}}
+    if(S.phase==='vote'){const g=S.vote,c=[0,0];Object.values(g.ans).forEach(v=>c[v]++);o.g={sub:g.sub,rid:g.rid,i:g.i,cnt:g.qs.length,q:g.qs[g.i],c,love:!!g.love}}
     if(S.phase==='ox'){const g=S.ox,q=g.order.length&&g.i>=0?OX_QS[g.order[g.i]]:null;const c={O:0,X:0};Object.values(g.ans).forEach(v=>c[v]++);
       o.g={sub:g.sub,rid:g.rid,i:g.i,num:g.i+1,total:g.order.length,q:q?q[0]:null,ans:g.sub==='reveal'?q[1]:null,exp:g.sub==='reveal'?q[2]:null,alive:Object.keys(g.alive),n:Object.keys(g.ans).length,c:g.sub==='reveal'?c:null,outN:g.outN||0,revived:!!g.revived,left:g.sub==='q'?Math.max(0,OX_SEC*1000-(Date.now()-g.at)):0}}
     if(S.phase==='bid'){const g=S.bid;o.g={sub:g.sub,rid:g.rid,max:g.max,n:Object.keys(g.bids).length,res:g.sub==='reveal'?g.res:null}}
@@ -660,7 +662,7 @@ function SCREEN(){
       if(a==='bomb'){const al={};Object.keys(S.names).filter(p=>online[p]||!Object.keys(online).length).forEach(p=>al[p]=1);S.bomb={sub:'ready',alive:al,holder:null,rid:rid(5),round:0,passes:0}}
       if(a==='chairs'){const al={};Object.keys(S.names).filter(p=>online[p]||!Object.keys(online).length).forEach(p=>al[p]=1);S.chairs={sub:'ready',alive:al,chairs:Math.max(1,Object.keys(al).length-1),seated:[],out:[],early:{},rid:rid(5),round:0}}
       RACEBGM.stop();if(a!=='chairs'){JINGLE.stop();clearTimeout(chairT)}if(a!=='bomb')clearInterval(bombT);
-      if(a==='vote')S.vote={i:0,sub:'ready',ans:{},rid:rid(5),qs:S.vote.qs&&S.vote.qs.length?S.vote.qs:VOTE_QS};
+      if(a==='vote')S.vote={i:0,sub:'ready',ans:{},rid:rid(5),qs:S.vote.qs&&S.vote.qs.length?S.vote.qs:VOTE_QS,love:!!S.vote.love};
       if(a==='ox'){const ord=OX_QS.map((_,i)=>i).sort(()=>Math.random()-.5);const al={};Object.keys(S.names).forEach(p=>al[p]=1);S.ox={sub:'ready',i:-1,order:ord,alive:al,ans:{},rid:rid(5),start:Object.keys(al).length}}
       const ON=()=>Object.keys(S.names).filter(p=>online[p]||!Object.keys(online).length);
       const TEAMS=()=>{const ids=shuf(ON()),by={};ids.forEach(p=>{const t=(S.tables||{})[p];if(t>=1&&t<=4)(by[t]=by[t]||[]).push(p)});let ks=Object.keys(by).sort();
@@ -730,7 +732,8 @@ function SCREEN(){
     if(S.phase==='vote'){const g=S.vote;
       if(c==='start'){g.sub='q';g.ans={};g.rid=rid(5);SFX.go()}
       if(c==='next'){g.i=(g.i+1)%g.qs.length;g.sub='q';g.ans={};g.rid=rid(5);SFX.go()}
-      if(c==='voteqs'){const q=String(a||'').split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(x=>x.length>=3&&x[0]&&x[1]&&x[2]);if(q.length){g.qs=q;g.i=0;g.sub='ready';g.ans={}}}}
+      if(c==='lovepack'){g.qs=shuf(LOVE_QS.slice());g.love=true;g.i=0;g.sub='ready';g.ans={};SFX.drum(8)}
+      if(c==='voteqs'){g.love=false;const q=String(a||'').split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(x=>x.length>=3&&x[0]&&x[1]&&x[2]);if(q.length){g.qs=q;g.i=0;g.sub='ready';g.ans={}}}}
     if(S.phase==='ox'){const g=S.ox;
       if(c==='start'&&g.sub!=='q'&&g.sub!=='end'&&g.i<g.order.length-1){g.i++;g.sub='q';g.ans={};g.rid=rid(5);g.at=Date.now();SFX.go();setTimeout(()=>{if(S.phase==='ox'&&S.ox.rid===g.rid&&g.sub==='q'){SFX.buzz();draw();bcast()}},OX_SEC*1000+200)}
       if(c==='reveal'&&g.sub==='q'){const q=OX_QS[g.order[g.i]],al=Object.keys(g.alive);const wrong=al.filter(p=>g.ans[p]!==q[1]);
@@ -883,7 +886,7 @@ function SCREEN(){
     S.last={prize:rk.map(x=>x[0]),pz,t:Date.now()};SFX.fanfare();confetti(260);
     const d=document.createElement('div');d.className='overlay';d.style.background='rgba(8,8,10,.82)';d.innerHTML=`<div style="position:relative;height:74vh;aspect-ratio:1400/900;animation:pop .6s cubic-bezier(.2,1.6,.4,1)"><img src="assets/w/winner_frame.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%"><div style="position:absolute;left:20%;right:20%;top:29%;bottom:24%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6vh">${rk.map(x=>`<div class="bh" style="font-size:${rk.length>1?5.2:9}vh;color:var(--gold);line-height:1.1;text-align:center;word-break:keep-all">${esc(nameOf(x[0]))}${pz[x[0]]?` <span style="color:#fff;font-size:.62em">→ 🎁 ${esc(pz[x[0]])}</span>`:''}</div>`).join('')}<div class="sub" style="font-size:4.2vh;color:#fff">선물 당첨!</div></div></div>`;document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}
   function wheelSegs(){if(S.wheel&&S.wheel.pen)return (S.penList&&S.penList.length?S.penList:PEN_DEF).slice(0,16);const P=S.prizes||{left:[]};return (P.left.length?P.left:['🎁 선물']).slice(0,16)}
-  function currentLast(){const ph=S.phase,g=S[ph]||{};if(ph==='bomb'&&g.lastOut&&S.names[g.lastOut])return [g.lastOut];
+  function currentLast(){const ph=S.phase,g=S[ph]||{};if(ph==='vote'){const A=g.ans||{},c=[0,0];Object.values(A).forEach(v=>c[v]++);if(c[0]===c[1])return [];const mn=c[0]<c[1]?0:1;return Object.keys(A).filter(p=>A[p]===mn&&S.names[p])}   /* 밸런스: 소수파 = 꼴등 */if(ph==='bomb'&&g.lastOut&&S.names[g.lastOut])return [g.lastOut];
     if(Array.isArray(g.out)&&g.out.length){const o=g.out.map(x=>typeof x==='string'?x:Array.isArray(x)?x[0]:x&&x.pid).filter(p=>S.names[p]);if(o.length)return ph==='chairs'?o:[o[0]]}
     const rk=currentRank().filter(x=>typeof x[2]==='number');if(rk.length>=2){const mx=Math.max(...rk.map(x=>x[2])),L=rk.filter(x=>x[2]===mx).map(x=>x[0]);if(L.length<rk.length)return L}return []}
   function penStart(q){q=(q||[]).filter(p=>S.names[p]);if(!q.length)return false;S.wheel={back:S.phase==='wheel'?(S.wheel&&S.wheel.back)||'lobby':S.phase,game:GAMES[S.phase==='wheel'?(S.wheel&&S.wheel.back):S.phase]||'',queue:q,i:0,sub:'ready',rid:rid(5),rot:(S.wheel&&S.wheel.rot)||0,pen:true};stopAnim();S.phase='wheel';SFX.drum(12);return true}
@@ -1139,7 +1142,7 @@ function SCREEN(){
         <div class="names" id="crowdbox" style="left:1vw;right:1vw;top:20vh;bottom:1vh"></div><div class="sub" style="position:absolute;right:3vw;bottom:3vh;font-size:4vh;z-index:3">남은 사람 ${al.length}명</div>${hud()}`}
     else if(ph==='vote'){
       const g=S.vote,q=g.qs[g.i]||['','',''],c=[0,0];Object.values(g.ans).forEach(v=>c[v]++);const tot=Math.max(1,c[0]+c[1]);
-      h+=`<div class="tag bh">📊 밸런스 투표 <span class="sub" style="font-size:4vh">${g.i+1}/${g.qs.length}</span></div>
+      h+=`<div class="tag bh">${g.love?'💘 연애 밸런스':'📊 밸런스 투표'} <span class="sub" style="font-size:4vh">${g.i+1}/${g.qs.length}</span></div>
       <div class="bh" style="position:absolute;left:0;right:0;top:13vh;text-align:center;font-size:9vh;color:#fff">${esc(q[0])}</div>
       ${g.sub==='ready'?`<div class="center" style="top:30vh"><div class="sub" style="font-size:6vh">MC가 시작하면 폰으로 하나를 고르세요</div></div>`:`
       <div class="names" id="crowdbox" style="left:1vw;right:1vw;top:52vh;bottom:1vh"></div><div style="position:absolute;left:4vw;right:4vw;top:27vh;height:23vh;display:flex;gap:3vw">
@@ -1608,7 +1611,7 @@ function MC(){
     let h=`<div class="mc">${st.ver!==VER?`<div class="st" style="background:#7a2a3a;margin-bottom:2vw">⚠️ 빔 화면이 옛날 판이에요. 빔 화면에서 새로고침(F5)을 눌러 주세요 — 진행 상태는 그대로 남아요</div>`:''}<div class="st">방 <b>${esc(room)}</b> · 지금 <b style="color:var(--gold)">${GAMES[ph]||'MC 연결'}</b><br>접속 ${st.online}명 / 이름 ${st.total}명 · 선물 지급 ${st.winners.length}명</div>`;
     if(ph==='setup')h+=`<button class="wide" style="background:var(--mint);color:#06281f;margin-top:4vw;font-size:6vw;padding:6vw" onclick="__cmd('phase','lobby')">입장 화면 열기</button>`;
     /* 2026-12-19 사용자 "진행자 UI 너무 안 좋다" → 지금 게임 · 진행 버튼을 맨 위, 게임 목록은 아래로 종류별 */
-    h+=`<div class="now">${GAME_EMO[ph]||'🎄'} <b>${ph==='bracket'&&st.brKind!=null?BRN['br'+st.brKind]:GAMES[ph]||'대기'}${st.bm&&(ph==='race'||ph==='tug')?' · 토너먼트 경기':''}</b><span>진행 버튼</span></div><div class="grid">`;
+    h+=`<div class="now">${ph==='vote'&&g.love?'💘':GAME_EMO[ph]||'🎄'} <b>${ph==='vote'&&g.love?'연애 밸런스':ph==='bracket'&&st.brKind!=null?BRN['br'+st.brKind]:GAMES[ph]||'대기'}${st.bm&&(ph==='race'||ph==='tug')?' · 토너먼트 경기':''}</b><span>진행 버튼</span></div><div class="grid">`;
     if(ph==='cheers')h+=`<button class="go" onclick="__cmd('start')">다시 채우기</button><div class="st">${g.done?'건배 완료!':Math.round((g.total||0)/(g.target||1)*100)+'%'}</div>`;
     if(ph==='aging')h+=`<button class="go" onclick="__cmd('start')">${g.sub==='play'?'다시 시작':'시작!'}</button><button onclick="__cmd('reveal')">결과 공개</button><div class="st">${g.sub==='play'?'제출 '+g.n+'명':g.sub==='result'?'공개됨':'대기'}</div>`;
     if(ph==='sushi')h+=`<button class="go" onclick="__cmd('start')">${g.round?'다음 판 · 더 빠르게':'시작!'}</button><button onclick="__cmd('reveal')">결과 공개</button><div class="st">${g.sub==='play'?'누른 사람 '+g.n+'명':g.sub==='result'?'공개됨':'대기'}</div>`;
@@ -1657,7 +1660,7 @@ function MC(){
       <details${window.__penOpen?' open':''} ontoggle="window.__penOpen=this.open"><summary class="st" style="font-size:3.8vw;margin-top:2vw">✏️ 벌칙 목록 고치기 (${pl.length}개)</summary><textarea id="penl" style="margin-top:2vw;min-height:44vw">${esc(localStorage.getItem('hs_pen_'+room)||pl.join('\n'))}</textarea><button class="wide" onclick="localStorage.setItem('hs_pen_${room}',document.getElementById('penl').value);__cmd('penlist',document.getElementById('penl').value);alert('벌칙 목록 저장')">벌칙 목록 저장</button></details></div><div class="grid">`}
     if(st.bm&&(ph==='race'||ph==='tug'))h+=`<button class="go" style="grid-column:1/3;background:#ffd23f;color:#2b1206" onclick="__cmd('phase','bracket')">🏆 토너먼트 대진표로 돌아가기</button>`;
     h+=`</div>`;
-    h+=`<h2>게임 바꾸기 <span style="font-size:3.4vw;color:var(--dim)">★ = 8명에 딱</span></h2>`+GAME_GROUPS.map(([gt,ks])=>`<div class="gg">${gt}</div><div class="grid">${ks.map(p=>BRN[p]?`<button class="${ph==='bracket'&&(st.brKind===(p==='br1'?1:0))?'on':''}" onclick="__brGo(${p==='br1'?1:0})">🏆 ${BRN[p]} ★</button>`:`<button class="${ph===p?'on':''}" onclick="__cmd('phase','${p}')">${GAME_EMO[p]||''} ${GAMES[p]}${GOOD8.includes(p)?' ★':''}</button>`).join('')}</div>`).join('');
+    h+=`<h2>게임 바꾸기 <span style="font-size:3.4vw;color:var(--dim)">★ = 8명에 딱</span></h2>`+GAME_GROUPS.map(([gt,ks])=>`<div class="gg">${gt}</div><div class="grid">${ks.map(p=>p==='love'?`<button class="${ph==='vote'&&st.g&&st.g.love?'on':''}" onclick="__cmd('phase','vote');setTimeout(()=>__cmd('lovepack'),300)">💘 연애 밸런스 ★</button>`:BRN[p]?`<button class="${ph==='bracket'&&(st.brKind===(p==='br1'?1:0))?'on':''}" onclick="__brGo(${p==='br1'?1:0})">🏆 ${BRN[p]} ★</button>`:`<button class="${ph===p?'on':''}" onclick="__cmd('phase','${p}')">${GAME_EMO[p]||''} ${GAMES[p]}${GOOD8.includes(p)?' ★':''}</button>`).join('')}</div>`).join('');
     if(['aging','sushi','price','ox','bid','ttl','slot','race','tug','rps','cho','bomb','chairs','nunchi','faceq','liar','relay','snow'].includes(ph))h+=`<h2>선물 ${st.prizes&&st.prizes.mode==='random'?'(🎡 룰렛)':'(순서대로)'}</h2><div class="grid"><button onclick="__cmd('prize',1)">🎁 1등 지급</button><button onclick="__cmd('prize',3)">🎁 1~3등 지급</button>${['tug','relay','snow','liar','nunchi'].includes(ph)?`<button style="grid-column:1/3" onclick="__cmd('prize',999)">🎁 이긴 쪽 전원 지급</button>`:''}</div>`;
     {const P=st.prizes||{list:[],left:[],mode:'fixed'};h+=`<details style="margin-top:3vw"${window.__pzOpen?' open':''} ontoggle="window.__pzOpen=this.open"><summary class="st" style="font-size:4.4vw">🎁 상품 설정 · 남은 상품 ${P.left.length}개 ${P.left.length?'('+esc(P.left.slice(0,4).join(', '))+(P.left.length>4?' …':'')+')':''}</summary>
       <div class="grid"><div class="st" style="grid-column:1/3">상품 이름을 한 줄에 하나씩 · 위에서부터 1등 상품</div><textarea id="pzl" style="grid-column:1/3;min-height:28vw" oninput="localStorage.setItem('hs_pz_${room}',this.value)">${esc(localStorage.getItem('hs_pz_'+room)||P.list.join('\n'))}</textarea>
