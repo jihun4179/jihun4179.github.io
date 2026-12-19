@@ -139,6 +139,9 @@ canvas.fx{position:fixed;inset:0;pointer-events:none;z-index:40}
 /* ---------- MC ---------- */
 .mc{position:absolute;inset:0;overflow:auto;padding:4vw;background:#071a2d}
 .mc h2{font-size:5vw;margin:5vw 0 2vw;color:var(--sal2)}
+.mc .now{position:sticky;top:-4vw;z-index:5;margin:3vw -4vw 2.4vw;padding:3.4vw 4vw;background:linear-gradient(90deg,#c0392b,#e67e22);font-size:6.4vw;font-weight:900;box-shadow:0 2vw 4vw rgba(0,0,0,.4)}
+.mc .now span{float:right;font-size:3.4vw;font-weight:700;opacity:.85;margin-top:1.6vw}
+.mc .gg{font-size:4vw;font-weight:800;color:#9fd0ff;margin:3.4vw 0 1.6vw}
 .mc .st{background:#0e2e4a;border-radius:3vw;padding:3vw;font-weight:700;font-size:4vw;line-height:1.6}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4vw}
 .grid button,.mc .wide{padding:4vw 2vw;border-radius:3vw;font-size:4.4vw;font-weight:900;background:#1b5b8a;color:#fff}
@@ -272,10 +275,13 @@ function joinRoom(room,pkey,handlers,client,host){
 }
 
 /* ---------------- 게임 이름 ---------------- */
-const VER='2026-12-08f';   // 빔 화면 · 폰 · MC 가 같은 판인지 확인 (다르면 MC 에 새로고침 안내)
+const VER='2026-12-19a';   // 빔 화면 · 폰 · MC 가 같은 판인지 확인 (다르면 MC 에 새로고침 안내)
 const TITLE='크리스마스 파티';
 const LOGO="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'><polygon points='100,8 104,20 117,20 107,28 111,40 100,32 89,40 93,28 83,20 96,20' fill='%23ffd23f'/><polygon points='100,30 70,64 84,64 58,92 80,92 52,116 148,116 120,92 142,92 116,64 130,64' fill='%2324a148'/><circle cx='86' cy='76' r='4' fill='%23ff4d6d'/><circle cx='114' cy='86' r='4' fill='%23ffd23f'/><circle cx='96' cy='104' r='4' fill='%23ffffff'/><circle cx='124' cy='106' r='4' fill='%23ff4d6d'/><circle cx='104' cy='58' r='3.5' fill='%23ffffff'/></svg>";   // 2026-12-01 사용자가 준 회사 로고 (흰색판 — 어두운 화면용)
 const TAGS=['산타는 오늘 밤 야근 중','선물은 크게, 리액션은 더 크게','케이크 마지막 조각은 가위바위보로','드레스코드: 빨강 아니면 초록','오늘만큼은 캐롤 무한 반복','솔로든 커플이든 오늘은 다 같이','루돌프 코 빨개질 때까지 놀기','메리 크리스마스 & 해피 뉴 이어'];
+const GAME_EMO={lobby:'🚪',bracket:'🏆',slot:'🎁',wheel:'🎡',race:'🏃',tug:'💪',relay:'🎽',snow:'⛄',bomb:'💣',chairs:'🪑',cheers:'🍻',ox:'⭕',cho:'🔤',faceq:'🙂',liar:'🕵️',ttl:'🤥',vote:'⚖️',rps:'✌️',nunchi:'👀',bid:'💰',boxes:'📦',price:'🏷️',aging:'⏱️',sushi:'🎠'};
+const GAME_GROUPS=[['🎬 시작 · 선물',['lobby','bracket','slot']],['⚡ 손가락 대결',['race','tug','relay','snow','bomb','chairs','cheers']],['🧠 머리 쓰기',['ox','cho','faceq','liar','ttl','vote']],['🎲 운 · 눈치',['rps','nunchi','bid','boxes','price','aging','sushi']]];
+const GOOD8=['race','tug','bomb','chairs','ox','cho','faceq','liar','rps','nunchi','boxes','slot'];
 const GAMES={nunchi:'눈치 숫자',boxes:'복불복 상자',faceq:'얼굴 맞히기',liar:'라이어 게임',relay:'팀 계주',snow:'눈싸움',wheel:'상품 룰렛',bracket:'토너먼트',bomb:'폭탄 돌리기',chairs:'의자 뺏기',lobby:'입장',cheers:'건배 게이지',aging:'7초 맞히기',sushi:'회전 선물',price:'얼마에 팔래?',vote:'밸런스 투표',ox:'OX 서바이벌',bid:'눈치 경매',ttl:'진실 or 거짓',slot:'선물 추첨',race:'달리기 경주',tug:'줄다리기',cho:'초성 퀴즈',rps:'가위바위보'};
 /* 2026-12-02 사용자: 밸런스 투표 · OX 상식 서바이벌(30문제 이상) · 1등 하면 손해 경매 */
 const VOTE_QS=[['중국집 국룰은?','짜장면','짬뽕'],['오늘 2차는?','간다!','집에 간다'],['탕수육은?','부먹','찍먹'],['월급 2배 + 주 6일 출근','한다','안 한다'],['연말 보너스는?','현금 100만 원','휴가 5일'],
@@ -384,13 +390,17 @@ function makeCrowd(T){
     body:new T.CapsuleGeometry(.2,.14,6,18),arm:new T.CapsuleGeometry(.064,.15,4,10),leg:new T.CapsuleGeometry(.074,.07,4,10),shoe:new T.SphereGeometry(.085,12,8),
     shadow:new T.CircleGeometry(.34,24),hatCone:new T.ConeGeometry(.34,.62,24),hatBrim:new T.TorusGeometry(.36,.075,10,28),pom:new T.SphereGeometry(.09,12,10)};
   G.arm.translate(0,-.12,0);
+  G.alba=new T.PlaneGeometry(1.5,1.5);G.alba.translate(0,.74,0);
+  const ALBA=['pizza','burger','grill','cargo','lifeguard','pcbang','themepark','bakery','beauty','cinema','gym','salon','clothes'],albaT={},albaOf=new Map(),TL=new T.TextureLoader();
+  const albaTex=k=>{if(!albaT[k]){albaT[k]=TL.load('assets/alba/'+k+'.png');albaT[k].colorSpace=T.SRGBColorSpace}return albaT[k]};
+  const albaPick=pid=>{if(!albaOf.has(pid)){const used=new Set(albaOf.values());let i=hash(pid)%ALBA.length;for(let k=0;k<ALBA.length&&used.has(i);k++)i=(i+1)%ALBA.length;albaOf.set(pid,i)}return ALBA[albaOf.get(pid)]};
   /* 얼굴 = 머리 앞쪽에 붙은 둥근 조각 (곡면) — 사진을 정면에서 평평하게 보이도록 위치로 UV 를 다시 계산 */
+  const hash=s=>{let h=7;for(const ch of s)h=(h*131+ch.charCodeAt(0))>>>0;return h};
   const FR=.468,FA=.76;const face=new T.SphereGeometry(FR,32,16,0,Math.PI*2,0,FA);face.rotateX(Math.PI/2);
   {const p=face.attributes.position,uv=face.attributes.uv,m=FR*Math.sin(FA);for(let i=0;i<p.count;i++)uv.setXY(i,.5+p.getX(i)/(2*m),.5+p.getY(i)/(2*m));uv.needsUpdate=true}
   G.face=face;
   const shadowM=new T.MeshBasicMaterial({color:0,transparent:true,opacity:.28,depthWrite:false});
   const preTex={};const presetTex=k=>{if(!preTex[k]){const c=document.createElement('canvas');c.width=c.height=256;drawFace(c.getContext('2d'),k);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;preTex[k]=t}return preTex[k]};
-  const hash=s=>{let h=7;for(const ch of s)h=(h*131+ch.charCodeAt(0))>>>0;return h};
   function label(name,on,bg){const c=document.createElement('canvas');c.width=384;c.height=96;const x=c.getContext('2d');x.font='900 54px "Pretendard","Noto Sans KR",system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';
     const w=Math.min(372,x.measureText(name).width+44);x.globalAlpha=on?1:.5;x.fillStyle=bg||'rgba(14,20,30,.82)';x.beginPath();x.roundRect((384-w)/2,10,w,76,38);x.fill();x.fillStyle='#fff';x.fillText(name,192,50,340);
     const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;const s=new T.Sprite(new T.SpriteMaterial({map:t,depthWrite:false,depthTest:false}));s.scale.set(1.5,.375,1);s.renderOrder=5;return s}
@@ -414,6 +424,7 @@ function makeCrowd(T){
     {const hg=new T.Group();hg.position.set(0,.3,-.03);hg.rotation.set(-.14,0,-.2);hg.scale.setScalar(.8);const br=new T.Mesh(G.hatBrim,HATW);br.rotation.x=Math.PI/2;hg.add(br);const cn=new T.Mesh(G.hatCone,HATR);cn.position.y=.3;cn.rotation.z=-.25;hg.add(cn);const pm=new T.Mesh(G.pom,HATW);pm.position.set(.08,.62,0);hg.add(pm);head.add(hg)}   // 산타 모자 (크리스마스판)
     const fm=new T.MeshBasicMaterial({map:presetTex('p0')});const fc=new T.Mesh(G.face,fm);fc.rotation.x=.04;head.add(fc);
     const c={pid:p.pid,g,rig,head,arms,legs,fm,f:null,lk:null,lab:null,gift:null,ph:(h%1000)/159,x:0,y:0,z:0,tx:0,ty:0,tz:0,ry:0,rx:0,pose:'auto',labPos:'below',drop:first?-1:1,vy:0,wave:first?0:1.6,nextWave:2+(h%7),sq:1,on:true};
+    {const bb=new T.Group();bb.add(new T.Mesh(G.alba,new T.MeshBasicMaterial({map:albaTex(albaPick(p.pid)),transparent:true,alphaTest:.08,side:T.DoubleSide})));rig.add(bb);c.bb=bb;body.visible=head.visible=false;arms.forEach(a=>a.visible=false);legs.forEach(l=>l.visible=false)}
     scene.add(g);chars.set(p.pid,c);return c}
   function setFace(c,f){if(c.f===f)return;c.f=f;if(!f||/^p[0-4]$/.test(f)){c.fm.map=presetTex(f||'p0');c.fm.needsUpdate=true;return}
     const img=new Image();img.onload=()=>{if(c.f!==f)return;const cv=document.createElement('canvas');cv.width=cv.height=256;cv.getContext('2d').drawImage(img,0,0,256,256);const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;c.fm.map=t;c.fm.needsUpdate=true};img.src=f}
@@ -446,7 +457,7 @@ function makeCrowd(T){
       else{bob=c.on?Math.abs(Math.sin(s*3.2+c.ph))*.05:0;headZ=c.on?Math.sin(s*1.6+c.ph)*.09:.22;headX=c.on?0:.25;sway=Math.sin(s*.7+c.ph)*.12}
       c.rx+=(rx-c.rx)*Math.min(1,dt*8);c.rz=(c.rz||0)+(rz-(c.rz||0))*Math.min(1,dt*7);
       c.g.position.set(c.x,c.y,c.z);c.rig.position.y=bob+(pose==='fall'?.2:pose==='sit'?-.17:pose==='flop'?.1:0);if(pose==='pull'){c.rig.position.x=-Math.sin(c.ry)*jerk*.16;c.rig.position.z=-Math.cos(c.ry)*jerk*.16}else{c.rig.position.x=0;c.rig.position.z=0}c.rig.scale.set(2-c.sq,c.sq,2-c.sq);
-      c.rig.rotation.set(c.rx,c.ry+sway,c.rz);c.head.rotation.z=headZ;c.head.rotation.x=headX;
+      c.rig.rotation.set(c.rx,c.ry+sway,c.rz);if(c.bb){c.bb.rotation.y=-(c.ry+sway);c.bb.scale.x=Math.sin(c.ry)<-.3?-1:1}c.head.rotation.z=headZ;c.head.rotation.x=headX;
       if(pose==='sit'){c.legs[0].rotation.x=legA;c.legs[1].rotation.x=legA}else if(pose==='pull'||pose==='grip'){c.legs[0].rotation.x=-legA;c.legs[1].rotation.x=legA*.55}else{c.legs[0].rotation.x=legA;c.legs[1].rotation.x=-legA}
       if(pose==='run'){c.arms[0].rotation.set(-armRun,0,-.25);c.arms[1].rotation.set(armRun,0,.25)}
       else if(pose==='pull'||pose==='grip'||pose==='sit'){c.arms[0].rotation.set(armX,0,-.12);c.arms[1].rotation.set(armX,0,.12)}else if(pose==='host'){c.arms[0].rotation.set(0,0,-.32);c.arms[1].rotation.set(-.3,0,2.45+Math.sin(s*3)*.15)}else if(pose==='throw'){c.arms[0].rotation.set(0,0,-.35);c.arms[1].rotation.set(-1.3-Math.sin(s*11+c.ph)*1.35,0,.25)}
@@ -1544,8 +1555,8 @@ function MC(){
     const g=st.g||{},ph=st.phase;
     let h=`<div class="mc">${st.ver!==VER?`<div class="st" style="background:#7a2a3a;margin-bottom:2vw">⚠️ 빔 화면이 옛날 판이에요. 빔 화면에서 새로고침(F5)을 눌러 주세요 — 진행 상태는 그대로 남아요</div>`:''}<div class="st">방 <b>${esc(room)}</b> · 지금 <b style="color:var(--gold)">${GAMES[ph]||'MC 연결'}</b><br>접속 ${st.online}명 / 이름 ${st.total}명 · 선물 지급 ${st.winners.length}명</div>`;
     if(ph==='setup')h+=`<button class="wide" style="background:var(--mint);color:#06281f;margin-top:4vw;font-size:6vw;padding:6vw" onclick="__cmd('phase','lobby')">입장 화면 열기</button>`;
-    h+=`<h2>게임 고르기</h2><div class="grid">${['lobby','bracket','price','vote','ox','bid','cheers','aging','sushi','ttl','race','tug','rps','cho','bomb','chairs','nunchi','boxes','faceq','liar','relay','snow','slot'].map(p=>`<button class="${ph===p?'on':''}" onclick="__cmd('phase','${p}')">${GAMES[p]}</button>`).join('')}</div>`;
-    h+=`<h2>진행</h2><div class="grid">`;
+    /* 2026-12-19 사용자 "진행자 UI 너무 안 좋다" → 지금 게임 · 진행 버튼을 맨 위, 게임 목록은 아래로 종류별 */
+    h+=`<div class="now">${GAME_EMO[ph]||'🎄'} <b>${GAMES[ph]||'대기'}</b><span>진행 버튼</span></div><div class="grid">`;
     if(ph==='cheers')h+=`<button class="go" onclick="__cmd('start')">다시 채우기</button><div class="st">${g.done?'건배 완료!':Math.round((g.total||0)/(g.target||1)*100)+'%'}</div>`;
     if(ph==='aging')h+=`<button class="go" onclick="__cmd('start')">${g.sub==='play'?'다시 시작':'시작!'}</button><button onclick="__cmd('reveal')">결과 공개</button><div class="st">${g.sub==='play'?'제출 '+g.n+'명':g.sub==='result'?'공개됨':'대기'}</div>`;
     if(ph==='sushi')h+=`<button class="go" onclick="__cmd('start')">${g.round?'다음 판 · 더 빠르게':'시작!'}</button><button onclick="__cmd('reveal')">결과 공개</button><div class="st">${g.sub==='play'?'누른 사람 '+g.n+'명':g.sub==='result'?'공개됨':'대기'}</div>`;
@@ -1590,6 +1601,7 @@ function MC(){
           `<button onclick="__cmd('brundo')" ${g.canUndo?'':'disabled'}>↩ 하나 되돌리기</button><button onclick="if(confirm('결과를 다 지울까요?'))__cmd('brreset')">결과 모두 지우기</button>`}}
     if(ph==='slot')h+=`<button class="go" onclick="__cmd('start')">돌리기!</button><button onclick="__cmd('excl',${st.excl?0:1})">${st.excl?'받은 사람 빼기 ✔':'받은 사람도 포함'}</button>`;
     h+=`</div>`;
+    h+=`<h2>게임 바꾸기 <span style="font-size:3.4vw;color:var(--dim)">★ = 8명에 딱</span></h2>`+GAME_GROUPS.map(([gt,ks])=>`<div class="gg">${gt}</div><div class="grid">${ks.map(p=>`<button class="${ph===p?'on':''}" onclick="__cmd('phase','${p}')">${GAME_EMO[p]||''} ${GAMES[p]}${GOOD8.includes(p)?' ★':''}</button>`).join('')}</div>`).join('');
     if(['aging','sushi','price','ox','bid','ttl','slot','race','tug','rps','cho','bomb','chairs','nunchi','faceq','liar','relay','snow'].includes(ph))h+=`<h2>선물 ${st.prizes&&st.prizes.mode==='random'?'(🎡 룰렛)':'(순서대로)'}</h2><div class="grid"><button onclick="__cmd('prize',1)">🎁 1등 지급</button><button onclick="__cmd('prize',3)">🎁 1~3등 지급</button>${['tug','relay','snow','liar','nunchi'].includes(ph)?`<button style="grid-column:1/3" onclick="__cmd('prize',999)">🎁 이긴 쪽 전원 지급</button>`:''}</div>`;
     {const P=st.prizes||{list:[],left:[],mode:'fixed'};h+=`<details style="margin-top:3vw"${window.__pzOpen?' open':''} ontoggle="window.__pzOpen=this.open"><summary class="st" style="font-size:4.4vw">🎁 상품 설정 · 남은 상품 ${P.left.length}개 ${P.left.length?'('+esc(P.left.slice(0,4).join(', '))+(P.left.length>4?' …':'')+')':''}</summary>
       <div class="grid"><div class="st" style="grid-column:1/3">상품 이름을 한 줄에 하나씩 · 위에서부터 1등 상품</div><textarea id="pzl" style="grid-column:1/3;min-height:28vw" oninput="localStorage.setItem('hs_pz_${room}',this.value)">${esc(localStorage.getItem('hs_pz_'+room)||P.list.join('\n'))}</textarea>
