@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>크리스마스 파티</title>
 <link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
@@ -138,6 +139,11 @@ canvas.fx{position:fixed;inset:0;pointer-events:none;z-index:40}
 .ptarget .t b{font-size:8vw;font-family:'Black Han Sans'}
 /* ---------- MC ---------- */
 .mc{position:absolute;inset:0;overflow:auto;padding:4vw;background:#071a2d}
+.chgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw;width:100%;margin:3vw 0 4vw}
+.chp{background:#1d2433;border-radius:3vw;padding:1.4vw .6vw;border:.8vw solid transparent;color:#fff;display:flex;flex-direction:column;align-items:center}
+.chp img{width:100%;aspect-ratio:1;object-fit:contain}
+.chp span{font-size:2.9vw;font-weight:800;margin-top:.6vw;white-space:nowrap}
+.chp.on{border-color:#ffd23f;background:#3a3218}
 .mc h2{font-size:5vw;margin:5vw 0 2vw;color:var(--sal2)}
 .mc .now{position:sticky;top:-4vw;z-index:5;margin:3vw -4vw 2.4vw;padding:3.4vw 4vw;background:linear-gradient(90deg,#c0392b,#e67e22);font-size:6.4vw;font-weight:900;box-shadow:0 2vw 4vw rgba(0,0,0,.4)}
 .mc .now span{float:right;font-size:3.4vw;font-weight:700;opacity:.85;margin-top:1.6vw}
@@ -275,13 +281,16 @@ function joinRoom(room,pkey,handlers,client,host){
 }
 
 /* ---------------- 게임 이름 ---------------- */
-const VER='2026-12-19c';   // 빔 화면 · 폰 · MC 가 같은 판인지 확인 (다르면 MC 에 새로고침 안내)
+const VER='2026-12-19f';   // 빔 화면 · 폰 · MC 가 같은 판인지 확인 (다르면 MC 에 새로고침 안내)
 const TITLE='크리스마스 파티';
 const LOGO="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'><polygon points='100,8 104,20 117,20 107,28 111,40 100,32 89,40 93,28 83,20 96,20' fill='%23ffd23f'/><polygon points='100,30 70,64 84,64 58,92 80,92 52,116 148,116 120,92 142,92 116,64 130,64' fill='%2324a148'/><circle cx='86' cy='76' r='4' fill='%23ff4d6d'/><circle cx='114' cy='86' r='4' fill='%23ffd23f'/><circle cx='96' cy='104' r='4' fill='%23ffffff'/><circle cx='124' cy='106' r='4' fill='%23ff4d6d'/><circle cx='104' cy='58' r='3.5' fill='%23ffffff'/></svg>";   // 2026-12-01 사용자가 준 회사 로고 (흰색판 — 어두운 화면용)
 const TAGS=['산타는 오늘 밤 야근 중','선물은 크게, 리액션은 더 크게','케이크 마지막 조각은 가위바위보로','드레스코드: 빨강 아니면 초록','오늘만큼은 캐롤 무한 반복','솔로든 커플이든 오늘은 다 같이','루돌프 코 빨개질 때까지 놀기','메리 크리스마스 & 해피 뉴 이어'];
 const GAME_EMO={lobby:'🚪',bracket:'🏆',slot:'🎁',wheel:'🎡',race:'🏃',tug:'💪',relay:'🎽',snow:'⛄',bomb:'💣',chairs:'🪑',cheers:'🍻',ox:'⭕',cho:'🔤',faceq:'🙂',liar:'🕵️',ttl:'🤥',vote:'⚖️',rps:'✌️',nunchi:'👀',bid:'💰',boxes:'📦',price:'🏷️',aging:'⏱️',sushi:'🎠'};
 const GAME_GROUPS=[['🎬 시작 · 선물',['lobby','slot']],['👤 개인전',['br1','race','bomb','chairs','rps','ox','cho','faceq','nunchi','boxes','liar','ttl','bid','price','aging','sushi']],['👥 팀전',['br0','tug','relay','snow']],['🙌 다 같이',['cheers','vote']]];   /* 2026-12-19 사용자: 개인전 · 팀전으로 나누고, 토너먼트도 개인 · 팀 따로 */
 const GOOD8=['br1','br0','race','tug','bomb','chairs','ox','cho','faceq','liar','rps','nunchi','boxes','slot'];
+/* 알바 디펜스 알바생 16명 (2026-12-19 사용자: 3D 로 통일 · 16명 · 직접 고르기) — assets/alba/r_*.png */
+const ALBA_K=['r_conv','r_cook','r_barista','r_pcbang','r_pizza','r_lifeguard','r_cargo','r_grill','r_cinema','r_themepark','r_burger','r_cosmetic','r_gym','r_bakery','r_salon','r_clothes'];
+const ALBA_N=['편의점','급식 조리사','바리스타','PC방','피자 배달','워터파크','택배','고깃집','영화관','놀이공원','햄버거집','화장품 가게','헬스장','빵집','미용실','옷가게'];
 const BRN={br1:'개인 토너먼트',br0:'팀 토너먼트'};
 const GAMES={nunchi:'눈치 숫자',boxes:'복불복 상자',faceq:'얼굴 맞히기',liar:'라이어 게임',relay:'팀 계주',snow:'눈싸움',wheel:'상품 룰렛',bracket:'토너먼트',bomb:'폭탄 돌리기',chairs:'의자 뺏기',lobby:'입장',cheers:'건배 게이지',aging:'7초 맞히기',sushi:'회전 선물',price:'얼마에 팔래?',vote:'밸런스 투표',ox:'OX 서바이벌',bid:'눈치 경매',ttl:'진실 or 거짓',slot:'선물 추첨',race:'달리기 경주',tug:'줄다리기',cho:'초성 퀴즈',rps:'가위바위보'};
 /* 2026-12-02 사용자: 밸런스 투표 · OX 상식 서바이벌(30문제 이상) · 1등 하면 손해 경매 */
@@ -376,7 +385,7 @@ function drawFace(c,k){
   else{eye(35,47);eye(65,47);blush();smile()}
   c.restore()}
 
-function makeCrowd(T){
+function makeCrowd(T,X){
   const el=document.createElement('canvas');el.className='crowd3d';
   const ren=new T.WebGLRenderer({canvas:el,antialias:true,alpha:true});ren.outputColorSpace=T.SRGBColorSpace;
   const scene=new T.Scene();const cam=new T.OrthographicCamera(-1,1,1,-1,.1,100);cam.position.set(0,3.2,20);cam.lookAt(0,0,0);
@@ -392,8 +401,16 @@ function makeCrowd(T){
     shadow:new T.CircleGeometry(.34,24),hatCone:new T.ConeGeometry(.34,.62,24),hatBrim:new T.TorusGeometry(.36,.075,10,28),pom:new T.SphereGeometry(.09,12,10)};
   G.arm.translate(0,-.12,0);
   G.alba=new T.PlaneGeometry(1.5,1.5);G.alba.translate(0,.74,0);
-  const ALBA=['pizza','burger','grill','cargo','lifeguard','pcbang','themepark','bakery','beauty','cinema','gym','salon','clothes'],albaT={},albaOf=new Map(),TL=new T.TextureLoader();
+  G.balRim=new T.CircleGeometry(.43,40);G.balFace=new T.CircleGeometry(.37,40);G.knot=new T.ConeGeometry(.06,.1,10);G.str=new T.PlaneGeometry(.016,1);
+  const BALC=[0xff5a7a,0xffd23f,0x3ee6c1,0x7ab8ff,0xb48cff,0xff9f43,0x5ad17a,0xff7a59];
+  const ALBA=ALBA_K,albaT={},albaOf=new Map(),TL=new T.TextureLoader();
   const albaTex=k=>{if(!albaT[k]){albaT[k]=TL.load('assets/alba/'+k+'.png');albaT[k].colorSpace=T.SRGBColorSpace}return albaT[k]};
+  /* 게임 3D 모델 그대로 (2026-12-19 사용자: "게임에 3d 캐릭터 그대로 갖다 쓰면 되는데") — alba-*.fbx → Blender → assets/alba3d/*.glb, 동작 9개 */
+  const A3=['cvs','lunch','barista','pcbang','pizza','lifeguard','cargo','grill','cinema','park','burger','beauty','gym','bakery','salon','clothes'],glb={},gl=X&&X.GL?new X.GL():null;
+  const loadM=i=>{if(!gl||!A3[i])return Promise.reject(0);if(!glb[i])glb[i]=new Promise((res,rej)=>gl.load('assets/alba3d/'+A3[i]+'.glb',res,undefined,rej));return glb[i]};
+  function playClip(c,n){if(!c.mix||c.actN===n)return;const cl=c.clips[n];if(!cl)return;const a=c.mix.clipAction(cl);a.reset();if(n==='die'||n==='sit'){a.setLoop(T.LoopOnce,1);a.clampWhenFinished=true}else a.setLoop(T.LoopRepeat,Infinity);a.play();if(c.act&&c.act!==a)a.crossFadeFrom(c.act,.22,false);c.act=a;c.actN=n}
+  function setModel(c,i){c.mi=i;loadM(i).then(gt=>{if(c.mi!==i)return;if(c.model){c.rig.remove(c.model);c.model=null}const m=X.clone(gt.scene);const sc=1.6;m.scale.setScalar(sc);m.position.y=.164*sc;   /* 모델 실제 키(뼈대 적용) ≈ .975, 발 = -.164 — 16명 같은 뼈대라 고정값 */m.traverse(o=>{if(o.isMesh)o.frustumCulled=false});
+    c.rig.add(m);c.model=m;c.mix=new T.AnimationMixer(m);c.clips={};gt.animations.forEach(a=>c.clips[a.name]=a);c.act=null;c.actN=null;if(c.bb)c.bb.visible=false;playClip(c,'idle')}).catch(()=>{})}
   const albaPick=pid=>{if(!albaOf.has(pid)){const used=new Set(albaOf.values());let i=hash(pid)%ALBA.length;for(let k=0;k<ALBA.length&&used.has(i);k++)i=(i+1)%ALBA.length;albaOf.set(pid,i)}return ALBA[albaOf.get(pid)]};
   /* 얼굴 = 머리 앞쪽에 붙은 둥근 조각 (곡면) — 사진을 정면에서 평평하게 보이도록 위치로 UV 를 다시 계산 */
   const hash=s=>{let h=7;for(const ch of s)h=(h*131+ch.charCodeAt(0))>>>0;return h};
@@ -406,7 +423,7 @@ function makeCrowd(T){
     const w=Math.min(372,x.measureText(name).width+44);x.globalAlpha=on?1:.5;x.fillStyle=bg||'rgba(14,20,30,.82)';x.beginPath();x.roundRect((384-w)/2,10,w,76,38);x.fill();x.fillStyle='#fff';x.fillText(name,192,50,340);
     const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;const s=new T.Sprite(new T.SpriteMaterial({map:t,depthWrite:false,depthTest:false}));s.scale.set(1.5,.375,1);s.renderOrder=5;return s}
   const emoT={};function emoSp(t){if(!emoT[t]){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.textAlign='center';x.textBaseline='middle';if(/^\d+$/.test(t)){x.beginPath();x.arc(64,64,58,0,Math.PI*2);x.fillStyle='#ffd23f';x.fill();x.lineWidth=7;x.strokeStyle='#7a4a00';x.stroke();x.fillStyle='#2a1d00';x.font=`900 ${t.length>1?70:86}px "Pretendard","Noto Sans KR",sans-serif`;x.fillText(t,64,70)}else{x.font='104px serif';x.fillText(t,64,72)}emoT[t]=new T.CanvasTexture(c);emoT[t].colorSpace=T.SRGBColorSpace}
-    const s=new T.Sprite(new T.SpriteMaterial({map:emoT[t],depthWrite:false,depthTest:false}));s.scale.set(.85,.85,1);s.position.y=2.3;s.renderOrder=6;return s}
+    const s=new T.Sprite(new T.SpriteMaterial({map:emoT[t],depthWrite:false,depthTest:false}));s.scale.set(.85,.85,1);s.position.y=2.75;s.renderOrder=6;return s}
   let giftT=null;function gift(){if(!giftT){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.font='100px serif';x.textAlign='center';x.textBaseline='middle';x.fillText('🎁',64,70);giftT=new T.CanvasTexture(c);giftT.colorSpace=T.SRGBColorSpace}
     const s=new T.Sprite(new T.SpriteMaterial({map:giftT,depthWrite:false}));s.scale.set(.42,.42,1);s.position.y=1.65;return s}
   const chars=new Map();let mounted=false,box=null,raf=0,first=true,layoutFn=null,propG=null,hook=null,sz='';
@@ -425,7 +442,10 @@ function makeCrowd(T){
     {const hg=new T.Group();hg.position.set(0,.3,-.03);hg.rotation.set(-.14,0,-.2);hg.scale.setScalar(.8);const br=new T.Mesh(G.hatBrim,HATW);br.rotation.x=Math.PI/2;hg.add(br);const cn=new T.Mesh(G.hatCone,HATR);cn.position.y=.3;cn.rotation.z=-.25;hg.add(cn);const pm=new T.Mesh(G.pom,HATW);pm.position.set(.08,.62,0);hg.add(pm);head.add(hg)}   // 산타 모자 (크리스마스판)
     const fm=new T.MeshBasicMaterial({map:presetTex('p0')});const fc=new T.Mesh(G.face,fm);fc.rotation.x=.04;head.add(fc);
     const c={pid:p.pid,g,rig,head,arms,legs,fm,f:null,lk:null,lab:null,gift:null,ph:(h%1000)/159,x:0,y:0,z:0,tx:0,ty:0,tz:0,ry:0,rx:0,pose:'auto',labPos:'below',drop:first?-1:1,vy:0,wave:first?0:1.6,nextWave:2+(h%7),sq:1,on:true};
-    {const bb=new T.Group();bb.add(new T.Mesh(G.alba,new T.MeshBasicMaterial({map:albaTex(albaPick(p.pid)),transparent:true,alphaTest:.08,side:T.DoubleSide})));rig.add(bb);c.bb=bb;body.visible=head.visible=false;arms.forEach(a=>a.visible=false);legs.forEach(l=>l.visible=false)}
+    {const bl=new T.Group();bl.position.set(.62,2.05,.05);const rimM=new T.Mesh(G.balRim,new T.MeshBasicMaterial({color:BALC[h%BALC.length]}));bl.add(rimM);const fcB=new T.Mesh(G.balFace,fm);fcB.position.z=.01;bl.add(fcB);
+      const kn=new T.Mesh(G.knot,new T.MeshBasicMaterial({color:BALC[h%BALC.length]}));kn.rotation.z=Math.PI;kn.position.y=-.47;bl.add(kn);
+      const bg2=new T.Group();bg2.add(bl);const sx=.40,sy=.78,ex=.62,ey=1.55,L=Math.hypot(ex-sx,ey-sy);const st2=new T.Mesh(G.str,new T.MeshBasicMaterial({color:0xf2f2f2}));st2.scale.y=L;st2.position.set((sx+ex)/2,(sy+ey)/2,.03);st2.rotation.z=-Math.atan2(ex-sx,ey-sy);bg2.add(st2);rig.add(bg2);c.bal=bg2;c.balIn=bl}
+    {const bb=new T.Group();const k0=p.ch!=null&&ALBA[p.ch]?ALBA[p.ch]:albaPick(p.pid);const am=new T.MeshBasicMaterial({map:albaTex(k0),transparent:true,alphaTest:.08,side:T.DoubleSide});bb.add(new T.Mesh(G.alba,am));rig.add(bb);c.bb=bb;c.am=am;c.chK=k0;setModel(c,ALBA.indexOf(k0));body.visible=head.visible=false;arms.forEach(a=>a.visible=false);legs.forEach(l=>l.visible=false)}
     scene.add(g);chars.set(p.pid,c);return c}
   function setFace(c,f){if(c.f===f)return;c.f=f;if(!f||/^p[0-4]$/.test(f)){c.fm.map=presetTex(f||'p0');c.fm.needsUpdate=true;return}
     const img=new Image();img.onload=()=>{if(c.f!==f)return;const cv=document.createElement('canvas');cv.width=cv.height=256;cv.getContext('2d').drawImage(img,0,0,256,256);const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;c.fm.map=t;c.fm.needsUpdate=true};img.src=f}
@@ -433,7 +453,7 @@ function makeCrowd(T){
   function setView(cx,cy,w,A){const vh=w/A;cam.left=cx-w/2;cam.right=cx+w/2;cam.top=cy+vh/2;cam.bottom=cy-vh/2;cam.updateProjectionMatrix()}
   function layout(){if(!box)return;const bw=box.clientWidth,bh=box.clientHeight;const A=Math.max(.5,bw/Math.max(1,bh));const arr=[...chars.values()];
     if(layoutFn){const v=layoutFn(arr,A)||{};aim(v.cx||0,v.cy||0,v.w||20,A,v)}
-    else if(arr.length){const n=arr.length,cw=1.22,chh=2.05;const cols=Math.max(1,Math.min(n,Math.ceil(Math.sqrt(n*A*chh/cw)))),rows=Math.ceil(n/cols);
+    else if(arr.length){const n=arr.length,cw=1.3,chh=2.8;   /* 풍선 높이만큼 줄 간격 (2026-12-19) */const cols=Math.max(1,Math.min(n,Math.ceil(Math.sqrt(n*A*chh/cw)))),rows=Math.ceil(n/cols);
       arr.forEach((c,i)=>{const r=Math.floor(i/cols),k=i%cols,inRow=r<rows-1?cols:n-r*cols;c.tx=(k-(inRow-1)/2)*cw+(r%2?cw*.25:0);c.ty=(rows-1-r)*chh;c.tz=-(rows-1-r)*1.4;c.ry=0;c.labPos='below'});
       const W=cols*cw+cw*.4,H=rows*chh+.6;const vw=Math.max(W,H*A);aim(0,H*.5-.45,vw,A)}
     arr.forEach(placeLabel);
@@ -450,6 +470,7 @@ function makeCrowd(T){
       else c.y+=(c.ty-c.y)*Math.min(1,dt*5);
       c.sq+=(1-c.sq)*Math.min(1,dt*9);
       const pose=c.pose==='auto'?(mv>.06?'run':'idle'):c.pose;
+      if(c.mix){playClip(c,c.dance?'jump':pose==='run'?'sprint':(pose==='pull'||pose==='grip')?'holding-both':(pose==='fall'||pose==='flop')?'die':pose==='sit'?'sit':(pose==='cheer'||pose==='host')?'emote-yes':'idle');c.mix.update(dt)}
       let bob=0,rx=0,rz=0,legA=0,armX=0,armRun=0,armZ=null,headZ=0,headX=0,sway=0;
       if(pose==='run'){const w=s*17+c.ph;legA=Math.sin(w)*.85;armRun=Math.sin(w)*1.0;bob=Math.abs(Math.sin(w))*.07;rx=.12}
       else if(pose==='pull'){rx=-.46-jerk*.3+Math.sin(s*7+c.ph)*.03;armX=-1.5;legA=.55}else if(pose==='grip'){rx=-.22;armX=-1.45;legA=.3}else if(pose==='flop'){rx=1.32;legA=.15}else if(pose==='sit'){legA=-1.45;armX=-.6}else if(pose==='jump'){bob=Math.abs(Math.sin(s*9+c.ph))*.5;armZ=2.6}else if(pose==='host'){bob=Math.abs(Math.sin(s*2.6))*.03}
@@ -458,7 +479,7 @@ function makeCrowd(T){
       else{bob=c.on?Math.abs(Math.sin(s*3.2+c.ph))*.05:0;headZ=c.on?Math.sin(s*1.6+c.ph)*.09:.22;headX=c.on?0:.25;sway=Math.sin(s*.7+c.ph)*.12}
       c.rx+=(rx-c.rx)*Math.min(1,dt*8);c.rz=(c.rz||0)+(rz-(c.rz||0))*Math.min(1,dt*7);
       c.g.position.set(c.x,c.y,c.z);c.rig.position.y=bob+(pose==='fall'?.2:pose==='sit'?-.17:pose==='flop'?.1:0);if(pose==='pull'){c.rig.position.x=-Math.sin(c.ry)*jerk*.16;c.rig.position.z=-Math.cos(c.ry)*jerk*.16}else{c.rig.position.x=0;c.rig.position.z=0}c.rig.scale.set(2-c.sq,c.sq,2-c.sq);
-      c.rig.rotation.set(c.rx,c.ry+sway,c.rz);if(c.bb){c.bb.rotation.y=-(c.ry+sway);c.bb.scale.x=Math.sin(c.ry)<-.3?-1:1}c.head.rotation.z=headZ;c.head.rotation.x=headX;
+      c.rig.rotation.set(c.rx,c.ry+sway,c.rz);if(c.model)c.rig.rotation.set(0,c.ry+sway,0);if(c.bb){c.bb.rotation.y=-(c.ry+sway);c.bb.scale.x=Math.sin(c.ry)<-.3?-1:1}if(c.bal){c.bal.rotation.y=-(c.ry+sway);c.balIn.rotation.z=Math.sin(s*1.6+c.ph)*.12;c.balIn.position.y=2.05+Math.sin(s*2.1+c.ph)*.05}c.head.rotation.z=headZ;c.head.rotation.x=headX;
       if(pose==='sit'){c.legs[0].rotation.x=legA;c.legs[1].rotation.x=legA}else if(pose==='pull'||pose==='grip'){c.legs[0].rotation.x=-legA;c.legs[1].rotation.x=legA*.55}else{c.legs[0].rotation.x=legA;c.legs[1].rotation.x=-legA}
       if(pose==='run'){c.arms[0].rotation.set(-armRun,0,-.25);c.arms[1].rotation.set(armRun,0,.25)}
       else if(pose==='pull'||pose==='grip'||pose==='sit'){c.arms[0].rotation.set(armX,0,-.12);c.arms[1].rotation.set(armX,0,.12)}else if(pose==='host'){c.arms[0].rotation.set(0,0,-.32);c.arms[1].rotation.set(-.3,0,2.45+Math.sin(s*3)*.15)}else if(pose==='throw'){c.arms[0].rotation.set(0,0,-.35);c.arms[1].rotation.set(-1.3-Math.sin(s*11+c.ph)*1.35,0,.25)}
@@ -466,7 +487,7 @@ function makeCrowd(T){
       else{c.arms[0].rotation.set(0,0,-.32-Math.sin(s*3.2+c.ph)*.06);
         if(pose==='idle'&&c.on){c.nextWave-=dt;if(c.nextWave<=0){c.wave=1.6;c.nextWave=6+Math.random()*10}}
         if(c.wave>0){c.wave-=dt;const w=Math.min(1,c.wave*3,(1.6-c.wave)*5);c.arms[1].rotation.set(0,0,.32+w*2.3+Math.sin(s*16)*.35*w)}else c.arms[1].rotation.set(0,0,.32+Math.sin(s*3.2+c.ph)*.06)}
-      if(c.emo)c.emo.position.y=(c.pose==='fall'?1.0:2.3)+Math.abs(Math.sin(s*5+c.ph))*.12;
+      if(c.emo)c.emo.position.y=(c.pose==='fall'?1.0:2.75)+Math.abs(Math.sin(s*5+c.ph))*.12;
       if(c.dance){const D=c.dance,t=s-D.t;if(t>5.5||t<0){c.dance=null;c.legs[0].rotation.z=c.legs[1].rotation.z=0}else{   // 2026-12-13 사용자 "시상대에서 춤 버튼 누르면 춤추게"
         const A=c.arms,L=c.legs,b=s*8;let ry=c.ry,rz=0,y=0;L[0].rotation.z=L[1].rotation.z=0;
         if(D.k===0){y=Math.abs(Math.sin(b))*.14;rz=Math.sin(b*.5)*.16;const up=Math.sin(b*.5)>0;A[1].rotation.set(0,0,up?2.75:.5);A[0].rotation.set(0,0,up?-.4:-2.75);L[0].rotation.x=up?.3:0;L[1].rotation.x=up?0:.3}
@@ -496,7 +517,7 @@ function makeCrowd(T){
     onFrame(fn){hook=fn||null},
     relayout(){layout()},
     sync(list){const keep=new Set(list.map(p=>p.pid));for(const [pid,c] of chars)if(!keep.has(pid)){scene.remove(c.g);chars.delete(pid)}
-      for(const p of list){let c=chars.get(p.pid);if(!c)c=build(p);
+      for(const p of list){let c=chars.get(p.pid);if(!c)c=build(p);if(p.ch!=null&&ALBA[p.ch]&&c.chK!==ALBA[p.ch]&&c.am){c.chK=ALBA[p.ch];c.am.map=albaTex(c.chK);c.am.needsUpdate=true;setModel(c,p.ch)}
         const lk=p.name+'|'+(p.on?1:0)+'|'+(p.lc||'');if(c.lk!==lk){if(c.lab){c.g.remove(c.lab);c.lab.material.map.dispose();c.lab.material.dispose()}c.lab=label(p.name,p.on,p.lc);c.g.add(c.lab);c.lk=lk;c.on=p.on}
         if(p.win&&!c.gift){c.gift=gift();c.g.add(c.gift)}else if(!p.win&&c.gift){c.g.remove(c.gift);c.gift=null}
         if((p.emo||null)!==(c.emoK||null)){if(c.emo){c.g.remove(c.emo);c.emo=null}c.emoK=p.emo||null;if(p.emo){c.emo=emoSp(p.emo);c.g.add(c.emo)}}
@@ -520,9 +541,9 @@ function SCREEN(){
   let online={};           // 지금 연결된 폰 pid → 1 (45초 안에 신호가 온 폰)
   const FK='hsf_'+room;let faces={};try{faces=JSON.parse(sessionStorage.getItem(FK)||'{}')}catch(e){}   // 얼굴 = 이 탭에만 (탭 닫으면 사라짐)
   const wantF=new Set();let crowd=null,crowdP=null;
-  function getCrowd(){if(LITE)return Promise.resolve(null);if(!crowdP)crowdP=import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').then(T=>(window.__crowd=crowd=makeCrowd(T))).catch(e=>{console.warn('3D 실패 → 이름표로',e);return null});return crowdP}
+  function getCrowd(){if(LITE)return Promise.resolve(null);if(!crowdP)crowdP=import('three').then(T=>Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js'),import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/SkeletonUtils.js')]).then(([L,U])=>makeCrowd(T,{GL:L.GLTFLoader,clone:U.clone}),()=>makeCrowd(T,null))).then(c=>(window.__crowd=crowd=c)).catch(e=>{console.warn('3D 실패 → 이름표로',e);return null});return crowdP}
   const okFace=f=>typeof f==='string'&&(/^p[0-4]$/.test(f)||(f.startsWith('data:image/jpeg;base64,')&&f.length<60000));
-  const crowdList=()=>Object.entries(S.names).map(([p,n])=>({pid:p,name:n,on:!!online[p],win:isWin(p),f:faces[p]||'p0',lc:tbColor((S.tables||{})[p])}));
+  const crowdList=()=>Object.entries(S.names).map(([p,n])=>({pid:p,name:n,ch:(S.chars||{})[p],on:!!online[p],win:isWin(p),f:faces[p]||'p0',lc:tbColor((S.tables||{})[p])}));
   const seen={};const touch=pid=>{seen[pid]=Date.now()};
   setInterval(()=>{const t=Date.now(),o={};for(const [p,v] of Object.entries(seen))if(t-v<45000&&S.names[p])o[p]=1;const ch=Object.keys(o).length!==Object.keys(online).length;online=o;if(ch&&(S.phase==='lobby'||S.phase==='setup'))draw();else{const h=$('.hud b');if(h)h.textContent=Object.keys(online).length}},3000);
   let sound=false,anim=null;
@@ -533,9 +554,9 @@ function SCREEN(){
   function uniqueName(pid,want){want=(want||'손님').slice(0,10);if(S.names[pid]&&S.names[pid].startsWith(want))return S.names[pid];let n=want,k=2;const taken=new Set(Object.entries(S.names).filter(([p])=>p!==pid).map(([,v])=>v));while(taken.has(n))n=want+(k++);return n}
   const R=joinRoom(room,'screen',{
     bc:{
-      hello:p=>{if(!p.pid||(S.kicked||[]).includes(p.pid))return;const isNew=!S.names[p.pid];if(p.tb>=1&&p.tb<=9){const ch=(S.tables||(S.tables={}))[p.pid]!==(p.tb|0);S.tables[p.pid]=p.tb|0;if(ch&&!isNew&&crowd&&crowd.mounted&&S.phase==='lobby'){crowd.sync(crowdList());drawLegend()}}S.names[p.pid]=uniqueName(p.pid,p.name);touch(p.pid);online[p.pid]=1;save();throttleB();if(S.phase==='lobby'||S.phase==='setup'){if(isNew)lobbyAdd(p.pid);else draw()}},
+      hello:p=>{if(!p.pid||(S.kicked||[]).includes(p.pid))return;const isNew=!S.names[p.pid];if(p.ch>=0&&p.ch<ALBA_K.length){const was=(S.chars=S.chars||{})[p.pid];S.chars[p.pid]=p.ch|0;if(was!==S.chars[p.pid]&&!isNew&&crowd&&crowd.mounted)crowd.sync(crowdList())}if(p.tb>=1&&p.tb<=9){const ch=(S.tables||(S.tables={}))[p.pid]!==(p.tb|0);S.tables[p.pid]=p.tb|0;if(ch&&!isNew&&crowd&&crowd.mounted&&S.phase==='lobby'){crowd.sync(crowdList());drawLegend()}}S.names[p.pid]=uniqueName(p.pid,p.name);touch(p.pid);online[p.pid]=1;save();throttleB();if(S.phase==='lobby'||S.phase==='setup'){if(isNew)lobbyAdd(p.pid);else draw()}},
       face:p=>{if(!p||!p.pid||!okFace(p.f))return;faces[p.pid]=p.f;wantF.delete(p.pid);try{sessionStorage.setItem(FK,JSON.stringify(faces))}catch(e){}if(crowd)crowd.face(p.pid,p.f)},
-      hb:p=>{if(p&&p.pid&&p.fh&&!faces[p.pid])wantF.add(p.pid);if(p&&p.pid&&p.tb>=1&&p.tb<=9&&!(S.tables||{})[p.pid])(S.tables=S.tables||{})[p.pid]=p.tb|0;if(p&&p.pid&&S.names[p.pid]){const was=online[p.pid];touch(p.pid);online[p.pid]=1;if(!was&&(S.phase==='lobby'))draw()}else if(p&&p.pid&&p.name&&!(S.kicked||[]).includes(p.pid)){S.names[p.pid]=uniqueName(p.pid,p.name);touch(p.pid);online[p.pid]=1;save()}},
+      hb:p=>{if(p&&p.pid&&p.fh&&!faces[p.pid])wantF.add(p.pid);if(p&&p.pid&&p.ch>=0&&p.ch<ALBA_K.length&&(S.chars=S.chars||{})[p.pid]==null)S.chars[p.pid]=p.ch|0;if(p&&p.pid&&p.tb>=1&&p.tb<=9&&!(S.tables||{})[p.pid])(S.tables=S.tables||{})[p.pid]=p.tb|0;if(p&&p.pid&&S.names[p.pid]){const was=online[p.pid];touch(p.pid);online[p.pid]=1;if(!was&&(S.phase==='lobby'))draw()}else if(p&&p.pid&&p.name&&!(S.kicked||[]).includes(p.pid)){S.names[p.pid]=uniqueName(p.pid,p.name);touch(p.pid);online[p.pid]=1;save()}},
       act:p=>{if(p&&p.pid)touch(p.pid);onAct(p)},
       cmd:p=>{if(p.k!==S.mk&&p.k!==MC_PIN)return;onCmd(p.c,p.a,p.k)},
       need:()=>throttleB()
@@ -879,7 +900,7 @@ function SCREEN(){
   const boxA=()=>{const b=$('#crowdbox');return b?b.clientWidth/Math.max(1,b.clientHeight):3};
   const RSP=.82;function raceX(n){const H=n*RSP+2.4;const w=Math.max(26,H*boxA());return {w,x0:-w*.39,x1:w*.37}}
   function sceneFor(ph){
-    const item=(p,x)=>Object.assign({pid:p,name:nameOf(p),on:!!online[p]||!Object.keys(online).length,win:isWin(p),f:faces[p]||'p0',lc:tbColor((S.tables||{})[p])},x||{});
+    const item=(p,x)=>Object.assign({pid:p,name:nameOf(p),ch:(S.chars||{})[p],on:!!online[p]||!Object.keys(online).length,win:isWin(p),f:faces[p]||'p0',lc:tbColor((S.tables||{})[p])},x||{});
     const stage=(ids,host,rolling,seq,hostAt,landPose)=>{const onStage=host&&!rolling,aud=ids.filter(p=>!(onStage&&p===host)),per=Math.max(6,Math.min(11,Math.ceil(aud.length/2))),rows=Math.max(1,Math.ceil(aud.length/per)),AY=3.0,RY=1.3,CW=1.34;
       return {list:()=>[...aud,...(onStage?[host]:[])].map(p=>item(p,{pose:p===host&&onStage?landPose:'sit',lc:p===host&&onStage?'rgba(200,140,20,.95)':undefined})),
         layout:(arr,A)=>{for(const c of arr){if(onStage&&c.pid===host){c.tx=0;c.ty=0;c.tz=2.6;c.ry=0;c.labPos='below';continue}const i=aud.indexOf(c.pid),r=Math.floor(i/per),k=i%per,inRow=Math.min(per,aud.length-r*per);c.tx=(k-(inRow-1)/2)*CW+(r%2?CW*.5:0);c.ty=AY+r*RY;c.tz=-1-r*1.5;c.ry=0;c.labPos='below'}
@@ -1310,21 +1331,28 @@ function PLAYER(){
   let myFace=ls.get('hs_face_'+room,null);   // 'p0'~'p4' 또는 사진(160px) — 이 폰에만
   function sendFace(){if(myFace){R.send('face',{pid,f:myFace});local.fs=Date.now()}}
   const R=joinRoom(room,pid,{bc:{st:p=>{if(p.now){(local.offs=local.offs||[]).push(p.now-Date.now());if(local.offs.length>15)local.offs.shift();local.off=Math.max(...local.offs)}if(st&&p.seq<st.seq&&p.seq>3)return;const prev=st;st=p;onState(prev)}},ready:()=>{if(joined){hello();sendFace()}R.send('need',{})}});
-  function hello(){R.send('hello',{pid,name,tb})}
-  setInterval(()=>{if(joined&&!document.hidden)R.send('hb',{pid,name,tb,fh:myFace?1:0})},15000);
+  let myCh=ls.get('hs_ch_'+room,null);
+  function hello(){R.send('hello',{pid,name,tb,ch:myCh==null?-1:myCh})}
+  setInterval(()=>{if(joined&&!document.hidden)R.send('hb',{pid,name,tb,fh:myFace?1:0,ch:myCh==null?-1:myCh})},15000);
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}R.send('need',{})}});
   const myName=()=>st&&st.names&&st.names[pid]||name;
   const top=()=>`<div class="me"><span>${tb?`<b style="background:${tbColor(tb)};color:#fff;border-radius:2vw;padding:.4vw 2vw;margin-right:1.5vw">${tb}팀</b>`:'🙋 '}${esc(myName())}</span><span>${st?GAMES[st.phase]||'':''}</span></div>`;
   function joinView(){app.innerHTML=`<div class="ph"><img src="${LOGO}" alt="" style="width:46vw;margin-bottom:5vw"><h1 class="bh">${TITLE}</h1><p style="color:var(--gold)">${TAGS[Math.random()*TAGS.length|0]}</p><p>화면에 보일 이름을 적어 주세요</p><input id="nm" maxlength="10" placeholder="이름" value="${esc(name)}">${tbPicker()}<button class="btn" id="go">입장!</button></div>`;bindTb();
-    $('#go').onclick=()=>{const v=$('#nm').value.trim();if(!v){$('#nm').focus();return}if(!tb){$('#tbs').focus();$('#tbm').style.outline='1vw solid #ff4d6d';return}name=v.slice(0,10);ls.set('hs_name_'+room,name);joined=true;audio();hello();if(myFace){sendFace();draw()}else faceView()}}
+    $('#go').onclick=()=>{const v=$('#nm').value.trim();if(!v){$('#nm').focus();return}if(!tb){$('#tbs').focus();$('#tbm').style.outline='1vw solid #ff4d6d';return}name=v.slice(0,10);ls.set('hs_name_'+room,name);joined=true;audio();hello();if(myCh==null)charView();else if(myFace){sendFace();draw()}else faceView()}}
   function tbPicker(){return `<p style="margin-top:5vw">내 팀</p><select id="tbs" style="width:100%;font:900 6.4vw inherit;padding:3.4vw;border-radius:4vw;border:0;margin-top:2vw;background:${tbColor(tb)||'#fff'};color:${tb?'#fff':'#333'}"><option value="0">팀 고르기 ▾</option>${Object.keys(TB_POS).map(n=>`<option value="${n}" ${+n===+tb?'selected':''} style="background:${tbColor(n)};color:#fff">${n}팀</option>`).join('')}</select><div id="tbm" style="margin-top:3vw;display:flex;justify-content:center;border-radius:3vw;padding:2vw">${tbMap(tb)}</div><p style="font-size:3.4vw;margin-top:1vw">색 칸을 눌러도 골라져요</p>`}
   function bindTb(){const s=$('#tbs');const set=n=>{tb=+n||0;ls.set('hs_tb_'+room,tb);s.value=String(tb);s.style.background=tbColor(tb)||'#fff';s.style.color=tb?'#fff':'#333';$('#tbm').style.outline='';$('#tbm').innerHTML=tbMap(tb);$('#tbm').querySelectorAll('[data-tb]').forEach(d=>d.onclick=()=>{set(d.dataset.tb);if(joined)hello()})};
     s.onchange=()=>{set(s.value);if(joined)hello()};set(tb)}
   function faceImg(f,cls){if(f&&f.startsWith('data:'))return `<img class="${cls}" src="${f}" alt="">`;return `<canvas class="${cls}" data-face="${f||'p0'}" width="200" height="200"></canvas>`}
   function paintFaces(){document.querySelectorAll('canvas[data-face]').forEach(c=>drawFace(c.getContext('2d'),c.dataset.face))}
+  function charView(){local.editing=true;let pick=myCh;
+    app.innerHTML=`<div class="ph" style="justify-content:flex-start;padding-top:8vw;overflow:auto"><h1 class="bh" style="font-size:7.6vw">내 캐릭터 고르기</h1><p>큰 화면에 이 알바생으로 나와요</p>
+    <div class="chgrid">${ALBA_K.map((k,i)=>`<button class="chp${pick===i?' on':''}" data-i="${i}"><img src="assets/alba/${k}.png" alt=""><span>${ALBA_N[i]}</span></button>`).join('')}</div>
+    <button class="btn" id="chok" style="position:sticky;bottom:3vw">${pick!=null?'이 캐릭터로!':'캐릭터를 골라 주세요'}</button></div>`;
+    document.querySelectorAll('.chp').forEach(b=>b.onclick=()=>{pick=+b.dataset.i;document.querySelectorAll('.chp').forEach(x=>x.classList.toggle('on',x===b));$('#chok').textContent='이 캐릭터로! · '+ALBA_N[pick];navigator.vibrate&&navigator.vibrate(20)});
+    $('#chok').onclick=()=>{if(pick==null)return;myCh=pick;ls.set('hs_ch_'+room,pick);hello();if(myFace){local.editing=false;draw()}else faceView()}}
   function faceView(){local.editing=true;let pick=myFace&&!myFace.startsWith('data:')?myFace:null;
-    app.innerHTML=`<div class="ph" style="justify-content:flex-start;padding-top:9vw;overflow:auto"><h1 class="bh" style="font-size:7.6vw">내 캐릭터 얼굴</h1><p>큰 화면 캐릭터 얼굴에 들어가요</p>
+    app.innerHTML=`<div class="ph" style="justify-content:flex-start;padding-top:9vw;overflow:auto"><h1 class="bh" style="font-size:7.6vw">내 풍선 사진 🎈</h1><p>큰 화면에서 내 캐릭터가 든 풍선에 들어가요</p>
     <div id="fsel" style="width:100%"><div class="fgrid">${FACE_PRESETS.map((n,i)=>`<button class="fp${pick==='p'+i?' on':''}" data-k="p${i}">${faceImg('p'+i,'')}<span>${n}</span></button>`).join('')}<button class="fp" id="fphoto"><span class="cam">📷</span><span>내 사진</span></button></div>
     <button class="btn" id="fdone">${pick?'이 얼굴로!':'얼굴을 골라 주세요'}</button></div>
     <div id="fcw" style="display:none;width:100%"><div class="fcrop"><canvas id="fcc" width="480" height="480"></canvas></div><p style="font-size:3.8vw">손가락으로 끌어서 얼굴을 동그라미 안에 · 막대로 크기 조절</p><input type="range" id="fz" min="1" max="4" step="0.01" value="1">
@@ -1363,7 +1391,7 @@ function PLAYER(){
     if(local.editing){if(!st||st.phase==='lobby'||st.phase==='setup')return;local.editing=false}
     if(!st){app.innerHTML=`<div class="ph"><h1 class="bh">연결 중…</h1><p>잠시만요</p></div>`;return}
     const g=st.g||{};const ph=st.phase;
-    if(ph==='setup'||ph==='lobby'){app.innerHTML=`<div class="ph">${top()}<h1 class="bh">입장 완료!</h1>${faceImg(myFace,'myf')}<p>큰 화면에서 내 캐릭터를 찾아보세요!<br>게임이 시작되면 여기에 버튼이 나와요</p><button class="btn sm" id="fchg" style="width:auto;padding:3vw 7vw">얼굴 바꾸기</button><div style="width:100%;margin-top:4vw">${tbPicker()}</div><p style="margin-top:5vw;font-size:4vw">이 화면은 켜 둔 채로 기다려 주세요</p></div>`;paintFaces();$('#fchg').onclick=faceView;bindTb();return}
+    if(ph==='setup'||ph==='lobby'){app.innerHTML=`<div class="ph">${top()}<h1 class="bh">입장 완료!</h1>${faceImg(myFace,'myf')}<p>큰 화면에서 내 캐릭터를 찾아보세요!<br>게임이 시작되면 여기에 버튼이 나와요</p>${myCh!=null?`<img src="assets/alba/${ALBA_K[myCh]}.png" alt="" style="width:30vw;margin:2vw 0">`:''}<div style="display:flex;gap:3vw"><button class="btn sm" id="cchg" style="width:auto;padding:3vw 5vw;font-size:4.2vw;white-space:nowrap">캐릭터 바꾸기</button><button class="btn sm" id="fchg" style="width:auto;padding:3vw 5vw;font-size:4.2vw;white-space:nowrap">풍선 사진 바꾸기</button></div><div style="width:100%;margin-top:4vw">${tbPicker()}</div><p style="margin-top:5vw;font-size:4vw">이 화면은 켜 둔 채로 기다려 주세요</p></div>`;paintFaces();$('#fchg').onclick=faceView;$('#cchg').onclick=charView;bindTb();return}
     if(ph==='cheers'){
       if(local.cRid!==g.rid){local.cRid=g.rid;local.cn=0}
       app.innerHTML=`<div class="ph">${top()}<p>다 같이 마구 눌러서 잔을 채워요!</p><button class="huge bh" id="tap" style="margin-top:6vw">짠!<small id="cpct">${g.done?'건배!!!':Math.round(g.total/g.target*100)+'%'}</small></button></div>`;
@@ -1666,7 +1694,7 @@ function BOTS(){
       if(st.phase==='chairs'&&(g.alive||[]).includes(pid)){if(g.sub==='music'&&!done['m'+g.rid]){done['m'+g.rid]=1;if(Math.random()<.05)setTimeout(()=>R.send('act',{pid,k:'sit',rid:g.rid}),1500+Math.random()*3000)}if(g.sub==='grab'&&!done['g'+g.rid]){done['g'+g.rid]=1;setTimeout(()=>R.send('act',{pid,k:'sit',rid:g.rid}),150+Math.random()*2500)}}
       if(st.phase==='price'&&g.sub==='guess'&&g.host!==pid&&!done[g.rid]){done[g.rid]=1;setTimeout(()=>R.send('act',{pid,k:'price',v:Math.round(Math.pow(10,3+Math.random()*3.5)/100)*100,rid:g.rid}),1000+Math.random()*8000)}
       if(st.phase==='ttl'&&g.sub==='q'&&!done[g.rid]){done[g.rid]=1;setTimeout(()=>R.send('act',{pid,k:'ttl',c:Math.random()*3|0,rid:g.rid}),1500+Math.random()*9000)}
-    }},ready:()=>{R.send('hello',{pid,name,tb:i%9+1});R.send('face',{pid,f:i%3===0?botPhoto(i):'p'+(i%5)});ok++;$('#log').textContent=ok+'명 입장';setInterval(()=>R.send('hb',{pid,name}),15000)}},cl);
+    }},ready:()=>{R.send('hello',{pid,name,tb:i%9+1,ch:i%16});R.send('face',{pid,f:i%3===0?botPhoto(i):'p'+(i%5)});ok++;$('#log').textContent=ok+'명 입장';setInterval(()=>R.send('hb',{pid,name}),15000)}},cl);
   }
 }
 /* 2026-12-08 사용자: "빔이라 F11 전체화면 하면 위아래로 더 커져서 안 맞는다"
