@@ -281,7 +281,7 @@ function joinRoom(room,pkey,handlers,client,host){
 }
 
 /* ---------------- 게임 이름 ---------------- */
-const VER='2026-12-19f';   // 빔 화면 · 폰 · MC 가 같은 판인지 확인 (다르면 MC 에 새로고침 안내)
+const VER='2026-12-19g';   // 빔 화면 · 폰 · MC 가 같은 판인지 확인 (다르면 MC 에 새로고침 안내)
 const TITLE='크리스마스 파티';
 const LOGO="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'><polygon points='100,8 104,20 117,20 107,28 111,40 100,32 89,40 93,28 83,20 96,20' fill='%23ffd23f'/><polygon points='100,30 70,64 84,64 58,92 80,92 52,116 148,116 120,92 142,92 116,64 130,64' fill='%2324a148'/><circle cx='86' cy='76' r='4' fill='%23ff4d6d'/><circle cx='114' cy='86' r='4' fill='%23ffd23f'/><circle cx='96' cy='104' r='4' fill='%23ffffff'/><circle cx='124' cy='106' r='4' fill='%23ff4d6d'/><circle cx='104' cy='58' r='3.5' fill='%23ffffff'/></svg>";   // 2026-12-01 사용자가 준 회사 로고 (흰색판 — 어두운 화면용)
 const TAGS=['산타는 오늘 밤 야근 중','선물은 크게, 리액션은 더 크게','케이크 마지막 조각은 가위바위보로','드레스코드: 빨강 아니면 초록','오늘만큼은 캐롤 무한 반복','솔로든 커플이든 오늘은 다 같이','루돌프 코 빨개질 때까지 놀기','메리 크리스마스 & 해피 뉴 이어'];
@@ -409,7 +409,13 @@ function makeCrowd(T,X){
   const A3=['cvs','lunch','barista','pcbang','pizza','lifeguard','cargo','grill','cinema','park','burger','beauty','gym','bakery','salon','clothes'],glb={},gl=X&&X.GL?new X.GL():null;
   const loadM=i=>{if(!gl||!A3[i])return Promise.reject(0);if(!glb[i])glb[i]=new Promise((res,rej)=>gl.load('assets/alba3d/'+A3[i]+'.glb',res,undefined,rej));return glb[i]};
   function playClip(c,n){if(!c.mix||c.actN===n)return;const cl=c.clips[n];if(!cl)return;const a=c.mix.clipAction(cl);a.reset();if(n==='die'||n==='sit'){a.setLoop(T.LoopOnce,1);a.clampWhenFinished=true}else a.setLoop(T.LoopRepeat,Infinity);a.play();if(c.act&&c.act!==a)a.crossFadeFrom(c.act,.22,false);c.act=a;c.actN=n}
+  const _hv=new T.Vector3();
+  function handString(c){c.g.updateMatrixWorld(true);c.hand.getWorldPosition(_hv);c.bal.worldToLocal(_hv);const hx=_hv.x,hy=_hv.y,bx=c.balIn.position.x,by=c.balIn.position.y-.5;
+    c.balIn.position.x+=(hx+.12-c.balIn.position.x)*.15;const L=Math.hypot(bx-hx,by-hy)||.01;c.str.scale.y=L;c.str.position.set((hx+bx)/2,(hy+by)/2,.03);c.str.rotation.z=-Math.atan2(bx-hx,by-hy)}
   function setModel(c,i){c.mi=i;loadM(i).then(gt=>{if(c.mi!==i)return;if(c.model){c.rig.remove(c.model);c.model=null}const m=X.clone(gt.scene);const sc=1.6;m.scale.setScalar(sc);m.position.y=.164*sc;   /* 모델 실제 키(뼈대 적용) ≈ .975, 발 = -.164 — 16명 같은 뼈대라 고정값 */m.traverse(o=>{if(o.isMesh)o.frustumCulled=false});
+    let hand=null;m.traverse(o=>{if(o.isSkinnedMesh&&!hand){const sk=o.skeleton,bi=sk.bones.findIndex(b=>/arm-right/.test(b.name));if(bi>=0){const P=o.geometry.attributes.position,SI=o.geometry.attributes.skinIndex,SW=o.geometry.attributes.skinWeight,v=new T.Vector3();let best=null,bd=-1;
+      for(let i=0;i<P.count;i++){let w=0;for(let k=0;k<4;k++)if(SI.getComponent(i,k)===bi)w+=SW.getComponent(i,k);if(w<.6)continue;v.fromBufferAttribute(P,i).applyMatrix4(o.bindMatrix).applyMatrix4(sk.boneInverses[bi]);const d=v.length();if(d>bd){bd=d;best=v.clone()}}
+      if(best){const an=new T.Object3D();an.position.copy(best.multiplyScalar(.88));sk.bones[bi].add(an);hand=an}}}});c.hand=hand;
     c.rig.add(m);c.model=m;c.mix=new T.AnimationMixer(m);c.clips={};gt.animations.forEach(a=>c.clips[a.name]=a);c.act=null;c.actN=null;if(c.bb)c.bb.visible=false;playClip(c,'idle')}).catch(()=>{})}
   const albaPick=pid=>{if(!albaOf.has(pid)){const used=new Set(albaOf.values());let i=hash(pid)%ALBA.length;for(let k=0;k<ALBA.length&&used.has(i);k++)i=(i+1)%ALBA.length;albaOf.set(pid,i)}return ALBA[albaOf.get(pid)]};
   /* 얼굴 = 머리 앞쪽에 붙은 둥근 조각 (곡면) — 사진을 정면에서 평평하게 보이도록 위치로 UV 를 다시 계산 */
@@ -444,7 +450,7 @@ function makeCrowd(T,X){
     const c={pid:p.pid,g,rig,head,arms,legs,fm,f:null,lk:null,lab:null,gift:null,ph:(h%1000)/159,x:0,y:0,z:0,tx:0,ty:0,tz:0,ry:0,rx:0,pose:'auto',labPos:'below',drop:first?-1:1,vy:0,wave:first?0:1.6,nextWave:2+(h%7),sq:1,on:true};
     {const bl=new T.Group();bl.position.set(.62,2.05,.05);const rimM=new T.Mesh(G.balRim,new T.MeshBasicMaterial({color:BALC[h%BALC.length]}));bl.add(rimM);const fcB=new T.Mesh(G.balFace,fm);fcB.position.z=.01;bl.add(fcB);
       const kn=new T.Mesh(G.knot,new T.MeshBasicMaterial({color:BALC[h%BALC.length]}));kn.rotation.z=Math.PI;kn.position.y=-.47;bl.add(kn);
-      const bg2=new T.Group();bg2.add(bl);const sx=.40,sy=.78,ex=.62,ey=1.55,L=Math.hypot(ex-sx,ey-sy);const st2=new T.Mesh(G.str,new T.MeshBasicMaterial({color:0xf2f2f2}));st2.scale.y=L;st2.position.set((sx+ex)/2,(sy+ey)/2,.03);st2.rotation.z=-Math.atan2(ex-sx,ey-sy);bg2.add(st2);rig.add(bg2);c.bal=bg2;c.balIn=bl}
+      const bg2=new T.Group();bg2.add(bl);const sx=.40,sy=.78,ex=.62,ey=1.55,L=Math.hypot(ex-sx,ey-sy);const st2=new T.Mesh(G.str,new T.MeshBasicMaterial({color:0xf2f2f2}));st2.scale.y=L;st2.position.set((sx+ex)/2,(sy+ey)/2,.03);st2.rotation.z=-Math.atan2(ex-sx,ey-sy);bg2.add(st2);rig.add(bg2);c.bal=bg2;c.balIn=bl;c.str=st2}
     {const bb=new T.Group();const k0=p.ch!=null&&ALBA[p.ch]?ALBA[p.ch]:albaPick(p.pid);const am=new T.MeshBasicMaterial({map:albaTex(k0),transparent:true,alphaTest:.08,side:T.DoubleSide});bb.add(new T.Mesh(G.alba,am));rig.add(bb);c.bb=bb;c.am=am;c.chK=k0;setModel(c,ALBA.indexOf(k0));body.visible=head.visible=false;arms.forEach(a=>a.visible=false);legs.forEach(l=>l.visible=false)}
     scene.add(g);chars.set(p.pid,c);return c}
   function setFace(c,f){if(c.f===f)return;c.f=f;if(!f||/^p[0-4]$/.test(f)){c.fm.map=presetTex(f||'p0');c.fm.needsUpdate=true;return}
@@ -479,7 +485,7 @@ function makeCrowd(T,X){
       else{bob=c.on?Math.abs(Math.sin(s*3.2+c.ph))*.05:0;headZ=c.on?Math.sin(s*1.6+c.ph)*.09:.22;headX=c.on?0:.25;sway=Math.sin(s*.7+c.ph)*.12}
       c.rx+=(rx-c.rx)*Math.min(1,dt*8);c.rz=(c.rz||0)+(rz-(c.rz||0))*Math.min(1,dt*7);
       c.g.position.set(c.x,c.y,c.z);c.rig.position.y=bob+(pose==='fall'?.2:pose==='sit'?-.17:pose==='flop'?.1:0);if(pose==='pull'){c.rig.position.x=-Math.sin(c.ry)*jerk*.16;c.rig.position.z=-Math.cos(c.ry)*jerk*.16}else{c.rig.position.x=0;c.rig.position.z=0}c.rig.scale.set(2-c.sq,c.sq,2-c.sq);
-      c.rig.rotation.set(c.rx,c.ry+sway,c.rz);if(c.model)c.rig.rotation.set(0,c.ry+sway,0);if(c.bb){c.bb.rotation.y=-(c.ry+sway);c.bb.scale.x=Math.sin(c.ry)<-.3?-1:1}if(c.bal){c.bal.rotation.y=-(c.ry+sway);c.balIn.rotation.z=Math.sin(s*1.6+c.ph)*.12;c.balIn.position.y=2.05+Math.sin(s*2.1+c.ph)*.05}c.head.rotation.z=headZ;c.head.rotation.x=headX;
+      c.rig.rotation.set(c.rx,c.ry+sway,c.rz);if(c.model)c.rig.rotation.set(0,c.ry+sway,0);if(c.bb){c.bb.rotation.y=-(c.ry+sway);c.bb.scale.x=Math.sin(c.ry)<-.3?-1:1}if(c.bal){c.bal.rotation.y=-(c.ry+sway);c.balIn.rotation.z=Math.sin(s*1.6+c.ph)*.12;c.balIn.position.y=2.05+Math.sin(s*2.1+c.ph)*.05;if(c.hand)handString(c)}c.head.rotation.z=headZ;c.head.rotation.x=headX;
       if(pose==='sit'){c.legs[0].rotation.x=legA;c.legs[1].rotation.x=legA}else if(pose==='pull'||pose==='grip'){c.legs[0].rotation.x=-legA;c.legs[1].rotation.x=legA*.55}else{c.legs[0].rotation.x=legA;c.legs[1].rotation.x=-legA}
       if(pose==='run'){c.arms[0].rotation.set(-armRun,0,-.25);c.arms[1].rotation.set(armRun,0,.25)}
       else if(pose==='pull'||pose==='grip'||pose==='sit'){c.arms[0].rotation.set(armX,0,-.12);c.arms[1].rotation.set(armX,0,.12)}else if(pose==='host'){c.arms[0].rotation.set(0,0,-.32);c.arms[1].rotation.set(-.3,0,2.45+Math.sin(s*3)*.15)}else if(pose==='throw'){c.arms[0].rotation.set(0,0,-.35);c.arms[1].rotation.set(-1.3-Math.sin(s*11+c.ph)*1.35,0,.25)}
