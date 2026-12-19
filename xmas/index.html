@@ -275,13 +275,14 @@ function joinRoom(room,pkey,handlers,client,host){
 }
 
 /* ---------------- 게임 이름 ---------------- */
-const VER='2026-12-19a';   // 빔 화면 · 폰 · MC 가 같은 판인지 확인 (다르면 MC 에 새로고침 안내)
+const VER='2026-12-19b';   // 빔 화면 · 폰 · MC 가 같은 판인지 확인 (다르면 MC 에 새로고침 안내)
 const TITLE='크리스마스 파티';
 const LOGO="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'><polygon points='100,8 104,20 117,20 107,28 111,40 100,32 89,40 93,28 83,20 96,20' fill='%23ffd23f'/><polygon points='100,30 70,64 84,64 58,92 80,92 52,116 148,116 120,92 142,92 116,64 130,64' fill='%2324a148'/><circle cx='86' cy='76' r='4' fill='%23ff4d6d'/><circle cx='114' cy='86' r='4' fill='%23ffd23f'/><circle cx='96' cy='104' r='4' fill='%23ffffff'/><circle cx='124' cy='106' r='4' fill='%23ff4d6d'/><circle cx='104' cy='58' r='3.5' fill='%23ffffff'/></svg>";   // 2026-12-01 사용자가 준 회사 로고 (흰색판 — 어두운 화면용)
 const TAGS=['산타는 오늘 밤 야근 중','선물은 크게, 리액션은 더 크게','케이크 마지막 조각은 가위바위보로','드레스코드: 빨강 아니면 초록','오늘만큼은 캐롤 무한 반복','솔로든 커플이든 오늘은 다 같이','루돌프 코 빨개질 때까지 놀기','메리 크리스마스 & 해피 뉴 이어'];
 const GAME_EMO={lobby:'🚪',bracket:'🏆',slot:'🎁',wheel:'🎡',race:'🏃',tug:'💪',relay:'🎽',snow:'⛄',bomb:'💣',chairs:'🪑',cheers:'🍻',ox:'⭕',cho:'🔤',faceq:'🙂',liar:'🕵️',ttl:'🤥',vote:'⚖️',rps:'✌️',nunchi:'👀',bid:'💰',boxes:'📦',price:'🏷️',aging:'⏱️',sushi:'🎠'};
-const GAME_GROUPS=[['🎬 시작 · 선물',['lobby','bracket','slot']],['⚡ 손가락 대결',['race','tug','relay','snow','bomb','chairs','cheers']],['🧠 머리 쓰기',['ox','cho','faceq','liar','ttl','vote']],['🎲 운 · 눈치',['rps','nunchi','bid','boxes','price','aging','sushi']]];
-const GOOD8=['race','tug','bomb','chairs','ox','cho','faceq','liar','rps','nunchi','boxes','slot'];
+const GAME_GROUPS=[['🎬 시작 · 선물',['lobby','slot']],['👤 개인전',['br1','race','bomb','chairs','rps','ox','cho','faceq','nunchi','boxes','liar','ttl','bid','price','aging','sushi']],['👥 팀전',['br0','tug','relay','snow']],['🙌 다 같이',['cheers','vote']]];   /* 2026-12-19 사용자: 개인전 · 팀전으로 나누고, 토너먼트도 개인 · 팀 따로 */
+const GOOD8=['br1','br0','race','tug','bomb','chairs','ox','cho','faceq','liar','rps','nunchi','boxes','slot'];
+const BRN={br1:'개인 토너먼트',br0:'팀 토너먼트'};
 const GAMES={nunchi:'눈치 숫자',boxes:'복불복 상자',faceq:'얼굴 맞히기',liar:'라이어 게임',relay:'팀 계주',snow:'눈싸움',wheel:'상품 룰렛',bracket:'토너먼트',bomb:'폭탄 돌리기',chairs:'의자 뺏기',lobby:'입장',cheers:'건배 게이지',aging:'7초 맞히기',sushi:'회전 선물',price:'얼마에 팔래?',vote:'밸런스 투표',ox:'OX 서바이벌',bid:'눈치 경매',ttl:'진실 or 거짓',slot:'선물 추첨',race:'달리기 경주',tug:'줄다리기',cho:'초성 퀴즈',rps:'가위바위보'};
 /* 2026-12-02 사용자: 밸런스 투표 · OX 상식 서바이벌(30문제 이상) · 1등 하면 손해 경매 */
 const VOTE_QS=[['중국집 국룰은?','짜장면','짬뽕'],['오늘 2차는?','간다!','집에 간다'],['탕수육은?','부먹','찍먹'],['월급 2배 + 주 6일 출근','한다','안 한다'],['연말 보너스는?','현금 100만 원','휴가 5일'],
@@ -542,7 +543,7 @@ function SCREEN(){
     ready:()=>{bcast();setInterval(bcast,5000)}
   },null,true);
   function pub(){ // 폰 · MC 에 보내는 상태 (작게)
-    const g=S[S.phase]||{};const o={pod:(()=>{try{return S.phase==='lobby'||isResult()||(S.phase==='bracket'&&typeof brRounds(S.bracket).champ==='string')}catch(e){return false}})(),ver:VER,seq:++S.seq,room,phase:S.phase,names:S.names,winners:S.winners.map(w=>w.pid),online:Object.keys(online).length,total:Object.keys(S.names).length,excl:S.excl,gift:S.gift,tables:S.tables||{},bgm:S.bgm!==false,now:Date.now()};if(wantF.size)o.wf=[...wantF].slice(0,8);
+    const g=S[S.phase]||{};const o={pod:(()=>{try{return S.phase==='lobby'||isResult()||(S.phase==='bracket'&&typeof brRounds(S.bracket).champ==='string')}catch(e){return false}})(),ver:VER,brOn:!!(S.bracket&&S.bracket.slots),brKind:S.bracket?S.bracket.kind:null,bm:(S[S.phase]||{}).bm||null,seq:++S.seq,room,phase:S.phase,names:S.names,winners:S.winners.map(w=>w.pid),online:Object.keys(online).length,total:Object.keys(S.names).length,excl:S.excl,gift:S.gift,tables:S.tables||{},bgm:S.bgm!==false,now:Date.now()};if(wantF.size)o.wf=[...wantF].slice(0,8);
     if(S.phase==='cheers')o.g={total:S.cheers.total,target:S.cheers.target,done:S.cheers.done,rid:S.cheers.rid};
     if(S.phase==='aging')o.g={sub:S.aging.sub,rid:S.aging.rid,round:S.aging.round,n:Object.keys(S.aging.res).length,res:S.aging.sub==='result'?rankOf(S.aging.res,v=>Math.abs(v-7000)):null};
     if(S.phase==='sushi')o.g={sub:S.sushi.sub,rid:S.sushi.rid,round:S.sushi.round,seed:S.sushi.seed,speed:S.sushi.speed,n:Object.keys(S.sushi.res).length,res:S.sushi.sub==='result'?rankOf(S.sushi.res,v=>v==null?1e9:Math.abs(v)):null};
@@ -677,11 +678,12 @@ function SCREEN(){
     if(S.phase==='snow'){const g=S.snow;
       if(c==='start'&&g.sub!=='run'&&g.sub!=='count'){g.hp=[100,100];g.win=null;g.sub='count';g.at=Date.now();g.rid=rid(5);const r=g.rid;SFX.ding();setTimeout(()=>{if(S.phase==='snow'&&S.snow.rid===r){S.snow.sub='run';S.snow.go=Date.now();SFX.go();save();draw();bcast();clearTimeout(snowT);snowT=setTimeout(()=>{if(S.phase==='snow'&&S.snow.rid===r&&S.snow.sub==='run')snowEnd()},SN_SEC*1000)}},3000)}
       if(c==='shuffle'&&g.sub!=='run'){onCmd('phase','snow');return}}
-    if(c==='brset'){const B=brMake(String(a||'').split('\n'));if(B){S.bracket=B;SFX.drum(8)}}
+    if(c==='brset'){const txt=a&&typeof a==='object'?a.list:a,B=brMake(String(txt||'').split('\n'));if(B){B.kind=a&&typeof a==='object'?a.kind:null;S.bracket=B;SFX.drum(8)}}
     if(S.phase==='bracket'&&S.bracket&&S.bracket.slots){const B=S.bracket;
       if(c==='brwin'&&a&&(a.w===0||a.w===1)){const x=brRounds(B).rounds.flat().find(x=>x.k===a.k);if(x&&typeof x.a==='string'&&typeof x.b==='string')brWin(a.k,a.w)}
       if(c==='brundo'&&B.hist.length){delete B.win[B.hist.pop()];SFX.pop()}
       if(c==='brreset'){B.win={};B.hist=[]}
+      if(c==='brrace'&&a){const x=brRounds(B).rounds.flat().find(x=>x.k===a);if(x&&typeof x.a==='string'&&typeof x.b==='string'){const pa=teamMembers(x.a)[0],pb=teamMembers(x.b)[0];if(pa&&pb){onCmd('phase','race');S.race={heats:[[pa,pb]],hi:0,cur:'final',final:[pa,pb],sub:'ready',pos:{},fin:[],res:[],rid:rid(5),bm:x.k,bp:[pa,pb]};save();draw();bcast();return}}}
       if(c==='brtug'&&a){const x=brRounds(B).rounds.flat().find(x=>x.k===a);if(x&&typeof x.a==='string'&&typeof x.b==='string'){const ta=teamMembers(x.a),tb=teamMembers(x.b);if(ta.length&&tb.length){onCmd('phase','tug');const t={};ta.forEach(p=>t[p]=0);tb.forEach(p=>t[p]=1);Object.assign(S.tug,{team:t,tn:[x.a,x.b],bm:x.k});save();draw();bcast();return}}}}
     if(S.phase==='bomb'){const g=S.bomb;
       if(c==='start'&&g.sub!=='play')bombStart();
@@ -780,7 +782,7 @@ function SCREEN(){
     return {heats,hi:0,cur:k<=1?'final':'heat',final:k<=1?heats[0]:null,sub:'ready',pos:{},fin:[],res:[],rid:rid(5)}}
   function raceRunners(){const g=S.race;return (g.cur==='final'?g.final:g.heats[g.hi])||[]}
   function raceOrder(){const g=S.race,run=raceRunners();return [...g.fin,...run.filter(p=>!g.fin.includes(p)).sort((a,b)=>(g.pos[b]||0)-(g.pos[a]||0))]}
-  function raceEnd(){const g=S.race;if(g.sub!=='run')return;RACEBGM.stop();g.sub='done';if(g.cur==='heat')g.res[g.hi]=raceOrder();SFX.fanfare();confetti(220);save();draw();bcast()}
+  function raceEnd(){const g=S.race;if(g.sub!=='run')return;RACEBGM.stop();g.sub='done';if(g.cur==='heat')g.res[g.hi]=raceOrder();if(g.bm&&g.bp&&S.bracket&&S.bracket.win[g.bm]==null){const w=raceOrder()[0];S.bracket.win[g.bm]=w===g.bp[1]?1:0;S.bracket.hist.push(g.bm)}SFX.fanfare();confetti(220);save();draw();bcast()}
   /* ---- 줄다리기 ---- */
   /* ---- 토너먼트 (2026-12-13 사용자 "토너먼트식 · 팀전 · 부전승") — 사람이 홀수거나 2의 거듭제곱이 아니면 부전승 자리를 고르게 섞어 넣고 자동으로 올린다 ---- */
   function brMake(list){list=list.map(x=>String(x).trim()).filter(Boolean).slice(0,64);const n=list.length;if(n<2)return null;let size=2;while(size<n)size*=2;const byes=size-n,half=size/2,L=shuf(list),slots=[];
@@ -1549,6 +1551,10 @@ function MC(){
   window.__pcalc=()=>{const ko=document.getElementById('pko'),fin=document.getElementById('pfin');if(!ko)return;const v=+(window.__pv||0);ko.textContent=v?wonKo(v):'';const f=__pfinal();
     if(fin)fin.innerHTML=!v?'가격을 먼저 적어 주세요':!f.ok?'<span style="color:var(--red)">'+f.msg+'</span>':f.sb?`정답 = ${won(f.base)} ${f.sg>0?'+':'−'} 사번 ${f.sb.toLocaleString('ko-KR')}<br><b style="color:var(--gold);font-size:6vw">${won(f.v)}</b>`:`정답 = <b style="color:var(--gold);font-size:6vw">${won(f.v)}</b> <span style="color:var(--dim)">사번 없음 · 동점이 나올 수 있어요</span>`};
   let tab='run';
+  window.__brGo=k=>{if(!st)return;const list=k?Object.values(st.names||{}):[...new Set(Object.values(st.tables||{}))].filter(Boolean).sort().map(n=>n+'팀');
+    if(list.length<2){alert(k?'참가자가 2명 이상 있어야 해요':'팀이 2개 이상 있어야 해요 (입장할 때 고른 테이블 = 팀)');return}
+    if(st.brOn&&!confirm((k?'개인':'팀')+' 토너먼트를 새로 만들까요? 지금 대진표는 지워져요')){cmd('phase','bracket');return}
+    localStorage.setItem('hs_br_'+room,list.join('\n'));cmd('phase','bracket');setTimeout(()=>{cmd('brset',{list:list.join('\n'),kind:k})},300)};
   function draw(){
     const ae=document.activeElement;if(ae&&(ae.id==='nb'||ae.id==='pset'||ae.id==='pwho'||ae.id==='psab'||ae.id==='vq'||ae.id==='cq'))return;   // 문장 적는 중엔 다시 그리지 않는다
     if(!st){app.innerHTML=`<div class="mc"><h2>연결 중… 방 ${esc(room)}</h2><p class="st">빔 화면이 켜져 있어야 해요</p></div>`;return}
@@ -1556,7 +1562,7 @@ function MC(){
     let h=`<div class="mc">${st.ver!==VER?`<div class="st" style="background:#7a2a3a;margin-bottom:2vw">⚠️ 빔 화면이 옛날 판이에요. 빔 화면에서 새로고침(F5)을 눌러 주세요 — 진행 상태는 그대로 남아요</div>`:''}<div class="st">방 <b>${esc(room)}</b> · 지금 <b style="color:var(--gold)">${GAMES[ph]||'MC 연결'}</b><br>접속 ${st.online}명 / 이름 ${st.total}명 · 선물 지급 ${st.winners.length}명</div>`;
     if(ph==='setup')h+=`<button class="wide" style="background:var(--mint);color:#06281f;margin-top:4vw;font-size:6vw;padding:6vw" onclick="__cmd('phase','lobby')">입장 화면 열기</button>`;
     /* 2026-12-19 사용자 "진행자 UI 너무 안 좋다" → 지금 게임 · 진행 버튼을 맨 위, 게임 목록은 아래로 종류별 */
-    h+=`<div class="now">${GAME_EMO[ph]||'🎄'} <b>${GAMES[ph]||'대기'}</b><span>진행 버튼</span></div><div class="grid">`;
+    h+=`<div class="now">${GAME_EMO[ph]||'🎄'} <b>${ph==='bracket'&&st.brKind!=null?BRN['br'+st.brKind]:GAMES[ph]||'대기'}${st.bm&&(ph==='race'||ph==='tug')?' · 토너먼트 경기':''}</b><span>진행 버튼</span></div><div class="grid">`;
     if(ph==='cheers')h+=`<button class="go" onclick="__cmd('start')">다시 채우기</button><div class="st">${g.done?'건배 완료!':Math.round((g.total||0)/(g.target||1)*100)+'%'}</div>`;
     if(ph==='aging')h+=`<button class="go" onclick="__cmd('start')">${g.sub==='play'?'다시 시작':'시작!'}</button><button onclick="__cmd('reveal')">결과 공개</button><div class="st">${g.sub==='play'?'제출 '+g.n+'명':g.sub==='result'?'공개됨':'대기'}</div>`;
     if(ph==='sushi')h+=`<button class="go" onclick="__cmd('start')">${g.round?'다음 판 · 더 빠르게':'시작!'}</button><button onclick="__cmd('reveal')">결과 공개</button><div class="st">${g.sub==='play'?'누른 사람 '+g.n+'명':g.sub==='result'?'공개됨':'대기'}</div>`;
@@ -1597,11 +1603,12 @@ function MC(){
       window.__brFill=k=>{const t=document.getElementById('brl');t.value=k?Object.values(st.names||{}).join('\n'):[...new Set(Object.values(st.tables||{}))].sort().map(n=>n+'팀').join('\n');localStorage.setItem(keyL,t.value)};
       window.__brNew=()=>{if(g.has&&!confirm('대진표를 새로 섞을까요? 지금 결과는 지워져요'))return;__cmd('brset',document.getElementById('brl').value)};
       if(g.has){const open=(g.rounds||[]).flat().filter(x=>x[2]==='?'&&x[0]!=='?'&&x[1]!=='?'&&x[0]!==null&&x[1]!==null);
-        h+=`<h2>${g.champ?'🏆 우승 · '+esc(g.champ):'경기 결과 넣기'}</h2>`+open.map(x=>`<div class="st" style="grid-column:1/3">${esc(x[0])} vs ${esc(x[1])}</div><button onclick="__cmd('brwin',{k:'${x[3]}',w:0})">${esc(x[0])} 승</button><button onclick="__cmd('brwin',{k:'${x[3]}',w:1})">${esc(x[1])} 승</button><button style="grid-column:1/3" onclick="__cmd('brtug','${x[3]}')">💪 이 경기를 줄다리기로 (결과 자동 반영)</button>`).join('')+
+        h+=`<h2>${g.champ?'🏆 우승 · '+esc(g.champ):'경기 결과 넣기'}</h2>`+open.map(x=>`<div class="st" style="grid-column:1/3">${esc(x[0])} vs ${esc(x[1])}</div><button onclick="__cmd('brwin',{k:'${x[3]}',w:0})">${esc(x[0])} 승</button><button onclick="__cmd('brwin',{k:'${x[3]}',w:1})">${esc(x[1])} 승</button>${/^\d팀$/.test(x[0])?`<button style="grid-column:1/3" onclick="__cmd('brtug','${x[3]}')">💪 이 경기를 줄다리기로 (결과 자동 반영)</button>`:`<button style="grid-column:1/3" onclick="__cmd('brrace','${x[3]}')">🏃 이 경기를 1:1 달리기로 (결과 자동 반영)</button>`}`).join('')+
           `<button onclick="__cmd('brundo')" ${g.canUndo?'':'disabled'}>↩ 하나 되돌리기</button><button onclick="if(confirm('결과를 다 지울까요?'))__cmd('brreset')">결과 모두 지우기</button>`}}
     if(ph==='slot')h+=`<button class="go" onclick="__cmd('start')">돌리기!</button><button onclick="__cmd('excl',${st.excl?0:1})">${st.excl?'받은 사람 빼기 ✔':'받은 사람도 포함'}</button>`;
+    if(st.bm&&(ph==='race'||ph==='tug'))h+=`<button class="go" style="grid-column:1/3;background:#ffd23f;color:#2b1206" onclick="__cmd('phase','bracket')">🏆 토너먼트 대진표로 돌아가기</button>`;
     h+=`</div>`;
-    h+=`<h2>게임 바꾸기 <span style="font-size:3.4vw;color:var(--dim)">★ = 8명에 딱</span></h2>`+GAME_GROUPS.map(([gt,ks])=>`<div class="gg">${gt}</div><div class="grid">${ks.map(p=>`<button class="${ph===p?'on':''}" onclick="__cmd('phase','${p}')">${GAME_EMO[p]||''} ${GAMES[p]}${GOOD8.includes(p)?' ★':''}</button>`).join('')}</div>`).join('');
+    h+=`<h2>게임 바꾸기 <span style="font-size:3.4vw;color:var(--dim)">★ = 8명에 딱</span></h2>`+GAME_GROUPS.map(([gt,ks])=>`<div class="gg">${gt}</div><div class="grid">${ks.map(p=>BRN[p]?`<button class="${ph==='bracket'&&(st.brKind===(p==='br1'?1:0))?'on':''}" onclick="__brGo(${p==='br1'?1:0})">🏆 ${BRN[p]} ★</button>`:`<button class="${ph===p?'on':''}" onclick="__cmd('phase','${p}')">${GAME_EMO[p]||''} ${GAMES[p]}${GOOD8.includes(p)?' ★':''}</button>`).join('')}</div>`).join('');
     if(['aging','sushi','price','ox','bid','ttl','slot','race','tug','rps','cho','bomb','chairs','nunchi','faceq','liar','relay','snow'].includes(ph))h+=`<h2>선물 ${st.prizes&&st.prizes.mode==='random'?'(🎡 룰렛)':'(순서대로)'}</h2><div class="grid"><button onclick="__cmd('prize',1)">🎁 1등 지급</button><button onclick="__cmd('prize',3)">🎁 1~3등 지급</button>${['tug','relay','snow','liar','nunchi'].includes(ph)?`<button style="grid-column:1/3" onclick="__cmd('prize',999)">🎁 이긴 쪽 전원 지급</button>`:''}</div>`;
     {const P=st.prizes||{list:[],left:[],mode:'fixed'};h+=`<details style="margin-top:3vw"${window.__pzOpen?' open':''} ontoggle="window.__pzOpen=this.open"><summary class="st" style="font-size:4.4vw">🎁 상품 설정 · 남은 상품 ${P.left.length}개 ${P.left.length?'('+esc(P.left.slice(0,4).join(', '))+(P.left.length>4?' …':'')+')':''}</summary>
       <div class="grid"><div class="st" style="grid-column:1/3">상품 이름을 한 줄에 하나씩 · 위에서부터 1등 상품</div><textarea id="pzl" style="grid-column:1/3;min-height:28vw" oninput="localStorage.setItem('hs_pz_${room}',this.value)">${esc(localStorage.getItem('hs_pz_'+room)||P.list.join('\n'))}</textarea>
