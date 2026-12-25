@@ -590,6 +590,17 @@
       "to": [
         "AD-WZB7PP"
       ]
+    },
+    {
+      "id": "xmas-2026",
+      "title": "메리 크리스마스!",
+      "body": "오늘도 출근해 준 알바 여러분, 메리 크리스마스! 선물로 코인 1,000개를 준비했어요. 따뜻하고 즐거운 연말 보내세요.",
+      "titleEn": "Merry Christmas!",
+      "bodyEn": "Merry Christmas to everyone who clocked in today! Here's a gift of 1,000 coins. Have a warm and happy holiday season.",
+      "coins": 1000,
+      "gems": 0,
+      "start": "2026-12-25",
+      "end": "2026-12-31"
     }
   ],
   "admins": [
